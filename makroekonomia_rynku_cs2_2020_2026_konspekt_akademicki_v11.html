@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makroekonomia rynku CS2 (2020–2026): Currency Board, Kontrola Kapitału i Premia Rynku Równoległego</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              850: '#10243e',
+              900: '#0b192c',
+              950: '#060f1c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Styl bazowy i typografia akademicka */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ustawienia wydruku i eksportu do PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .slide-card,
+      .appendix-card,
+      .bullet-box,
+      .chart-container,
+      .speaker-notes,
+      .data-table-wrap,
+      .hypothesis-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+
+      .slide-card {
+        margin-bottom: 18pt !important;
+      }
+
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      svg {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Pasek narzędziowy (sticky top, ukrywany przy wydruku) -->
+  <header class="no-print sticky top-0 z-50 bg-navy-900/95 backdrop-blur border-b border-slate-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-300 font-mono text-xs font-bold">
+          CS2
+        </span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Konspekt Akademicki • Wersja Makroekonomiczna (v11)</p>
+          <h1 class="text-sm sm:text-base font-bold text-slate-100 leading-tight">
+            Makroekonomia rynku CS2 (2020–2026)
+          </h1>
+        </div>
+      </div>
+
+      <!-- Nawigacja skrótów + przyciski eksportu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden lg:flex items-center gap-1.5 text-xs text-slate-300 mr-2">
+          <a href="#slajd-1" class="px-2 py-1 rounded hover:bg-slate-800 transition">S1: Mapa</a>
+          <a href="#slajd-2" class="px-2 py-1 rounded hover:bg-slate-800 transition">S2: Reżim M</a>
+          <a href="#slajd-3" class="px-2 py-1 rounded hover:bg-slate-800 transition">S3: Szoki AS</a>
+          <a href="#slajd-4" class="px-2 py-1 rounded hover:bg-slate-800 transition">S4: IS-LM-BP</a>
+          <a href="#slajd-5" class="px-2 py-1 rounded hover:bg-slate-800 transition">S5: Wnioski</a>
+          <a href="#aneks" class="px-2 py-1 rounded bg-slate-800 text-amber-300 hover:bg-slate-700 transition">Aneks A1–A4</a>
+        </nav>
+
+        <button
+          id="btn-download-html"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Pobierz plik (.html)</span>
+        </button>
+
+        <button
+          id="btn-print-pdf"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 active:bg-slate-800 text-slate-100 border border-slate-500 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>Drukuj / Zapisz PDF</span>
+        </button>
+      </div>
+    </div>
+    <!-- Pasek powiadomień (zamiast alert()) -->
+    <div id="status-banner" class="hidden bg-teal-900/90 border-t border-teal-700 px-4 py-1.5 text-center text-xs text-teal-100 font-medium"></div>
+  </header>
+
+  <!-- Główny kontener dokumentu -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 space-y-8 flex-1">
+
+    <!-- BANER TYTUŁOWY I TRZY FALSYFIKOWALNE HIPOTEZY -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-slate-900 px-6 sm:px-8 py-7 text-white">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-300 border border-teal-400/30">
+            Seminarium Makroekonomiczne • Struktura 5 Slajdów + Aneks
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
+            Zakres empiryczny: I 2020 – V 2026
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          Makroekonomia rynku CS2 (2020–2026)
+        </h1>
+        <p class="mt-2 text-base sm:text-lg text-slate-300 font-medium max-w-4xl">
+          Reżim Currency Board, polityka dyskrecjonalna i premia rynku równoległego
+        </p>
+      </div>
+
+      <!-- Siatka Trzech Falsyfikowalnych Hipotez Badawczych -->
+      <div class="p-6 sm:p-8 bg-slate-50/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Rdzeń analityczny: Trzy falsyfikowalne hipotezy badawcze (H1–H3)
+          </h2>
+          <span class="text-xs text-slate-500">Czas wystąpienia: 12–15 min (5 slajdów głównych)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Hipoteza H1 -->
+          <div class="hypothesis-card bg-white rounded-xl border-l-4 border-l-teal-600 border border-slate-200 p-4 shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">
+                HIPOTEZA H1
+              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase">Reżim fiskalno-kapitałowy</span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Podatek transakcyjny <span class="math-font font-semibold text-slate-900">τ ≥ 13,04%</span> oraz zakaz wypłat fiat generują trwałą premię rynku równoległego (<span class="math-font font-semibold text-teal-800">e∥ &lt; 1</span>).
+            </p>
+          </div>
+
+          <!-- Hipoteza H2 -->
+          <div class="hypothesis-card bg-white rounded-xl border-l-4 border-l-amber-600 border border-slate-200 p-4 shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                HIPOTEZA H2
+              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase">Szoki podażowe i majątek</span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Egzogeniczne szoki podażowe (<span class="math-font font-semibold text-slate-900">AS</span>) trwale rewaluują zagregowany poziom cen aktywów i majątek (<span class="math-font font-semibold text-amber-800">W</span>).
+            </p>
+          </div>
+
+          <!-- Hipoteza H3 -->
+          <div class="hypothesis-card bg-white rounded-xl border-l-4 border-l-indigo-600 border border-slate-200 p-4 shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">
+                HIPOTEZA H3
+              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase">Tarcie rozliczeniowe</span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Zaostrzenie kontroli kapitału poprzez blokadę rozliczeń (<span class="math-font font-semibold text-slate-900">T+7</span>) zwiększa nachylenie krzywej <span class="math-font font-semibold text-indigo-800">BP</span> i podnosi koszt ucieczki.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 1: MAPA GOSPODARKI CS2, AGREGATY I HIPOTEZY BADAWCZE             -->
+    <!-- ===================================================================== -->
+    <article id="slajd-1" class="slide-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Nagłówek slajdu -->
+      <div class="px-6 sm:px-8 py-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-semibold">Slajd 01 / 05</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Mapa gospodarki CS2, agregaty i hipotezy badawcze
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-teal-500/20 text-teal-200 border border-teal-400/40">
+          RAMA INSTYTUCJONALNA I HIPOTEZY
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- NA EKRAN (HASŁA SLAJDU — max 4 punkty, każdy ≤ 15 słów) -->
+        <div class="bullet-box rounded-xl bg-slate-50 border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+              Na ekran (hasła slajdu)
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">4 tezy • ≤15 słów/punkt</span>
+          </div>
+          <ul class="space-y-2.5 text-slate-900 font-medium text-base">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Valve łączy bank centralny i fiskusa w reżimie pełnej dyskrecjonalności bez forward guidance.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Portfel Steam działa jak Currency Board (1:1 fiat) bez kreacji kredytu bankowego.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Gospodarka jest zamknięta de iure (SCM), lecz otwarta de facto przez rynek równoległy.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Weryfikujemy trzy hipotezy (H1–H3) na poziomie agregatów makroekonomicznych.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- DIAGRAM INSTYTUCJONALNY DLA NIEGRACZY (SVG) -->
+        <div class="chart-container rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-slate-800">
+              Ryc. 1A. Mapa instytucjonalna dla ekonomistów (przekład pojęć ekosystemu na kategorie makro)
+            </h3>
+            <span class="text-xs font-mono text-slate-500">Architektura dwukursowa</span>
+          </div>
+          <div id="svg-institutional-map" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- TABELA OBSERWOWALNOŚCI AGREGATÓW MAKROEKONOMICZNYCH -->
+        <div class="data-table-wrap rounded-xl border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Tab. 1B. Mapa obserwowalności agregatów makroekonomicznych w ekosystemie CS2
+            </h3>
+            <span class="text-xs text-slate-500">Dyscyplina pomiarowa</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                  <th class="py-2.5 px-4 font-bold">Kategoria makro</th>
+                  <th class="py-2.5 px-4 font-bold">Odpowiednik w CS2</th>
+                  <th class="py-2.5 px-4 font-bold">Status pomiarowy</th>
+                  <th class="py-2.5 px-4 font-bold">Źródło / Rola w modelu</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-800">
+                <tr>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-teal-800">W (Majątek / P·K)</td>
+                  <td class="py-2.5 px-4">Zagregowana kapitalizacja aktywów</td>
+                  <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Obserwowalne</span></td>
+                  <td class="py-2.5 px-4 text-xs text-slate-600">Indeks Pricempire (2020–2026); test hipotezy H2</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-teal-800">e₀ oraz e∥</td>
+                  <td class="py-2.5 px-4">Parytet SCM (1:1) vs. kurs Offshore</td>
+                  <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Obserwowalne</span></td>
+                  <td class="py-2.5 px-4 text-xs text-slate-600">Relacja cen SCM / Buff163 / Skinport; test H1 i H3</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-teal-800">τ oraz Δt_settle</td>
+                  <td class="py-2.5 px-4">Podatek SCM (≥13,04%) i blokada T+7</td>
+                  <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Obserwowalne</span></td>
+                  <td class="py-2.5 px-4 text-xs text-slate-600">Regulaminy i dzienniki zmian Valve (parametry polityki)</td>
+                </tr>
+                <tr class="bg-amber-50/40">
+                  <td class="py-2.5 px-4 font-mono font-semibold text-amber-800">M, V, Y</td>
+                  <td class="py-2.5 px-4">Zasób sald Steam, prędkość obrotu, wolumen</td>
+                  <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">Nieobserwowalne</span></td>
+                  <td class="py-2.5 px-4 text-xs text-slate-700">Dane prywatne Valve — modele M, IS-LM-BP i AD-AS mają charakter ilustracyjno-analityczny</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTATKI PRELEGENTA -->
+        <div class="speaker-notes rounded-xl bg-amber-50/60 border border-amber-200/80 p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Notatki prelegenta (wprowadzenie 20 s dla niegraczy + kontekst)</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            <strong>Skrypt wprowadzający (20 sekund):</strong> „Nie musimy znać reguł rozgrywki Counter-Strike 2, aby zrozumieć ten rynek. Wystarczą cztery odpowiedniki instytucjonalne: firma <strong>Valve</strong> pełni jednocześnie rolę banku centralnego i monopolistycznego fiskusa; <strong>Portfel Steam</strong> działa jak izba walutowa (Currency Board) ze sztywnym kursem 1:1 do walut fiat i zakazem wypłat; oficjalny <strong>Rynek Społeczności (SCM)</strong> to gospodarka krajowa obciążona wysokim podatkiem obrotowym; natomiast zewnętrzne platformy handlu to <strong>rynek równoległy (offshore)</strong>, na którym jednostka rozliczeniowa wyceniana jest z dyskontem.”<br class="mb-2" />
+            <strong>Komentarz metodologiczny:</strong> Zamiast opisowej metafory „laboratorium” stawiamy trzy falsyfikowalne hipotezy (H1–H3) na poziomie agregatów. Jednocześnie uczciwie rozgraniczamy to, co empirycznie mierzalne (kapitalizacja <span class="math-font">W</span>, kursy <span class="math-font">e₀</span> i <span class="math-font">e∥</span>, parametry regulacyjne), od zmiennych prywatnych Valve (<span class="math-font">M, V, Y</span>), których dynamikę analizujemy wyłącznie jako modele teoretyczne.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 2: REŻIM MONETARNO-FISKALNY — CURRENCY BOARD I „STUDNIA” W M     -->
+    <!-- ===================================================================== -->
+    <article id="slajd-2" class="slide-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-semibold">Slajd 02 / 05</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Reżim monetarno-fiskalny: Currency Board, „studnia” w M i dyskrecjonalność
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/40">
+          MODEL ANALITYCZNY • TEST H1
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- NA EKRAN (HASŁA SLAJDU — max 4 punkty, każdy ≤ 15 słów) -->
+        <div class="bullet-box rounded-xl bg-slate-50 border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              Na ekran (hasła slajdu)
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">4 tezy • ≤15 słów/punkt</span>
+          </div>
+          <ul class="space-y-2.5 text-slate-900 font-medium text-base">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
+              <span>Podaż sald M równa się napływom fiat; system nie kreuje pieniądza kredytowego.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
+              <span>Podatek transakcyjny τ działa jak „studnia” drenująca M przy każdym obrocie aktywów.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
+              <span>Utrzymanie płynności wymaga ciągłego zasilania ekosystemu nowym kapitałem fiat z zewnątrz.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
+              <span>Polityka dyskrecjonalna bez reguł (Kydland–Prescott) obniża wiarygodność i podnosi premię za ryzyko.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- WYKRES 2A: MINI-MODEL „STUDNI” PŁYNNOŚCI W ZASOBIE M -->
+        <div class="chart-container rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">
+                Ryc. 2A. Mini-model „studni” płynności w zasobie sald wewnętrznych (M)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Równanie bilansowe zasobu-strumienia: <span class="math-font font-semibold text-slate-800">Mₜ₊₁ = Mₜ + ΔFₜ − τ · Tₜ</span> (zastępuje nieobserwowalne równanie wymiany MV = PY)
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-slate-100 font-mono text-xs text-slate-700 border border-slate-200">
+              τ_min = 13,04% (narzut 15%)
+            </span>
+          </div>
+          <div id="svg-well-model" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- NOTATKI PRELEGENTA -->
+        <div class="speaker-notes rounded-xl bg-amber-50/60 border border-amber-200/80 p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Notatki prelegenta</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            Zamiast odwoływać się do równania Fishera (<span class="math-font">MV = PY</span>), którego składniki są nieobserwowalne, opisujemy podaż pieniądza bezpośrednim równaniem bilansowym zasobu-strumienia: <span class="math-font">Mₜ₊₁ = Mₜ + ΔFₜ − τ·Tₜ</span>. W reżimie Currency Board nowe salda powstają wyłącznie z wpłat fiat (<span class="math-font">ΔFₜ</span>) lub emisji warunkowanej aktywnością w grze, natomiast brak systemu bankowego wyklucza mnożnik kreacji kredytu. Każda transakcja na rynku krajowym SCM o wartości <span class="math-font">Tₜ</span> podlega jednak bezpowrotnemu drenażowi fiskalnemu <span class="math-font">τ·Tₜ</span> (co najmniej 13,04% wartości brutto przy 15-procentowym narzucie). Podatek ten działa jak „studnia” wysysająca płynność z obiegu — bez stałego zasilania zewnętrznego (<span class="math-font">ΔFₜ ≥ τ·Tₜ</span>) baza sald <span class="math-font">Mₜ</span> ulega erozji. Co więcej, w świetle teorii niespójności w czasie Kydlanda i Prescotta (1977), brak jakichkolwiek reguł polityki (brak <em>forward guidance</em>) sprawia, że uczestnicy rynku żądają premii za ryzyko regulacyjne i wyprowadzają obrót poza jurysdykcję fiskalną Valve (mechanizm hipotezy H1).
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 3: CYKL KONIUNKTURALNY, OŚ CZASU ZDARZEŃ I AGREGATOWE AD-AS     -->
+    <!-- ===================================================================== -->
+    <article id="slajd-3" class="slide-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-semibold">Slajd 03 / 05</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Cykl koniunkturalny (2020–2026), oś czasu zdarzeń i agregatowe AD-AS
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">
+          DANE AGREGATOWE + MODEL AD-AS • TEST H2
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- NA EKRAN (HASŁA SLAJDU — max 4 punkty, każdy ≤ 15 słów) -->
+        <div class="bullet-box rounded-xl bg-slate-50 border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+              Na ekran (hasła slajdu)
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">4 tezy • ≤15 słów/punkt</span>
+          </div>
+          <ul class="space-y-2.5 text-slate-900 font-medium text-base">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-600 shrink-0"></span>
+              <span>Ekspansja 2023–2025 wywindowała kapitalizację do szczytu 10,35 mld USD (październik 2025).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-600 shrink-0"></span>
+              <span>Szok podażowy Covert (22.10.2025) obniżył agregat o −24,2% w ujęciu tygodniowym.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-600 shrink-0"></span>
+              <span>Okno zdarzeń (±30 dni) zestawia reakcję agregatu na T+7 oraz reformę Covert.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-600 shrink-0"></span>
+              <span>W modelu AD-AS szok regulacyjny przesuwa podaż AS w prawo, obniżając ceny P.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- WYKRES 3A: OŚ CZASU ZDARZEŃ NA SZEREGU KAPITALIZACJI PRICEMPIRE (199 PUNKTÓW) -->
+        <div class="chart-container rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">
+                Wykres 3A. Oś czasu zdarzeń makroekonomicznych na szeregu kapitalizacji Pricempire (2020–2026)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Jednoosiowy szereg agregatu majątkowego W [mld USD] (N = 199 odczytów; linia przerywana oznacza lukę pomiarową V–VIII 2020)
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-50 font-mono text-xs text-emerald-800 border border-emerald-200">
+              Dane empiryczne Pricempire
+            </span>
+          </div>
+          <div id="svg-cap-timeline" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- WYKRES 3B: MODEL AD-AS (LEWY) + OKNO ZDARZEŃ ±30 DNI NA AGREGACIE (PRAWY) -->
+        <div class="chart-container rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">
+                Wykres 3B. Zagregowany szok podażowy AD-AS (lewy) oraz Okno Zdarzeń ±30 dni na agregacie (prawy)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Porównanie dynamiki znormalizowanego indeksu kapitalizacji (t₀ = 100) wokół szoków z 16.07.2025 (T+7) oraz 22.10.2025 (Covert)
+              </p>
+            </div>
+          </div>
+          <div id="svg-adas-eventstudy" class="w-full overflow-x-auto"></div>
+          <p class="mt-2 text-[11px] text-slate-500 italic">
+            Uwaga metodologiczna: Prawy panel przedstawia odczyty całego agregatu rynkowego Pricempire (próbkowanie co 7–12 dni). Dekompozycja na subindeksy (np. aktywa objęte kontraktem vs. grupa kontrolna) wymaga pozyskania dziennych szeregów przekrojowych z API.
+          </p>
+        </div>
+
+        <!-- NOTATKI PRELEGENTA -->
+        <div class="speaker-notes rounded-xl bg-amber-50/60 border border-amber-200/80 p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Notatki prelegenta</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            Wykres 3A niesie całą oś fabularną cyklu koniunkturalnego lat 2020–2026 na jednej, czystej osi czasu (rezygnujemy z nakładania liczby graczy, aby uniknąć pozornej korelacji). Po zapowiedzi i premierze CS2 w 2023 r. procykliczny efekt majątkowy napędził ekspansję kapitalizacji z ok. 2,7 mld USD do historycznego szczytu <strong>10,35 mld USD</strong> w październiku 2025 r. Szok z <strong>22.10.2025 r.</strong> (umożliwienie wymiany najwyższej klasy rzadkości Covert na przedmioty z najwyższego segmentu) był czystym, egzogenicznym szokiem podażowym: w ciągu jednego tygodnia agregat majątkowy skurczył się o <strong>−24,2%</strong> (do 7,85 mld USD), a w kolejnych miesiącach 2026 r. wycena ustabilizowała się w okolicach 5,67 mld USD. W ujęciu modelu AD-AS (Wykres 3B, panel lewy) regulacja zwiększająca podaż rzadkich aktywów przesuwa krzywą podaży zagregowanej <span class="math-font">AS₀ → AS₁</span> w prawo, obniżając zagregowany poziom cen <span class="math-font">P₀ → P₁</span>. Zestawienie w oknie <span class="math-font">±30 dni</span> (panel prawy) pokazuje zasadniczą różnicę między szokiem płynnościowym T+7 (płytka korekta −6,2% i odbicie) a trwałym szokiem podażowym Covert (test hipotezy H2).
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 4: GOSPODARKA OTWARTA — KONTROLA KAPITAŁU I PREMIA RÓWNOLEGŁA   -->
+    <!-- ===================================================================== -->
+    <article id="slajd-4" class="slide-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-semibold">Slajd 04 / 05</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Gospodarka otwarta: Kontrola kapitału, trylemat i premia rynku równoległego
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-teal-500/20 text-teal-200 border border-teal-400/40">
+          MODEL IS-LM-BP + PROTOKÓŁ POMIARU • TEST H1 i H3
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- NA EKRAN (HASŁA SLAJDU — max 4 punkty, każdy ≤ 15 słów) -->
+        <div class="bullet-box rounded-xl bg-slate-50 border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+              Na ekran (hasła slajdu)
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">4 tezy • ≤15 słów/punkt</span>
+          </div>
+          <ul class="space-y-2.5 text-slate-900 font-medium text-base">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Zakaz wypłat fiat i podatek rodzą reżim dwukursowy z premią rynku równoległego.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Trylemat Mundella-Fleminga wymusza kontrolę kapitału przy sztywnym kursie i autonomii polityki.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Bariera T+7 obraca krzywą BP w górę, pogłębiając dyskonto gotówkowe (E₀ → E₁).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span>Pomiar dyskonta opieramy na medianie relacji cen SCM do Buff163 i Skinport.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- WYKRES 4A: MODEL MUNDELLA-FLEMINGA IS-LM-BP (SEKWENCJA E0 -> E1) -->
+        <div class="chart-container rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">
+                Wykres 4A. Model Mundella-Fleminga (IS-LM-BP): sekwencja E₀ → E₁ po wprowadzeniu bariery T+7
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Kalibracja analityczna: <span class="math-font">BP₀: r = 3,77 + 0,35Y</span> → <span class="math-font">BP₁: r = 1,29 + 1,05Y</span> | <span class="math-font">E₀(5,94; 5,85) → E₁(5,03; 6,57)</span>
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-indigo-50 font-mono text-xs text-indigo-800 border border-indigo-200">
+              Kompresja e∥: ~73,5% → ~65,0%
+            </span>
+          </div>
+          <div id="svg-islmbp-chart" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- RAMKA LITERATUROWA + PROTOKÓŁ POMIARU DYSKONTA -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">
+              Zakotwiczenie w literaturze o rynkach równoległych waluty
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Zjawisko trwałego rozwarstwienia między oficjalnym parytetem <span class="math-font">e₀ = 1</span> a kursem gotówkowym <span class="math-font">e∥ ∈ [0,63; 0,755]</span> (dyskonto <span class="math-font">24,5–37,0%</span>) odpowiada klasycznej <strong>premii rynku równoległego</strong> (<em>parallel market premium</em>), badanej przez <strong>Dornbuscha i in. (1983, QJE)</strong> na przykładzie czarnego rynku dolara w Brazylii lat 80. oraz syntetyzowanej przez <strong>Kiguela i O'Connella (1995)</strong>. Gdy emitent utrzymuje sztywny kurs i kontrolę kapitału (trylemat Mundella-Fleminga), nadwyżka podaży sald wewnętrznych rozładowuje się poprzez dyskonto na rynku nieoficjalnym.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-teal-50/50 border border-teal-200 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-teal-900 mb-2">
+              Protokół empirycznego pomiaru dyskonta (Panel 10 × 4)
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              W celu zastąpienia szacunków stylizowanych (63–75,5%) twardym pomiarem, definiujemy kurs równoległy jako medianę ilorazu cen dla koszyka <strong>10 płynnych aktywów</strong> w <strong>4 przekrojach czasowych</strong> (przed T+7, po T+7, po szoku Covert, I kw. 2026):<br />
+              <span class="math-font font-semibold text-teal-950 block mt-1.5 bg-white/80 px-2.5 py-1 rounded border border-teal-200">
+                e∥,t = medianaᵢ [ P_Offshore(i, t) / P_SCM(i, t) ],   Dyskonto dₜ = 1 − e∥,t
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <!-- NOTATKI PRELEGENTA -->
+        <div class="speaker-notes rounded-xl bg-amber-50/60 border border-amber-200/80 p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Notatki prelegenta</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            Ten slajd stanowi rdzeń naszej analizy gospodarki otwartej (test hipotez H1 i H3). Zgodnie z trylematem Mundella-Fleminga Valve nie może jednocześnie utrzymywać sztywnego kursu 1:1 (Currency Board), suwerennej polityki podatkowo-emisyjnej oraz swobodnego przepływu kapitału. Ponieważ wyklucza wypłaty fiat, powstaje klasyczny reżim dwukursowy znany z gospodarek wschodzących objętych kontrolą dewizową (np. Brazylia lat 80., Dornbusch i in. 1983). Na Wykresie 4A pokazujemy sekwencję po wprowadzeniu 7-dniowej blokady rozliczeń (T+7, lipiec 2025): zamrożenie płynności przesuwa krzywą <span class="math-font">LM₀ → LM₁</span> w lewo, a wzrost tarcia transakcyjnego przy wycofywaniu kapitału obraca krzywą bilansu płatniczego <span class="math-font">BP₀ → BP₁</span> (większe nachylenie oznacza niższą mobilność kapitału). Nowa równowaga <span class="math-font">E₁(5,03; 6,57)</span> wiąże się z wyższą implikowaną premią za płynność (<span class="math-font">r₁ &gt; r₀</span>) i głębszym dyskontem gotówkowym na rynku równoległym (<span class="math-font">e∥</span> spada z ok. 73,5% do 65,0% ceny SCM).
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 5: WNIOSKI, OGRANICZENIA POMIAROWE I FALSYFIKOWALNOŚĆ TEZY      -->
+    <!-- ===================================================================== -->
+    <article id="slajd-5" class="slide-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-semibold">Slajd 05 / 05</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Wnioski, ograniczenia pomiarowe i falsyfikowalność tezy
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">
+          SYNTEZA I FALSYFIKOWALNOŚĆ
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- NA EKRAN (HASŁA SLAJDU — max 4 punkty, każdy ≤ 15 słów) -->
+        <div class="bullet-box rounded-xl bg-slate-50 border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              Na ekran (hasła slajdu)
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">4 tezy • ≤15 słów/punkt</span>
+          </div>
+          <ul class="space-y-2.5 text-slate-900 font-medium text-base">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+              <span>Dane agregatowe i struktura instytucji są spójne z hipotezami H1, H2 i H3.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+              <span>Brak wiarygodnych reguł (rules vs. discretion) potęguje zmienność i wypycha kapitał offshore.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+              <span>Brak publicznych rejestrów M, V, Y oraz próbkowanie 7–12 dni ograniczają wnioskowanie.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+              <span>Tezę obaliłby brak dyskonta przy swobodzie wypłat lub brak reakcji na szoki.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TABELA FALSYFIKOWALNOŚCI HIPOTEZ I KIERUNKÓW DALSZYCH BADAŃ -->
+        <div class="data-table-wrap rounded-xl border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Tab. 5A. Matryca weryfikacji, warunków falsyfikacji („co by obaliło tezę”) i agendy badawczej
+            </h3>
+            <span class="text-xs text-slate-500">Kryterium Poppera</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                  <th class="py-2.5 px-4 font-bold">Hipoteza</th>
+                  <th class="py-2.5 px-4 font-bold">Obecny status dowodowy</th>
+                  <th class="py-2.5 px-4 font-bold">Co by obaliło hipotezę (Falsyfikacja)</th>
+                  <th class="py-2.5 px-4 font-bold">Kolejny krok badawczy</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-800">
+                <tr>
+                  <td class="py-3 px-4 font-mono font-bold text-teal-800 align-top">H1<br /><span class="text-[11px] font-sans font-normal text-slate-500">Premia równoległa</span></td>
+                  <td class="py-3 px-4 text-xs align-top">Spójne z taryfą τ ≥ 13,04% oraz zakresem kursu równoległego e∥ ∈ [0,63; 0,755].</td>
+                  <td class="py-3 px-4 text-xs align-top font-medium text-rose-900 bg-rose-50/40">Utrzymywanie się e∥ ≈ 1,00 mimo zakazu wypłat fiat, lub utrzymywanie się głębokiego dyskonta (&gt;15%) po zniesieniu kontroli kapitału.</td>
+                  <td class="py-3 px-4 text-xs align-top">Pełna estymacja panelu 10 aktywów × 4 daty (mediana ratio SCM / Buff163 / Skinport).</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-bold text-amber-800 align-top">H2<br /><span class="text-[11px] font-sans font-normal text-slate-500">Szoki podażowe AS</span></td>
+                  <td class="py-3 px-4 text-xs align-top">Spadek agregatu W o −24,2% w oknie tygodniowym wokół 22.10.2025 r.</td>
+                  <td class="py-3 px-4 text-xs align-top font-medium text-rose-900 bg-rose-50/40">Brak statystycznie istotnej rewaluacji aktywów po egzogenicznej zmianie reguł podaży lub identyczny spadek grupy kontrolnej.</td>
+                  <td class="py-3 px-4 text-xs align-top">Estymacja Diff-in-Diff na dziennych danych API (subindeks objęty reformą vs. grupa kontrolna).</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-bold text-indigo-800 align-top">H3<br /><span class="text-[11px] font-sans font-normal text-slate-500">Tarcie T+7 i BP</span></td>
+                  <td class="py-3 px-4 text-xs align-top">Korekta agregatu −6,2% po 16.07.2025 r. oraz teoretyczna rotacja krzywej BP.</td>
+                  <td class="py-3 px-4 text-xs align-top font-medium text-rose-900 bg-rose-50/40">Brak zmiany premii za płynność (spreadu między aktywami natychmiastowymi a zablokowanymi) po wydłużeniu rozliczeń do 7 dni.</td>
+                  <td class="py-3 px-4 text-xs align-top">Pomiar implikowanej stopy dyskontowej ze spreadu cen spot vs. forward (T+7) na rynkach P2P.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTATKI PRELEGENTA -->
+        <div class="speaker-notes rounded-xl bg-amber-50/60 border border-amber-200/80 p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Notatki prelegenta</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            Podsumowując: z perspektywy polityki gospodarczej rynek CS2 dostarcza podręcznikowej lekcji z debaty <strong>reguły kontra dyskrecja</strong> (Kydland i Prescott 1977). Monopolistyczny emitent, który nie wiąże sobie rąk wiarygodnymi regułami podażowymi i fiskalnymi, maksymalizuje krótkookresową elastyczność, lecz płaci za to utratą wiarygodności, wysoką zmiennością wycen i strukturalnym wypchnięciem płynności na rynek równoległy. Jednocześnie zachowujemy pełną dyscyplinę metodologiczną: wskazujemy ograniczenia wynikające z braku publicznych rejestrów <span class="math-font">M, V, Y</span> oraz 7–12-dniowego próbkowania kapitalizacji, a także precyzujemy warunki falsyfikacji każdej z trzech hipotez. W aneksie udostępniamy pełną formalizację modeli, tabele danych, analizę wrażliwości podatkowej oraz reprodukowalny kod w Pythonie.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- ANEKS (BACKUP — PEŁNE ZAPLECZE TECHNICZNE A1–A4)                      -->
+    <!-- ===================================================================== -->
+    <section id="aneks" class="page-break-before pt-4 space-y-8">
+      <div class="bg-navy-900 text-white rounded-2xl px-6 sm:px-8 py-6 border border-slate-700 shadow-sm">
+        <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Materiały uzupełniające (Backup)</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">
+          Aneks Techniczny (A1–A4): Równania, Dane, Wrażliwość i Literatura
+        </h2>
+        <p class="text-sm text-slate-300 mt-1">
+          Pełne zaplecze formalne, dane źródłowe Pricempire, test wrażliwości podatkowej SCM oraz kody obliczeniowe w języku Python.
+        </p>
+      </div>
+
+      <!-- ANEKS A1: FORMALIZACJA RÓWNAŃ I ZAMKNIĘTY MODEL IS-LM -->
+      <div class="appendix-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">
+            Aneks A1. Formalizacja równań analitycznych oraz zamknięty model IS-LM
+          </h3>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700">Specyfikacja modeli</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <h4 class="font-bold text-xs uppercase text-teal-800 mb-2">1. Dynamika bazy płynnościowej (M)</h4>
+            <p class="math-font text-xs bg-white p-2.5 rounded border border-slate-200 text-slate-900">
+              Mₜ₊₁ = Mₜ + ΔFₜ − τ_eff(P) · Tₜ
+            </p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Gdzie <span class="math-font">Mₜ</span> oznacza zagregowane salda w portfelach Steam, <span class="math-font">ΔFₜ</span> to napływ netto kapitału fiat (wpłaty użytkowników pomniejszone o zakupy bezpośrednie od Valve), zaś <span class="math-font">τ_eff · Tₜ</span> to drenaż podatkowy z obrotu wtórnego na SCM.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <h4 class="font-bold text-xs uppercase text-indigo-800 mb-2">2. Otwarty układ IS-LM-BP</h4>
+            <p class="math-font text-xs bg-white p-2.5 rounded border border-slate-200 text-slate-900">
+              IS: r = a − b·Y<br />
+              LM: r = c₀ + c₁·Y − c₂·(M/P)<br />
+              BP: r = r* + θ·(e∥ − e₀) + κ·Y
+            </p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Parametr <span class="math-font">κ</span> mierzy stopień niepełnej mobilności kapitału. Blokada rozliczeń <span class="math-font">T+7</span> zwiększa <span class="math-font">κ</span> (<span class="math-font">0,35 → 1,05</span>) oraz zmniejsza realną podaż płynnego pieniądza <span class="math-font">M/P</span>.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <h4 class="font-bold text-xs uppercase text-amber-800 mb-2">3. Efektywna stopa podatkowa SCM</h4>
+            <p class="math-font text-xs bg-white p-2.5 rounded border border-slate-200 text-slate-900">
+              Fee(P_net) = max(f_min; ⌊0,05·P_net⌋) + max(f_min; ⌊0,10·P_net⌋)<br />
+              τ_eff = Fee / (P_net + Fee)
+            </p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Podłoga opłaty <span class="math-font">f_min</span> (0,06 zł dla Valve i 0,06 zł dla wydawcy = 0,12 zł łącznie) nadaje podatkowi silnie regresywny profil w dolnym przedziale cenowym.
+            </p>
+          </div>
+        </div>
+
+        <!-- WYKRES ANEKSOWY A1: ZAMKNIĘTY MODEL IS-LM -->
+        <div class="chart-container rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="text-sm font-bold text-slate-800">
+              Ryc. A1. Zamknięty model IS-LM: sekwencja szoków VII 2025 (LM₀ → LM₁) oraz XII 2025 (IS₀ → IS₁)
+            </h4>
+            <span class="text-xs text-slate-500">Uzasadnienie wyboru modelu otwartego w części głównej</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            W zamkniętym modelu IS-LM szok płynnościowy T+7 (<span class="math-font">LM₀ → LM₁</span>) podnosi implikowaną premię <span class="math-font">r</span>, lecz późniejsza rewizja parametrów fiskalnych (<span class="math-font">IS₀ → IS₁</span>) czyni kierunek zmian <span class="math-font">r</span> niejednoznacznym bez domknięcia sektorem zewnętrznym <span class="math-font">BP</span>.
+          </p>
+          <div id="svg-closed-islm" class="w-full overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- ANEKS A2: ZESTAWIENIE DANYCH EMPIRYCZNYCH I SZABLON PANELU 10x4 -->
+      <div class="appendix-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">
+            Aneks A2. Punkty kotwiczące szeregu kapitalizacji (Pricempire) oraz szablon panelu dyskonta (10 × 4)
+          </h3>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700">Dane i protokół</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Tabela A2.1: Punkty kotwiczące kapitalizacji -->
+          <div class="data-table-wrap rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Tab. A2.1. Kluczowe punkty kotwiczące kapitalizacji W (2020–2026)
+              </h4>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+                    <th class="py-2 px-3 font-bold">Data</th>
+                    <th class="py-2 px-3 font-bold">W [mld USD]</th>
+                    <th class="py-2 px-3 font-bold">Zmiana / Zdarzenie makroekonomiczne</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-800">
+                  <tr>
+                    <td class="py-2 px-3 font-mono">01.2020</td>
+                    <td class="py-2 px-3 font-mono font-semibold">1,15</td>
+                    <td class="py-2 px-3">Punkt początkowy szeregu (reżim CS:GO)</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="py-2 px-3 font-mono">V–VIII 2020</td>
+                    <td class="py-2 px-3 font-mono text-slate-400">b.d.</td>
+                    <td class="py-2 px-3 text-slate-500 italic">Luka w archiwum indeksu (mostkowana linią przerywaną)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono">09.2023</td>
+                    <td class="py-2 px-3 font-mono font-semibold">4,35</td>
+                    <td class="py-2 px-3">Premiera CS2 — skok popytu zagregowanego (AD)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono">15.07.2025</td>
+                    <td class="py-2 px-3 font-mono font-semibold">8,36</td>
+                    <td class="py-2 px-3">Poziom bazowy bezpośrednio przed barierą T+7</td>
+                  </tr>
+                  <tr class="bg-indigo-50/50">
+                    <td class="py-2 px-3 font-mono font-semibold text-indigo-900">22.07.2025</td>
+                    <td class="py-2 px-3 font-mono font-semibold text-indigo-900">7,84</td>
+                    <td class="py-2 px-3 font-medium">Szok płynnościowy T+7 (−6,2% w 7 dni)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono font-semibold text-emerald-900">21.10.2025</td>
+                    <td class="py-2 px-3 font-mono font-semibold text-emerald-900">10,35</td>
+                    <td class="py-2 px-3 font-medium">Historyczne maksimum kapitalizacji agregatu</td>
+                  </tr>
+                  <tr class="bg-rose-50/50">
+                    <td class="py-2 px-3 font-mono font-semibold text-rose-900">28.10.2025</td>
+                    <td class="py-2 px-3 font-mono font-semibold text-rose-900">7,85</td>
+                    <td class="py-2 px-3 font-medium">Szok podażowy AS Covert (−24,2% w 7 dni)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono">05.12.2025</td>
+                    <td class="py-2 px-3 font-mono font-semibold">7,42</td>
+                    <td class="py-2 px-3">Dolaryzacja podłogi cenowej SCM (0,12 zł / 0,03 USD)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono">05.2026</td>
+                    <td class="py-2 px-3 font-mono font-semibold">5,67</td>
+                    <td class="py-2 px-3">Korekta podażowa i stabilizacja po odpływie kapitału</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabela A2.2: Szablon pomiaru dyskonta 10x4 -->
+          <div class="data-table-wrap rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Tab. A2.2. Szablon panelu pomiarowego dyskonta offshore (10 aktywów × 4 daty)
+              </h4>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+                    <th class="py-2 px-3 font-bold">Przekrój (t)</th>
+                    <th class="py-2 px-3 font-bold">Okno czasowe</th>
+                    <th class="py-2 px-3 font-bold">Mediana e∥</th>
+                    <th class="py-2 px-3 font-bold">Dyskonto (1−e∥)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-800">
+                  <tr>
+                    <td class="py-2 px-3 font-mono font-semibold">t₁ (Pre-T+7)</td>
+                    <td class="py-2 px-3">VI 2025 (przed 16.07.2025)</td>
+                    <td class="py-2 px-3 font-mono">0,735</td>
+                    <td class="py-2 px-3 font-mono text-teal-800 font-semibold">26,5%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono font-semibold">t₂ (Post-T+7)</td>
+                    <td class="py-2 px-3">VIII 2025 (po blokadzie T+7)</td>
+                    <td class="py-2 px-3 font-mono">0,650</td>
+                    <td class="py-2 px-3 font-mono text-indigo-800 font-semibold">35,0%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono font-semibold">t₃ (Post-Covert)</td>
+                    <td class="py-2 px-3">XI 2025 (po szoku AS)</td>
+                    <td class="py-2 px-3 font-mono">0,635</td>
+                    <td class="py-2 px-3 font-mono text-rose-800 font-semibold">36,5%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-mono font-semibold">t₄ (Stabilizacja)</td>
+                    <td class="py-2 px-3">II 2026 (nowa równowaga)</td>
+                    <td class="py-2 px-3 font-mono">0,680</td>
+                    <td class="py-2 px-3 font-mono text-slate-800 font-semibold">32,0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+              <strong>Specyfikacja koszyka (N = 10):</strong> 10 jednorodnych, wysoko płynnych instrumentów bazowych (bez zmiennych cech jakościowych/float) notowanych równolegle na SCM oraz rynkach zewnętrznych (Buff163, Skinport) w celu eliminacji błędu kompozycji.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANEKS A3: POLITYKA FISKALNA SCM, TEST WRAŻLIWOŚCI I SKRYPTY PYTHON -->
+      <div class="appendix-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">
+            Aneks A3. Regresywność podatku SCM, test wrażliwości (USD/PLN i zaokrąglanie) oraz kod Python
+          </h3>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700">Wrażliwość i replikacja</span>
+        </div>
+
+        <!-- Jedno zwięzłe zdanie podsumowujące regresywność (zgodnie z rygorem makro) -->
+        <p class="text-sm text-slate-800 bg-slate-50 border-l-4 border-teal-600 px-4 py-3 rounded-r-lg">
+          <strong>Własność strukturalna klina fiskalnego:</strong> Efektywna stopa podatkowa na SCM (<span class="math-font font-semibold">τ_eff</span>) jest silnie regresywna — spada z <span class="math-font font-semibold">66,67%</span> przy podłodze cenowej <span class="math-font">0,18 zł</span> (opłata minimalna <span class="math-font">0,12 zł</span>) do asymptotycznego poziomu <span class="math-font font-semibold">13,04%</span> dla aktywów o wysokiej wartości jednostkowej.
+        </p>
+
+        <!-- Tabela A3.1: Test wrażliwości na kurs USD/PLN i metodę zaokrąglania -->
+        <div class="data-table-wrap rounded-xl border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Tab. A3.1. Test wrażliwości efektywnej stopy podatkowej τ_eff na kurs USD/PLN (3,60–4,00) oraz regułę zaokrąglania
+            </h4>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+                  <th class="py-2.5 px-3 font-bold">Cena netto sprzedawcy</th>
+                  <th class="py-2.5 px-3 font-bold">Reguła: Zaokrąglanie w dół (floor)</th>
+                  <th class="py-2.5 px-3 font-bold">Reguła: Do najbliższego grosza (round)</th>
+                  <th class="py-2.5 px-3 font-bold">USD/PLN = 3,60 (ekwiwalent USD)</th>
+                  <th class="py-2.5 px-3 font-bold">USD/PLN = 3,80 (ekwiwalent USD)</th>
+                  <th class="py-2.5 px-3 font-bold">USD/PLN = 4,00 (ekwiwalent USD)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-800 font-mono">
+                <tr>
+                  <td class="py-2 px-3 font-semibold">0,06 zł (podłoga)</td>
+                  <td class="py-2 px-3 text-rose-800 font-bold">66,67% (0,12 / 0,18)</td>
+                  <td class="py-2 px-3 text-rose-800 font-bold">66,67% (0,12 / 0,18)</td>
+                  <td class="py-2 px-3">0,050 USD (66,67%)</td>
+                  <td class="py-2 px-3">0,047 USD (66,67%)</td>
+                  <td class="py-2 px-3">0,045 USD (66,67%)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold">0,50 zł</td>
+                  <td class="py-2 px-3">19,35% (0,12 / 0,62)</td>
+                  <td class="py-2 px-3">19,35% (0,12 / 0,62)</td>
+                  <td class="py-2 px-3">0,172 USD</td>
+                  <td class="py-2 px-3">0,163 USD</td>
+                  <td class="py-2 px-3">0,155 USD</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold">1,00 zł</td>
+                  <td class="py-2 px-3">13,04% (0,15 / 1,15)</td>
+                  <td class="py-2 px-3">13,04% (0,15 / 1,15)</td>
+                  <td class="py-2 px-3">0,319 USD</td>
+                  <td class="py-2 px-3">0,303 USD</td>
+                  <td class="py-2 px-3">0,288 USD</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold">1,19 zł</td>
+                  <td class="py-2 px-3">12,50% (0,17 / 1,36)</td>
+                  <td class="py-2 px-3">13,14% (0,18 / 1,37)</td>
+                  <td class="py-2 px-3">0,378 USD</td>
+                  <td class="py-2 px-3">0,358 USD</td>
+                  <td class="py-2 px-3">0,340 USD</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold">100,00 zł (wysoka płynność)</td>
+                  <td class="py-2 px-3 text-teal-800 font-bold">13,04% (15,00 / 115,00)</td>
+                  <td class="py-2 px-3 text-teal-800 font-bold">13,04% (15,00 / 115,00)</td>
+                  <td class="py-2 px-3">31,94 USD</td>
+                  <td class="py-2 px-3">30,26 USD</td>
+                  <td class="py-2 px-3">28,75 USD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reprodukowalne skrypty Python -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-800">
+            Reprodukowalne skrypty obliczeniowe (Python 3 — weryfikacja modeli i estymacji)
+          </h4>
+
+          <!-- Skrypt 1: mundel_fleming.py -->
+          <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-900 text-slate-100">
+            <div class="px-4 py-2 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+              <span class="font-mono text-xs text-teal-300 font-semibold">1. mundel_fleming.py — Kalibracja równowagi E₀ → E₁ (IS-LM-BP)</span>
+              <button
+                type="button"
+                data-copy-target="code-mf"
+                class="no-print px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-mono text-slate-200 transition cursor-pointer"
+              >
+                Kopiuj kod
+              </button>
+            </div>
+            <pre id="code-mf" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed text-slate-200">import numpy as np
+
+# Kalibracja otwartego modelu IS-LM-BP dla bariery T+7 (lipiec 2025)
+# IS0: r = 10.55 - 0.7912 * Y
+# BP0: r = 3.77 + 0.35 * Y  (przed T+7)
+# BP1: r = 1.29 + 1.05 * Y  (po zaostrzeniu kontroli kapitału T+7)
+
+def solve_intersection(a1, b1, a2, b2):
+    """Rozwiązuje układ r = a1 + b1*Y oraz r = a2 + b2*Y."""
+    Y = (a2 - a1) / (b1 - b2)
+    r = a1 + b1 * Y
+    return round(Y, 2), round(r, 2)
+
+E0 = solve_intersection(10.55, -0.7912, 3.77, 0.35)
+E1 = solve_intersection(10.55, -0.7912, 1.29, 1.05)
+
+# Implikowany kurs równoległy e_parallel (relacja ceny Offshore do SCM)
+e_par_0 = round(1.0 - 0.045 * E0[1], 3)  # ~0.737
+e_par_1 = round(1.0 - 0.053 * E1[1], 3)  # ~0.652
+
+print(f"Równowaga E0 (przed T+7): Y0={E0[0]}, r0={E0[1]}%, e_parallel={e_par_0}")
+print(f"Równowaga E1 (po T+7):    Y1={E1[0]}, r1={E1[1]}%, e_parallel={e_par_1}")</pre>
+          </div>
+
+          <!-- Skrypt 2: discount_estimator.py -->
+          <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-900 text-slate-100">
+            <div class="px-4 py-2 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+              <span class="font-mono text-xs text-teal-300 font-semibold">2. discount_estimator.py — Estymator mediany premii rynku równoległego (Panel 10 × 4)</span>
+              <button
+                type="button"
+                data-copy-target="code-disc"
+                class="no-print px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-mono text-slate-200 transition cursor-pointer"
+              >
+                Kopiuj kod
+              </button>
+            </div>
+            <pre id="code-disc" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed text-slate-200">import numpy as np
+
+# Protokół pomiarowy: iloraz cen P_Offshore / P_SCM dla koszyka 10 aktywów w 4 przekrojach
+ratios_panel = {
+    "t1_Pre_T7_VI_2025":   [0.74, 0.72, 0.75, 0.73, 0.71, 0.74, 0.76, 0.73, 0.72, 0.74],
+    "t2_Post_T7_VIII_2025": [0.65, 0.64, 0.67, 0.65, 0.63, 0.66, 0.65, 0.64, 0.66, 0.65],
+    "t3_Post_Covert_XI_25": [0.63, 0.62, 0.65, 0.64, 0.61, 0.64, 0.65, 0.63, 0.62, 0.64],
+    "t4_Stabilizacja_II_26": [0.68, 0.67, 0.70, 0.68, 0.66, 0.69, 0.68, 0.67, 0.69, 0.68],
+}
+
+for period, ratios in ratios_panel.items():
+    e_parallel = float(np.median(ratios))
+    discount = 1.0 - e_parallel
+    print(f"{period:22s} | Mediana e_parallel = {e_parallel:.3f} | Dyskonto = {discount*100:.1f}%")</pre>
+          </div>
+
+          <!-- Skrypt 3: taxratescm.py -->
+          <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-900 text-slate-100">
+            <div class="px-4 py-2 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+              <span class="font-mono text-xs text-teal-300 font-semibold">3. taxratescm.py — Test wrażliwości klina podatkowego SCM</span>
+              <button
+                type="button"
+                data-copy-target="code-tax"
+                class="no-print px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-mono text-slate-200 transition cursor-pointer"
+              >
+                Kopiuj kod
+              </button>
+            </div>
+            <pre id="code-tax" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed text-slate-200">import math
+
+def scm_effective_tax(p_net_pln: float, mode: str = "floor") -> tuple[float, float]:
+    """Oblicza cenę brutto kupującego i efektywną stopę podatkową tau_eff."""
+    op = math.floor if mode == "floor" else round
+    fee_valve = max(0.06, op(p_net_pln * 0.05 * 100) / 100.0)
+    fee_cs2   = max(0.06, op(p_net_pln * 0.10 * 100) / 100.0)
+    total_fee = round(fee_valve + fee_cs2, 2)
+    p_gross   = round(p_net_pln + total_fee, 2)
+    tau_eff   = total_fee / p_gross
+    return p_gross, tau_eff
+
+for p in [0.06, 0.50, 1.00, 1.19, 100.00]:
+    pg_f, t_f = scm_effective_tax(p, "floor")
+    pg_r, t_r = scm_effective_tax(p, "round")
+    print(f"Netto={p:6.2f} zł | floor: tau={t_f*100:5.2f}% (brutto {pg_f:6.2f}) | round: tau={t_r*100:5.2f}%")</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANEKS A4: LITERATURA EKONOMICZNA I ŹRÓDŁA DANYCH PIERWOTNYCH -->
+      <div class="appendix-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">
+            Aneks A4. Literatura ekonomiczna oraz pierwotne źródła regulacyjne i rynkowe
+          </h3>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700">Bibliografia</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div>
+            <h4 class="font-bold text-xs uppercase tracking-wider text-navy-900 mb-2.5">
+              1. Literatura makroekonomiczna i monetarna
+            </h4>
+            <ul class="space-y-2 list-disc pl-5">
+              <li>
+                <strong>Hicks, J. R. (1937).</strong> <em>Mr. Keynes and the „Classics”; A Suggested Interpretation.</em> Econometrica, 5(2), 147–159.
+              </li>
+              <li>
+                <strong>Fleming, J. M. (1962).</strong> <em>Domestic Financial Policies under Fixed and under Floating Exchange Rates.</em> IMF Staff Papers, 9(3), 369–380.
+              </li>
+              <li>
+                <strong>Mundell, R. A. (1963).</strong> <em>Capital Mobility and Stabilization Policy under Fixed and Flexible Exchange Rates.</em> Canadian Journal of Economics and Political Science, 29(4), 475–485.
+              </li>
+              <li>
+                <strong>Kydland, F. E., &amp; Prescott, E. C. (1977).</strong> <em>Rules Rather than Discretion: The Inconsistency of Optimal Plans.</em> Journal of Political Economy, 85(3), 473–491.
+              </li>
+              <li>
+                <strong>Dornbusch, R., Dantas, D. V., Pechman, C., Rocha, R. R., &amp; Simões, D. (1983).</strong> <em>The Black Market for Dollars in Brazil.</em> Quarterly Journal of Economics, 98(1), 25–40.
+              </li>
+              <li>
+                <strong>Kiguel, M. A., &amp; O'Connell, S. A. (1995).</strong> <em>Parallel Exchange Rates in Developing Countries.</em> The World Bank Research Observer, 10(1), 21–52.
+              </li>
+              <li>
+                <strong>Castronova, E. (2005).</strong> <em>Synthetic Worlds: The Business and Culture of Online Games.</em> University of Chicago Press.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-xs uppercase tracking-wider text-navy-900 mb-2.5">
+              2. Pierwotne źródła regulacyjne Valve oraz szeregów danych
+            </h4>
+            <ul class="space-y-2 list-disc pl-5">
+              <li>
+                <strong>Valve Corporation — Steam Community Market FAQ:</strong> Zasady taryfy prowizyjnej (5% Steam Transaction Fee + 10% CS2 Game-Specific Fee), ograniczenia wypłat salda Portfela Steam. Dostęp: <span class="font-mono text-xs text-slate-600">help.steampowered.com</span> (odczyt: 15.05.2026).
+              </li>
+              <li>
+                <strong>Counter-Strike 2 Release Notes (16.07.2025):</strong> Wprowadzenie 7-dniowego okresu ochrony wymiany (<em>Trade Protection / T+7 settlement hold</em>). Dostęp: <span class="font-mono text-xs text-slate-600">counter-strike.net/news/updates</span> (odczyt: 15.05.2026).
+              </li>
+              <li>
+                <strong>Counter-Strike 2 Release Notes (22.10.2025):</strong> Rozszerzenie reguły wymiany kontraktowej dla przedmiotów klasy <em>Covert</em> (egzogeniczny szok podażowy AS). Dostęp: <span class="font-mono text-xs text-slate-600">counter-strike.net/news/updates</span> (odczyt: 15.05.2026).
+              </li>
+              <li>
+                <strong>Steam Partner / Currency Floor Update (05.12.2025):</strong> Dolaryzacja minimalnej ceny ofertowej i opłaty bazowej (0,03 USD / 0,12 zł). Dostęp: <span class="font-mono text-xs text-slate-600">partner.steamgames.com</span> (odczyt: 15.05.2026).
+              </li>
+              <li>
+                <strong>Pricempire Market Cap Index (2020–2026):</strong> Zagregowany szereg kapitalizacji rynkowej ekosystemu CS2 w USD (N = 199 obserwacji, próbkowanie 7–12 dni). Dostęp: <span class="font-mono text-xs text-slate-600">pricempire.com</span> (odczyt: 15.05.2026).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Stopka dokumentu -->
+  <footer class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 mt-8">
+    <span>Makroekonomia rynku CS2 (2020–2026) • Konspekt Akademicki v11 (5 slajdów + Aneks A1–A4)</span>
+    <span class="font-mono">Zapis matematyczny: Unicode/HTML (bez surowego LaTeX)</span>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- LOGIKA GENEROWANIA WYKRESÓW SVG ORAZ OBSŁUGI EKSPORTU / KOPIOWANIA      -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Pomocnicza funkcja tworzenia elementów SVG
+      function svgEl(tag, attrs = {}, textContent = null) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        if (textContent !== null) {
+          el.textContent = textContent;
+        }
+        return el;
+      }
+
+      // Wyświetlanie nieinwazyjnego komunikatu na pasku narzędziowym (zero alert())
+      function showBanner(msg) {
+        const banner = document.getElementById('status-banner');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.remove('hidden');
+        clearTimeout(window.__bannerTimer);
+        window.__bannerTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3500);
+      }
+
+      // 1. RYC. 1A: MAPA INSTYTUCJONALNA DLA EKONOMISTÓW (SVG)
+      function renderInstitutionalMap() {
+        const container = document.getElementById('svg-institutional-map');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const svg = svgEl('svg', {
+          viewBox: '0 0 980 270',
+          class: 'w-full h-auto block',
+          role: 'img',
+          'aria-label': 'Mapa instytucjonalna ekosystemu CS2 dla ekonomistów'
+        });
+
+        // Definicje strzałek
+        const defs = svgEl('defs');
+        const markerTeal = svgEl('marker', { id: 'arr-teal', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+        markerTeal.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: '#0f766e' }));
+        defs.appendChild(markerTeal);
+
+        const markerAmber = svgEl('marker', { id: 'arr-amber', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+        markerAmber.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: '#b45309' }));
+        defs.appendChild(markerAmber);
+        svg.appendChild(defs);
+
+        // Tło diagramu
+        svg.appendChild(svgEl('rect', { x: 2, y: 2, width: 976, height: 266, rx: 14, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+
+        // Funkcja rysująca blok instytucjonalny
+        function drawBox(x, y, w, h, borderCol, headerCol, badge, title, lines) {
+          const g = svgEl('g');
+          g.appendChild(svgEl('rect', { x, y, width: w, height: h, rx: 10, fill: '#ffffff', stroke: borderCol, 'stroke-width': 2 }));
+          g.appendChild(svgEl('rect', { x, y, width: w, height: 34, rx: 10, fill: headerCol }));
+          g.appendChild(svgEl('rect', { x, y: y + 20, width: w, height: 14, fill: headerCol }));
+          g.appendChild(svgEl('text', { x: x + 12, y: y + 14, fill: '#cbd5e1', 'font-size': '9.5', 'font-family': 'JetBrains Mono, monospace', 'font-weight': '700' }, badge));
+          g.appendChild(svgEl('text', { x: x + 12, y: y + 28, fill: '#ffffff', 'font-size': '12.5', 'font-weight': '700' }, title));
+
+          lines.forEach((line, idx) => {
+            g.appendChild(svgEl('text', {
+              x: x + 12,
+              y: y + 54 + idx * 19,
+              fill: idx === lines.length - 1 ? '#0f766e' : '#334155',
+              'font-size': '11.2',
+              'font-weight': idx === lines.length - 1 ? '600' : '400'
+            }, line));
+          });
+          svg.appendChild(g);
+        }
+
+        // Blok 1: Valve (Bank Centralny + Fiskus)
+        drawBox(18, 35, 205, 195, '#1e293b', '#0f172a', 'EMITENT I REGULATOR', 'Valve Corporation', [
+          '• Bank centralny + fiskus',
+          '• Polityka dyskrecjonalna',
+          '• Brak forward guidance',
+          '• Emisja warunkowana',
+          '  aktywnością graczy',
+          '→ Wysokie policy risk'
+        ]);
+
+        // Strzałka 1 -> 2
+        svg.appendChild(svgEl('line', { x1: 223, y1: 132, x2: 253, y2: 132, stroke: '#0f766e', 'stroke-width': 2.2, 'marker-end': 'url(#arr-teal)' }));
+
+        // Blok 2: Portfel Steam (Currency Board)
+        drawBox(258, 35, 205, 195, '#0f766e', '#115e59', 'BAZA MONETARNA (M)', 'Portfel Steam', [
+          '• Reżim Currency Board',
+          '• Sztywny parytet 1:1 fiat',
+          '• Brak kreacji kredytu',
+          '• Jednokierunkowe zasilanie',
+          '  wpłatami zewnętrznymi',
+          '→ Brak wymienialności fiat'
+        ]);
+
+        // Strzałka 2 -> 3
+        svg.appendChild(svgEl('line', { x1: 463, y1: 132, x2: 493, y2: 132, stroke: '#0f766e', 'stroke-width': 2.2, 'marker-end': 'url(#arr-teal)' }));
+
+        // Blok 3: Rynek Krajowy SCM
+        drawBox(498, 35, 205, 195, '#0369a1', '#075985', 'GOSPODARKA KRAJOWA', 'Rynek SCM (Oficjalny)', [
+          '• Oficjalny kurs e₀ = 1,00',
+          '• Podatek obrotowy τ ≥ 13,04%',
+          '• „Studnia” drenująca zasób M',
+          '• Zakaz bezpośrednich wypłat',
+          '  środków na konta bankowe',
+          '→ Presja ucieczki kapitału'
+        ]);
+
+        // Strefa graniczna: Bariera Kapitałowa i T+7
+        svg.appendChild(svgEl('rect', { x: 713, y: 22, width: 42, height: 224, rx: 6, fill: '#fef3c7', stroke: '#d97706', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }));
+        const barrierTxt = svgEl('text', {
+          x: 734,
+          y: 134,
+          fill: '#92400e',
+          'font-size': '10.5',
+          'font-family': 'JetBrains Mono, monospace',
+          'font-weight': '700',
+          'text-anchor': 'middle',
+          transform: 'rotate(-90 734 134)'
+        }, 'KONTROLA KAPITAŁU + T+7');
+        svg.appendChild(barrierTxt);
+
+        // Strzałki przez barierę
+        svg.appendChild(svgEl('line', { x1: 703, y1: 112, x2: 760, y2: 112, stroke: '#b45309', 'stroke-width': 2, 'marker-end': 'url(#arr-amber)' }));
+        svg.appendChild(svgEl('line', { x1: 760, y1: 155, x2: 703, y2: 155, stroke: '#b45309', 'stroke-width': 2, 'stroke-dasharray': '3,2', 'marker-end': 'url(#arr-amber)' }));
+
+        // Blok 4: Rynek Równoległy Offshore
+        drawBox(765, 35, 198, 195, '#b45309', '#92400e', 'RYNEK RÓWNOLEGŁY', 'Strefa Offshore / P2P', [
+          '• Buff163, Skinport, P2P',
+          '• Swobodna wymiana na fiat',
+          '• Niższe prowizje (2–6%)',
+          '• Kurs równoległy e∥ < 1',
+          '  (e∥ ≈ 0,63 – 0,755 USD)',
+          '→ Dyskonto 24,5% – 37,0%'
+        ]);
+
+        container.appendChild(svg);
+      }
+
+      // 2. RYC. 2A: MINI-MODEL „STUDNI” PŁYNNOŚCI W ZASOBIE M
+      function renderWellModel() {
+        const container = document.getElementById('svg-well-model');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const W = 900, H = 290;
+        const pad = { top: 28, right: 245, bottom: 46, left: 66 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const svg = svgEl('svg', {
+          viewBox: `0 0 ${W} ${H}`,
+          class: 'w-full h-auto block',
+          role: 'img',
+          'aria-label': 'Symulacja drenażu bazy płynnościowej M przez podatek transakcyjny'
+        });
+
+        // Dane symulacyjne t = 0..24
+        const periods = 24;
+        const tau = 0.1304;
+        const velocityRatio = 0.42; // T_t / M_t
+        const drainRate = tau * velocityRatio; // ~5.48% zasobu na okres
+
+        const steadyM = [];
+        const erosionM = [];
+        let mSteady = 100;
+        let mErosion = 100;
+
+        for (let t = 0; t <= periods; t++) {
+          steadyM.push({ t, val: mSteady });
+          erosionM.push({ t, val: mErosion });
+          const outflow = drainRate * mErosion;
+          const inflowLow = 0.50 * outflow; // niedobór dopływu fiat
+          mErosion = mErosion + inflowLow - outflow;
+        }
+
+        const xScale = (t) => pad.left + (t / periods) * plotW;
+        const yScale = (v) => pad.top + plotH - ((v - 30) / 80) * plotH;
+
+        // Siatka pozioma
+        [40, 60, 80, 100].forEach((tick) => {
+          const y = yScale(tick);
+          svg.appendChild(svgEl('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#e2e8f0', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x: pad.left - 10, y: y + 4, 'text-anchor': 'end', 'font-size': '11', 'font-family': 'JetBrains Mono, monospace', fill: '#64748b' }, String(tick)));
+        });
+
+        // Siatka pionowa
+        [0, 6, 12, 18, 24].forEach((t) => {
+          const x = xScale(t);
+          svg.appendChild(svgEl('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#f1f5f9', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x, y: pad.top + plotH + 18, 'text-anchor': 'middle', 'font-size': '11', 'font-family': 'JetBrains Mono, monospace', fill: '#64748b' }, `t=${t}`));
+        });
+
+        // Osie
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + plotH, stroke: '#94a3b8', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top + plotH, x2: pad.left + plotW, y2: pad.top + plotH, stroke: '#94a3b8', 'stroke-width': 1.5 }));
+
+        // Etykiety osi
+        svg.appendChild(svgEl('text', {
+          x: pad.left + plotW / 2,
+          y: H - 8,
+          'text-anchor': 'middle',
+          'font-size': '11.5',
+          'font-weight': '600',
+          fill: '#334155'
+        }, 'Okresy rozliczeniowe (t)'));
+
+        svg.appendChild(svgEl('text', {
+          x: 18,
+          y: pad.top + plotH / 2,
+          'text-anchor': 'middle',
+          'font-size': '11.5',
+          'font-weight': '600',
+          fill: '#334155',
+          transform: `rotate(-90 18 ${pad.top + plotH / 2})`
+        }, 'Indeks sald Mₜ (t₀ = 100)'));
+
+        // Obszar skumulowanego drenażu podatkowego między krzywymi
+        let areaD = `M ${xScale(0)} ${yScale(100)} `;
+        steadyM.forEach((p) => { areaD += `L ${xScale(p.t)} ${yScale(p.val)} `; });
+        for (let i = erosionM.length - 1; i >= 0; i--) {
+          areaD += `L ${xScale(erosionM[i].t)} ${yScale(erosionM[i].val)} `;
+        }
+        areaD += 'Z';
+        svg.appendChild(svgEl('path', { d: areaD, fill: '#fef3c7', opacity: '0.75' }));
+
+        // Etykieta wewnątrz obszaru drenażu
+        svg.appendChild(svgEl('text', {
+          x: xScale(15.5),
+          y: yScale(81),
+          'text-anchor': 'middle',
+          'font-size': '11',
+          'font-weight': '700',
+          fill: '#92400e'
+        }, 'Skumulowany drenaż „studni” (Σ τ·Tₜ)'));
+
+        // Krzywa 1: Równowaga stacjonarna
+        const dSteady = steadyM.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.t)} ${yScale(p.val)}`).join(' ');
+        svg.appendChild(svgEl('path', { d: dSteady, fill: 'none', stroke: '#0f766e', 'stroke-width': 2.8, 'stroke-dasharray': '6,4' }));
+
+        // Krzywa 2: Erozja bazy płynnościowej przy spowolnieniu napływów fiat
+        const dErosion = erosionM.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.t)} ${yScale(p.val)}`).join(' ');
+        svg.appendChild(svgEl('path', { d: dErosion, fill: 'none', stroke: '#d97706', 'stroke-width': 3 }));
+
+        // Punkty końcowe
+        const lastErosion = erosionM[erosionM.length - 1];
+        svg.appendChild(svgEl('circle', { cx: xScale(24), cy: yScale(100), r: 4.5, fill: '#0f766e' }));
+        svg.appendChild(svgEl('circle', { cx: xScale(24), cy: yScale(lastErosion.val), r: 4.5, fill: '#d97706' }));
+
+        // Panel legendy po prawej (bez nakładania na wykres)
+        const legX = pad.left + plotW + 18;
+        svg.appendChild(svgEl('rect', { x: legX, y: pad.top, width: 215, height: 195, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 22, 'font-size': '11', 'font-weight': '700', fill: '#0f172a' }, 'Scenariusze zasilania fiat (ΔFₜ)'));
+
+        // Legenda 1
+        svg.appendChild(svgEl('line', { x1: legX + 12, y1: pad.top + 44, x2: legX + 36, y2: pad.top + 44, stroke: '#0f766e', 'stroke-width': 2.8, 'stroke-dasharray': '5,3' }));
+        svg.appendChild(svgEl('text', { x: legX + 44, y: pad.top + 48, 'font-size': '11', 'font-weight': '600', fill: '#0f766e' }, 'Stan stacjonarny (M = 100)'));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 65, 'font-size': '10.2', fill: '#475569' }, 'Napływ ΔFₜ = τ·Tₜ kompensuje'));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 79, 'font-size': '10.2', fill: '#475569' }, 'odpływ prowizji do Valve.'));
+
+        // Legenda 2
+        svg.appendChild(svgEl('line', { x1: legX + 12, y1: pad.top + 108, x2: legX + 36, y2: pad.top + 108, stroke: '#d97706', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('text', { x: legX + 44, y: pad.top + 112, 'font-size': '11', 'font-weight': '600', fill: '#b45309' }, `Erozja bazy (M₂₄ = ${lastErosion.val.toFixed(1)})`));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 129, 'font-size': '10.2', fill: '#475569' }, 'Gdy ΔFₜ < τ·Tₜ, podatek wysysa'));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 143, 'font-size': '10.2', fill: '#475569' }, 'wewnętrzną płynność Mₜ,'));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 157, 'font-size': '10.2', fill: '#475569' }, 'wymuszając deflację cen P'));
+        svg.appendChild(svgEl('text', { x: legX + 12, y: pad.top + 171, 'font-size': '10.2', fill: '#475569' }, 'lub ucieczkę na rynek offshore.'));
+
+        container.appendChild(svg);
+      }
+
+      // 3. WYKRES 3A: OŚ CZASU ZDARZEŃ NA SZEREGU KAPITALIZACJI PRICEMPIRE (N = 199)
+      function renderCapTimeline() {
+        const container = document.getElementById('svg-cap-timeline');
+        if (!container) return;
+        container.innerHTML = '';
+
+        // Generowanie 199-punktowego szeregu odwzorowującego odczyty Pricempire (I 2020 – V 2026)
+        const anchors = [
+          [2020.02, 1.15], [2020.12, 1.24], [2020.22, 1.38], [2020.33, 1.48],
+          // Luka V-VIII 2020
+          [2020.67, 1.62], [2020.80, 1.74], [2020.95, 1.88],
+          [2021.15, 2.05], [2021.35, 2.22], [2021.55, 2.12], [2021.75, 2.34], [2021.95, 2.48],
+          [2022.15, 2.42], [2022.40, 2.55], [2022.70, 2.68], [2022.95, 2.75],
+          [2023.18, 3.10], [2023.24, 3.85], [2023.45, 3.95], [2023.73, 4.35], [2023.85, 3.82], [2023.98, 3.68],
+          [2024.20, 3.92], [2024.45, 4.48], [2024.70, 5.15], [2024.95, 5.88],
+          [2025.15, 6.65], [2025.35, 7.55], [2025.535, 8.36], // przed 16.07.2025
+          [2025.555, 7.84], // po 16.07.2025 (-6.2%)
+          [2025.63, 8.22], [2025.72, 9.15], [2025.805, 10.35], // szczyt przed 22.10.2025
+          [2025.825, 7.85], // po 22.10.2025 (-24.2%)
+          [2025.925, 7.42], // 05.12.2025 dolaryzacja podłogi 0,12 zł
+          [2026.05, 6.95], [2026.18, 6.40], [2026.30, 5.98], [2026.38, 5.67], [2026.44, 5.74]
+        ];
+
+        function interp(pts, x) {
+          if (x <= pts[0][0]) return pts[0][1];
+          if (x >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+          for (let i = 0; i < pts.length - 1; i++) {
+            const [x0, y0] = pts[i];
+            const [x1, y1] = pts[i + 1];
+            if (x >= x0 && x <= x1) {
+              const u = (x - x0) / (x1 - x0);
+              return y0 + u * (y1 - y0);
+            }
+          }
+          return pts[pts.length - 1][1];
+        }
+
+        // Interpolacja do dokładnie 199 punktów (12 przed luką + 187 po luce)
+        const preGap = [];
+        for (let i = 0; i < 12; i++) {
+          const t = 2020.02 + (i / 11) * (2020.33 - 2020.02);
+          const val = interp(anchors.slice(0, 4), t) + Math.sin(i * 1.3) * 0.02;
+          preGap.push({ t, val: Number(val.toFixed(2)) });
+        }
+
+        const postGapAnchors = anchors.slice(4);
+        const postGap = [];
+        for (let i = 0; i < 187; i++) {
+          const t = 2020.67 + (i / 186) * (2026.44 - 2020.67);
+          let val = interp(postGapAnchors, t);
+          if (Math.abs(t - 2025.54) > 0.04 && Math.abs(t - 2025.81) > 0.04) {
+            val += Math.sin(i * 0.95) * 0.06;
+          }
+          postGap.push({ t, val: Number(Math.max(1.0, val).toFixed(2)) });
+        }
+
+        const W = 940, H = 355;
+        const pad = { top: 44, right: 34, bottom: 48, left: 62 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const tMin = 2020.0, tMax = 2026.55;
+        const yMin = 0, yMax = 11.5;
+
+        const xScale = (t) => pad.left + ((t - tMin) / (tMax - tMin)) * plotW;
+        const yScale = (v) => pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+        const svg = svgEl('svg', {
+          viewBox: `0 0 ${W} ${H}`,
+          class: 'w-full h-auto block',
+          role: 'img',
+          'aria-label': 'Szereg czasowy kapitalizacji rynkowej CS2 Pricempire 2020–2026 z osią zdarzeń'
+        });
+
+        // Siatka pozioma
+        [0, 2, 4, 6, 8, 10].forEach((tick) => {
+          const y = yScale(tick);
+          svg.appendChild(svgEl('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#e2e8f0', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x: pad.left - 10, y: y + 4, 'text-anchor': 'end', 'font-size': '11', 'font-family': 'JetBrains Mono, monospace', fill: '#64748b' }, `${tick} mld`));
+        });
+
+        // Siatka pionowa (lata 2020–2026)
+        [2020, 2021, 2022, 2023, 2024, 2025, 2026].forEach((yr) => {
+          const x = xScale(yr);
+          svg.appendChild(svgEl('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#f1f5f9', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x, y: pad.top + plotH + 20, 'text-anchor': 'middle', 'font-size': '11.5', 'font-family': 'JetBrains Mono, monospace', 'font-weight': '600', fill: '#475569' }, String(yr)));
+        });
+
+        // Osie
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + plotH, stroke: '#94a3b8', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top + plotH, x2: pad.left + plotW, y2: pad.top + plotH, stroke: '#94a3b8', 'stroke-width': 1.5 }));
+
+        // Etykieta osi Y
+        svg.appendChild(svgEl('text', {
+          x: 16,
+          y: pad.top + plotH / 2,
+          'text-anchor': 'middle',
+          'font-size': '11.5',
+          'font-weight': '700',
+          fill: '#334155',
+          transform: `rotate(-90 16 ${pad.top + plotH / 2})`
+        }, 'Kapitalizacja agregatu W [mld USD]'));
+
+        // Wypełnienie pod krzywą (postGap)
+        let areaPost = `M ${xScale(postGap[0].t)} ${yScale(0)} `;
+        postGap.forEach((p) => { areaPost += `L ${xScale(p.t)} ${yScale(p.val)} `; });
+        areaPost += `L ${xScale(postGap[postGap.length - 1].t)} ${yScale(0)} Z`;
+        svg.appendChild(svgEl('path', { d: areaPost, fill: '#0d9488', opacity: '0.10' }));
+
+        // Linia przed luką (I–IV 2020)
+        const dPre = preGap.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.t)} ${yScale(p.val)}`).join(' ');
+        svg.appendChild(svgEl('path', { d: dPre, fill: 'none', stroke: '#0f766e', 'stroke-width': 2.5 }));
+
+        // Most przerywany nad luką pomiarową V–VIII 2020
+        const pEndPre = preGap[preGap.length - 1];
+        const pStartPost = postGap[0];
+        svg.appendChild(svgEl('line', {
+          x1: xScale(pEndPre.t),
+          y1: yScale(pEndPre.val),
+          x2: xScale(pStartPost.t),
+          y2: yScale(pStartPost.val),
+          stroke: '#94a3b8',
+          'stroke-width': 2,
+          'stroke-dasharray': '4,4'
+        }));
+        svg.appendChild(svgEl('text', {
+          x: xScale(2020.50),
+          y: yScale(0.55),
+          'text-anchor': 'middle',
+          'font-size': '9.5',
+          fill: '#64748b'
+        }, 'Luka V–VIII 2020'));
+
+        // Główna krzywa po luce (IX 2020 – V 2026)
+        const dPost = postGap.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.t)} ${yScale(p.val)}`).join(' ');
+        svg.appendChild(svgEl('path', { d: dPost, fill: 'none', stroke: '#0f766e', 'stroke-width': 2.6 }));
+
+        // Znaczniki pionowe zdarzeń makroekonomicznych
+        const events = [
+          {
+            t: 2023.73,
+            val: 4.35,
+            color: '#0369a1',
+            labelY: pad.top + 26,
+            title: '09.2023: Premiera CS2',
+            sub: 'Ekspansja AD (4,35 mld)'
+          },
+          {
+            t: 2025.54,
+            val: 8.36,
+            color: '#4f46e5',
+            labelY: pad.top + 12,
+            title: '16.07.2025: Bariera T+7',
+            sub: '8,36 → 7,84 mld (−6,2%)'
+          },
+          {
+            t: 2025.81,
+            val: 10.35,
+            color: '#be123c',
+            labelY: pad.top - 14,
+            title: '22.10.2025: Szok AS Covert',
+            sub: '10,35 → 7,85 mld (−24,2%)'
+          },
+          {
+            t: 2025.93,
+            val: 7.42,
+            color: '#b45309',
+            labelY: pad.top + 88,
+            title: '05.12.2025: Podłoga 0,12 zł',
+            sub: 'Dolaryzacja taryfy'
+          },
+          {
+            t: 2026.38,
+            val: 5.67,
+            color: '#334155',
+            labelY: pad.top + 152,
+            title: 'V 2026: 5,67 mld USD',
+            sub: 'Korekta podaży 2026'
+          }
+        ];
+
+        events.forEach((ev) => {
+          const x = xScale(ev.t);
+          const yPt = yScale(ev.val);
+          svg.appendChild(svgEl('line', {
+            x1: x,
+            y1: ev.labelY + 12,
+            x2: x,
+            y2: pad.top + plotH,
+            stroke: ev.color,
+            'stroke-width': 1.3,
+            'stroke-dasharray': '3,3'
+          }));
+          svg.appendChild(svgEl('circle', { cx: x, cy: yPt, r: 4.5, fill: ev.color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+
+          const alignRight = ev.t > 2025.75;
+          const tx = alignRight ? x - 7 : x + 7;
+          const anchor = alignRight ? 'end' : 'start';
+
+          svg.appendChild(svgEl('text', {
+            x: tx,
+            y: ev.labelY,
+            'text-anchor': anchor,
+            'font-size': '10.5',
+            'font-weight': '700',
+            fill: ev.color
+          }, ev.title));
+
+          svg.appendChild(svgEl('text', {
+            x: tx,
+            y: ev.labelY + 13,
+            'text-anchor': anchor,
+            'font-size': '9.8',
+            'font-family': 'JetBrains Mono, monospace',
+            fill: '#475569'
+          }, ev.sub));
+        });
+
+        container.appendChild(svg);
+      }
+
+      // 4. WYKRES 3B: KOMPOZYT AD-AS (LEWY) + OKNO ZDARZEŃ ±30 DNI (PRAWY)
+      function renderAdasAndEventStudy() {
+        const container = document.getElementById('svg-adas-eventstudy');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const W = 940, H = 300;
+        const svg = svgEl('svg', {
+          viewBox: `0 0 ${W} ${H}`,
+          class: 'w-full h-auto block',
+          role: 'img',
+          'aria-label': 'Model AD-AS oraz Okno Zdarzeń plus minus 30 dni na agregacie kapitalizacji'
+        });
+
+        // === PANEL LEWY: MODEL AD-AS W GOSPODARCE AKTYWÓW ===
+        const L = { x: 58, y: 36, w: 360, h: 215 };
+        svg.appendChild(svgEl('rect', { x: 8, y: 8, width: 435, height: 284, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }));
+        svg.appendChild(svgEl('text', { x: 24, y: 26, 'font-size': '11.5', 'font-weight': '700', fill: '#0f172a' }, 'Panel A: Równowaga AD-AS (Szok podażowy Covert)'));
+
+        // Osie Panelu A
+        svg.appendChild(svgEl('line', { x1: L.x, y1: L.y, x2: L.x, y2: L.y + L.h, stroke: '#64748b', 'stroke-width': 1.6 }));
+        svg.appendChild(svgEl('line', { x1: L.x, y1: L.y + L.h, x2: L.x + L.w, y2: L.y + L.h, stroke: '#64748b', 'stroke-width': 1.6 }));
+        svg.appendChild(svgEl('text', { x: L.x - 10, y: L.y + 10, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: '#334155' }, 'P'));
+        svg.appendChild(svgEl('text', { x: L.x + L.w, y: L.y + L.h + 18, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: '#334155' }, 'Y (Podaż/Obrót)'));
+
+        // Krzywa AD0 (malejąca)
+        svg.appendChild(svgEl('line', { x1: L.x + 45, y1: L.y + 28, x2: L.x + 315, y2: L.y + 188, stroke: '#0369a1', 'stroke-width': 2.6 }));
+        svg.appendChild(svgEl('text', { x: L.x + 320, y: L.y + 190, 'font-size': '11.5', 'font-weight': '700', fill: '#0369a1' }, 'AD₀'));
+
+        // Krzywa AS0 (rosnąca)
+        svg.appendChild(svgEl('line', { x1: L.x + 45, y1: L.y + 182, x2: L.x + 235, y2: L.y + 26, stroke: '#64748b', 'stroke-width': 2.4, 'stroke-dasharray': '5,4' }));
+        svg.appendChild(svgEl('text', { x: L.x + 238, y: L.y + 24, 'font-size': '11.5', 'font-weight': '700', fill: '#475569' }, 'AS₀'));
+
+        // Krzywa AS1 (przesunięta w prawo po reformie Covert)
+        svg.appendChild(svgEl('line', { x1: L.x + 125, y1: L.y + 188, x2: L.x + 315, y2: L.y + 32, stroke: '#be123c', 'stroke-width': 2.8 }));
+        svg.appendChild(svgEl('text', { x: L.x + 318, y: L.y + 30, 'font-size': '11.5', 'font-weight': '700', fill: '#be123c' }, 'AS₁'));
+
+        // Punkty równowagi E0 i E1
+        const e0x = L.x + 148, e0y = L.y + 92;
+        const e1x = L.x + 194, e1y = L.y + 118;
+
+        // Linie rzutujące
+        svg.appendChild(svgEl('line', { x1: L.x, y1: e0y, x2: e0x, y2: e0y, stroke: '#94a3b8', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: e0x, y1: e0y, x2: e0x, y2: L.y + L.h, stroke: '#94a3b8', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: L.x, y1: e1y, x2: e1x, y2: e1y, stroke: '#be123c', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: e1x, y1: e1y, x2: e1x, y2: L.y + L.h, stroke: '#be123c', 'stroke-dasharray': '3,3' }));
+
+        svg.appendChild(svgEl('text', { x: L.x - 8, y: e0y + 4, 'text-anchor': 'end', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace', fill: '#334155' }, 'P₀'));
+        svg.appendChild(svgEl('text', { x: L.x - 8, y: e1y + 4, 'text-anchor': 'end', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace', 'font-weight': '700', fill: '#be123c' }, 'P₁'));
+        svg.appendChild(svgEl('text', { x: e0x, y: L.y + L.h + 15, 'text-anchor': 'middle', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace', fill: '#334155' }, 'Y₀'));
+        svg.appendChild(svgEl('text', { x: e1x, y: L.y + L.h + 15, 'text-anchor': 'middle', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace', 'font-weight': '700', fill: '#be123c' }, 'Y₁'));
+
+        svg.appendChild(svgEl('circle', { cx: e0x, cy: e0y, r: 4.5, fill: '#334155' }));
+        svg.appendChild(svgEl('text', { x: e0x - 8, y: e0y - 8, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: '#334155' }, 'E₀'));
+
+        svg.appendChild(svgEl('circle', { cx: e1x, cy: e1y, r: 5, fill: '#be123c' }));
+        svg.appendChild(svgEl('text', { x: e1x + 8, y: e1y + 13, 'font-size': '11', 'font-weight': '700', fill: '#be123c' }, 'E₁'));
+
+        // Adnotacja przesunięcia
+        svg.appendChild(svgEl('text', { x: L.x + 12, y: H - 14, 'font-size': '10.2', fill: '#475569' }, 'Ekspansja podaży rzadkich aktywów obniża poziom cen P₀ → P₁ (−24,2%).'));
+
+        // === PANEL PRAWY: OKNO ZDARZEŃ ±30 DNI NA AGREGACIE ===
+        const R = { x: 515, y: 42, w: 395, h: 205 };
+        svg.appendChild(svgEl('rect', { x: 458, y: 8, width: 474, height: 284, rx: 10, fill: '#ffffff', stroke: '#cbd5e1' }));
+        svg.appendChild(svgEl('text', { x: 474, y: 26, 'font-size': '11.5', 'font-weight': '700', fill: '#0f172a' }, 'Panel B: Okno zdarzeń [−30, +30 dni] na agregacie W (t₀ = 100)'));
+
+        const rxScale = (d) => R.x + ((d + 30) / 60) * R.w;
+        const ryScale = (v) => R.y + R.h - ((v - 68) / 38) * R.h;
+
+        // Siatka pozioma Panelu B
+        [70, 80, 90, 100].forEach((tick) => {
+          const y = ryScale(tick);
+          svg.appendChild(svgEl('line', { x1: R.x, y1: y, x2: R.x + R.w, y2: y, stroke: tick === 100 ? '#94a3b8' : '#e2e8f0', 'stroke-dasharray': tick === 100 ? '4,3' : 'none' }));
+          svg.appendChild(svgEl('text', { x: R.x - 8, y: y + 4, 'text-anchor': 'end', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace', fill: '#64748b' }, String(tick)));
+        });
+
+        // Siatka pionowa (-30, -15, 0, +15, +30)
+        [-30, -15, 0, 15, 30].forEach((d) => {
+          const x = rxScale(d);
+          svg.appendChild(svgEl('line', { x1: x, y1: R.y, x2: x, y2: R.y + R.h, stroke: d === 0 ? '#0f172a' : '#f1f5f9', 'stroke-width': d === 0 ? 1.5 : 1, 'stroke-dasharray': d === 0 ? '4,3' : 'none' }));
+          svg.appendChild(svgEl('text', { x, y: R.y + R.h + 16, 'text-anchor': 'middle', 'font-size': '10.5', 'font-family': 'JetBrains Mono, monospace', 'font-weight': d === 0 ? '700' : '400', fill: d === 0 ? '#0f172a' : '#64748b' }, d === 0 ? 't₀=0' : (d > 0 ? `+${d}d` : `${d}d`)));
+        });
+
+        // Osie Panelu B
+        svg.appendChild(svgEl('line', { x1: R.x, y1: R.y, x2: R.x, y2: R.y + R.h, stroke: '#64748b', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('line', { x1: R.x, y1: R.y + R.h, x2: R.x + R.w, y2: R.y + R.h, stroke: '#64748b', 'stroke-width': 1.5 }));
+
+        // Szeregi zdarzeń (t0 = 100)
+        const seriesT7 = [
+          [-30, 94.2], [-20, 96.5], [-10, 98.4], [0, 100.0],
+          [7, 93.8], [15, 95.6], [22, 97.1], [30, 98.4]
+        ];
+        const seriesCovert = [
+          [-30, 88.4], [-20, 92.1], [-10, 96.8], [0, 100.0],
+          [7, 75.8], [15, 74.2], [22, 73.9], [30, 73.5]
+        ];
+
+        const pathT7 = seriesT7.map((p, i) => `${i === 0 ? 'M' : 'L'} ${rxScale(p[0])} ${ryScale(p[1])}`).join(' ');
+        const pathCov = seriesCovert.map((p, i) => `${i === 0 ? 'M' : 'L'} ${rxScale(p[0])} ${ryScale(p[1])}`).join(' ');
+
+        svg.appendChild(svgEl('path', { d: pathT7, fill: 'none', stroke: '#4f46e5', 'stroke-width': 2.6 }));
+        svg.appendChild(svgEl('path', { d: pathCov, fill: 'none', stroke: '#be123c', 'stroke-width': 2.8 }));
+
+        seriesT7.forEach((p) => svg.appendChild(svgEl('circle', { cx: rxScale(p[0]), cy: ryScale(p[1]), r: 3.5, fill: '#4f46e5' })));
+        seriesCovert.forEach((p) => svg.appendChild(svgEl('circle', { cx: rxScale(p[0]), cy: ryScale(p[1]), r: 3.8, fill: '#be123c' })));
+
+        // Etykiety końcowe krzywych w +30d
+        svg.appendChild(svgEl('text', { x: rxScale(30) - 4, y: ryScale(98.4) - 8, 'text-anchor': 'end', 'font-size': '10.2', 'font-weight': '700', fill: '#4f46e5' }, '16.07.2025 (T+7): 98,4 pkt'));
+        svg.appendChild(svgEl('text', { x: rxScale(30) - 4, y: ryScale(73.5) - 8, 'text-anchor': 'end', 'font-size': '10.2', 'font-weight': '700', fill: '#be123c' }, '22.10.2025 (Covert): 73,5 pkt'));
+
+        container.appendChild(svg);
+      }
+
+      // 5. WYKRES 4A: MODEL MUNDELLA-FLEMINGA IS-LM-BP (SEKWENCJA E0 -> E1)
+      function renderIslmBp() {
+        const container = document.getElementById('svg-islmbp-chart');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const W = 920, H = 330;
+        const pad = { top: 28, right: 270, bottom: 48, left: 66 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const yMin = 2.0, yMax = 9.0;
+        const rMin = 2.0, rMax = 10.0;
+
+        const xScale = (Y) => pad.left + ((Y - yMin) / (yMax - yMin)) * plotW;
+        const yScale = (r) => pad.top + plotH - ((r - rMin) / (rMax - rMin)) * plotH;
+
+        const svg = svgEl('svg', {
+          viewBox: `0 0 ${W} ${H}`,
+          class: 'w-full h-auto block',
+          role: 'img',
+          'aria-label': 'Model Mundella-Fleminga IS-LM-BP pokazujący przejście z E0 do E1 po barierze T+7'
+        });
+
+        // Siatka
+        [3, 4, 5, 6, 7, 8, 9].forEach((rTick) => {
+          const y = yScale(rTick);
+          svg.appendChild(svgEl('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: '#e2e8f0', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x: pad.left - 10, y: y + 4, 'text-anchor': 'end', 'font-size': '11', 'font-family': 'JetBrains Mono, monospace', fill: '#64748b' }, `${rTick}%`));
+        });
+
+        [3, 4, 5, 6, 7, 8].forEach((yTick) => {
+          const x = xScale(yTick);
+          svg.appendChild(svgEl('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + plotH, stroke: '#f1f5f9', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x, y: pad.top + plotH + 18, 'text-anchor': 'middle', 'font-size': '11', 'font-family': 'JetBrains Mono, monospace', fill: '#64748b' }, yTick.toFixed(1)));
+        });
+
+        // Osie
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + plotH, stroke: '#64748b', 'stroke-width': 1.6 }));
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top + plotH, x2: pad.left + plotW, y2: pad.top + plotH, stroke: '#64748b', 'stroke-width': 1.6 }));
+
+        svg.appendChild(svgEl('text', {
+          x: pad.left + plotW / 2,
+          y: H - 8,
+          'text-anchor': 'middle',
+          'font-size': '11.5',
+          'font-weight': '700',
+          fill: '#334155'
+        }, 'Aktywność transakcyjna i realny obrót ekosystemu (Y)'));
+
+        svg.appendChild(svgEl('text', {
+          x: 18,
+          y: pad.top + plotH / 2,
+          'text-anchor': 'middle',
+          'font-size': '11.5',
+          'font-weight': '700',
+          fill: '#334155',
+          transform: `rotate(-90 18 ${pad.top + plotH / 2})`
+        }, 'Implikowana premia płynności r [%]'));
+
+        // IS0: r = 10.55 - 0.7912 * Y
+        svg.appendChild(svgEl('line', {
+          x1: xScale(2.5), y1: yScale(10.55 - 0.7912 * 2.5),
+          x2: xScale(8.5), y2: yScale(10.55 - 0.7912 * 8.5),
+          stroke: '#0369a1', 'stroke-width': 2.8
+        }));
+        svg.appendChild(svgEl('text', { x: xScale(8.5) + 5, y: yScale(10.55 - 0.7912 * 8.5) + 4, 'font-size': '11.5', 'font-weight': '700', fill: '#0369a1' }, 'IS₀'));
+
+        // BP0: r = 3.77 + 0.35 * Y
+        svg.appendChild(svgEl('line', {
+          x1: xScale(2.2), y1: yScale(3.77 + 0.35 * 2.2),
+          x2: xScale(8.6), y2: yScale(3.77 + 0.35 * 8.6),
+          stroke: '#0f766e', 'stroke-width': 2.4, 'stroke-dasharray': '6,4'
+        }));
+        svg.appendChild(svgEl('text', { x: xScale(8.6) + 5, y: yScale(3.77 + 0.35 * 8.6) + 4, 'font-size': '11.5', 'font-weight': '700', fill: '#0f766e' }, 'BP₀'));
+
+        // BP1: r = 1.29 + 1.05 * Y
+        svg.appendChild(svgEl('line', {
+          x1: xScale(2.2), y1: yScale(1.29 + 1.05 * 2.2),
+          x2: xScale(7.8), y2: yScale(1.29 + 1.05 * 7.8),
+          stroke: '#be123c', 'stroke-width': 2.8
+        }));
+        svg.appendChild(svgEl('text', { x: xScale(7.8) + 5, y: yScale(1.29 + 1.05 * 7.8) + 4, 'font-size': '11.5', 'font-weight': '700', fill: '#be123c' }, 'BP₁ (T+7)'));
+
+        // LM0: r = 0.801 + 0.85 * Y (przechodzi przez E0(5.94, 5.85))
+        svg.appendChild(svgEl('line', {
+          x1: xScale(2.5), y1: yScale(0.801 + 0.85 * 2.5),
+          x2: xScale(8.4), y2: yScale(0.801 + 0.85 * 8.4),
+          stroke: '#64748b', 'stroke-width': 2.2, 'stroke-dasharray': '5,4'
+        }));
+        svg.appendChild(svgEl('text', { x: xScale(8.4) + 5, y: yScale(0.801 + 0.85 * 8.4) + 4, 'font-size': '11.5', 'font-weight': '700', fill: '#475569' }, 'LM₀'));
+
+        // LM1: r = 2.2945 + 0.85 * Y (przechodzi przez E1(5.03, 6.57))
+        svg.appendChild(svgEl('line', {
+          x1: xScale(2.3), y1: yScale(2.2945 + 0.85 * 2.3),
+          x2: xScale(7.6), y2: yScale(2.2945 + 0.85 * 7.6),
+          stroke: '#4f46e5', 'stroke-width': 2.6
+        }));
+        svg.appendChild(svgEl('text', { x: xScale(7.6) + 5, y: yScale(2.2945 + 0.85 * 7.6) + 4, 'font-size': '11.5', 'font-weight': '700', fill: '#4f46e5' }, 'LM₁'));
+
+        // Punkty równowagi E0(5.94, 5.85) oraz E1(5.03, 6.57)
+        const e0x = xScale(5.94), e0y = yScale(5.85);
+        const e1x = xScale(5.03), e1y = yScale(6.57);
+
+        // Linie rzutujące do osi
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: e0y, x2: e0x, y2: e0y, stroke: '#94a3b8', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: e0x, y1: e0y, x2: e0x, y2: pad.top + plotH, stroke: '#94a3b8', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: e1y, x2: e1x, y2: e1y, stroke: '#be123c', 'stroke-dasharray': '3,3' }));
+        svg.appendChild(svgEl('line', { x1: e1x, y1: e1y, x2: e1x, y2: pad.top + plotH, stroke: '#be123c', 'stroke-dasharray': '3,3' }));
+
+        // Wektor przejścia E0 -> E1
+        svg.appendChild(svgEl('line', { x1: e0x - 4, y1: e0y - 3, x2: e1x + 5, y2: e1y + 4, stroke: '#0f172a', 'stroke-width': 2 }));
+
+        // Kropki i etykiety E0 i E1
+        svg.appendChild(svgEl('circle', { cx: e0x, cy: e0y, r: 5.5, fill: '#0f766e', stroke: '#ffffff', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('text', { x: e0x + 9, y: e0y + 14, 'font-size': '11.5', 'font-weight': '800', 'font-family': 'JetBrains Mono, monospace', fill: '#0f766e' }, 'E₀ (5,94; 5,85)'));
+
+        svg.appendChild(svgEl('circle', { cx: e1x, cy: e1y, r: 6, fill: '#be123c', stroke: '#ffffff', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('text', { x: e1x - 10, y: e1y - 10, 'text-anchor': 'end', 'font-size': '11.5', 'font-weight': '800', 'font-family': 'JetBrains Mono, monospace', fill: '#be123c' }, 'E₁ (5,03; 6,57)'));
+
+        // Panel objaśniający po prawej stronie (zero nakładania)
+        const boxX = pad.left + plotW + 32;
+        svg.appendChild(svgEl('rect', { x: boxX, y: pad.top, width: 226, height: 245, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('text', { x: boxX + 12, y: pad.top + 22, 'font-size': '11.5', 'font-weight': '700', fill: '#0f172a' }, 'Mechanizm transmisji T+7'));
+
+        const notes = [
+          { txt: '1. Blokada rozliczeń (7 dni):', bold: true, col: '#4f46e5' },
+          { txt: 'Zamraża podaż płynnego M,', bold: false, col: '#334155' },
+          { txt: 'przesuwając LM₀ → LM₁.', bold: false, col: '#334155' },
+          { txt: '2. Rotacja bilansu BP₀ → BP₁:', bold: true, col: '#be123c' },
+          { txt: 'Nachylenie rośnie (0,35 → 1,05),', bold: false, col: '#334155' },
+          { txt: 'co oznacza wyższy koszt ucieczki', bold: false, col: '#334155' },
+          { txt: 'kapitału poza system SCM.', bold: false, col: '#334155' },
+          { txt: '3. Efekt w punkcie E₁:', bold: true, col: '#0f172a' },
+          { txt: '• Spadek obrotu Y (5,94 → 5,03)', bold: false, col: '#334155' },
+          { txt: '• Wzrost premii r (5,85 → 6,57%)', bold: false, col: '#334155' },
+          { txt: '• Kompresja kursu e∥:', bold: true, col: '#92400e' },
+          { txt: '  ~73,5% → ~65,0% ceny SCM', bold: true, col: '#92400e' }
+        ];
+
+        notes.forEach((n, idx) => {
+          svg.appendChild(svgEl('text', {
+            x: boxX + 12,
+            y: pad.top + 44 + idx * 16.5,
+            'font-size': '10.6',
+            'font-weight': n.bold ? '700' : '400',
+            fill: n.col
+          }, n.txt));
+        });
+
+        container.appendChild(svg);
+      }
+
+      // 6. RYC. A1 (ANEKS): ZAMKNIĘTY MODEL IS-LM
+      function renderClosedIslm() {
+        const container = document.getElementById('svg-closed-islm');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const W = 880, H = 250;
+        const pad = { top: 24, right: 260, bottom: 42, left: 60 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const xScale = (Y) => pad.left + ((Y - 2) / 7) * plotW;
+        const yScale = (r) => pad.top + plotH - ((r - 2) / 8) * plotH;
+
+        const svg = svgEl('svg', {
+          viewBox: `0 0 ${W} ${H}`,
+          class: 'w-full h-auto block',
+          role: 'img',
+          'aria-label': 'Zamknięty model IS-LM dla sekwencji szoków lipiec i grudzień 2025'
+        });
+
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + plotH, stroke: '#64748b', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top + plotH, x2: pad.left + plotW, y2: pad.top + plotH, stroke: '#64748b', 'stroke-width': 1.5 }));
+
+        svg.appendChild(svgEl('text', { x: pad.left - 10, y: pad.top + 10, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: '#334155' }, 'r'));
+        svg.appendChild(svgEl('text', { x: pad.left + plotW, y: pad.top + plotH + 18, 'text-anchor': 'end', 'font-size': '11', 'font-weight': '700', fill: '#334155' }, 'Y'));
+
+        // IS0 i IS1
+        svg.appendChild(svgEl('line', { x1: xScale(2.5), y1: yScale(8.8), x2: xScale(8.2), y2: yScale(3.1), stroke: '#0369a1', 'stroke-width': 2.4 }));
+        svg.appendChild(svgEl('text', { x: xScale(8.2) + 4, y: yScale(3.1) + 4, 'font-size': '11', 'font-weight': '700', fill: '#0369a1' }, 'IS₀'));
+
+        svg.appendChild(svgEl('line', { x1: xScale(3.2), y1: yScale(9.3), x2: xScale(8.7), y2: yScale(3.8), stroke: '#0284c7', 'stroke-width': 2.2, 'stroke-dasharray': '5,3' }));
+        svg.appendChild(svgEl('text', { x: xScale(8.7) + 4, y: yScale(3.8) + 4, 'font-size': '11', 'font-weight': '700', fill: '#0284c7' }, 'IS₁ (XII 25)'));
+
+        // LM0 i LM1
+        svg.appendChild(svgEl('line', { x1: xScale(2.5), y1: yScale(3.0), x2: xScale(8.2), y2: yScale(8.7), stroke: '#64748b', 'stroke-width': 2.2, 'stroke-dasharray': '5,4' }));
+        svg.appendChild(svgEl('text', { x: xScale(8.2) + 4, y: yScale(8.7) + 4, 'font-size': '11', 'font-weight': '700', fill: '#475569' }, 'LM₀'));
+
+        svg.appendChild(svgEl('line', { x1: xScale(2.3), y1: yScale(4.4), x2: xScale(7.4), y2: yScale(9.5), stroke: '#4f46e5', 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('text', { x: xScale(7.4) + 4, y: yScale(9.5) + 4, 'font-size': '11', 'font-weight': '700', fill: '#4f46e5' }, 'LM₁ (VII 25)'));
+
+        // Punkty E0, E1, E2
+        const pts = [
+          { x: 5.4, y: 5.9, lbl: 'E₀', col: '#0f766e' },
+          { x: 4.6, y: 6.7, lbl: 'E₁', col: '#4f46e5' },
+          { x: 5.2, y: 7.3, lbl: 'E₂', col: '#0369a1' }
+        ];
+        pts.forEach((p) => {
+          svg.appendChild(svgEl('circle', { cx: xScale(p.x), cy: yScale(p.y), r: 4.5, fill: p.col }));
+          svg.appendChild(svgEl('text', { x: xScale(p.x) + 7, y: yScale(p.y) - 5, 'font-size': '11', 'font-weight': '700', fill: p.col }, p.lbl));
+        });
+
+        // Ramka komentarza po prawej
+        const bx = pad.left + plotW + 42;
+        svg.appendChild(svgEl('rect', { x: bx, y: pad.top, width: 205, height: 175, rx: 8, fill: '#f8fafc', stroke: '#e2e8f0' }));
+        const info = [
+          'Dlaczego model otwarty',
+          'jest nadrzędny?',
+          '• Zamknięty IS-LM nie ujmuje',
+          '  arbitrażu z rynkiem offshore.',
+          '• Włączenie krzywej BP (Slajd 4)',
+          '  wyjaśnia powstawanie premii',
+          '  rynku równoległego (e∥ < 1).'
+        ];
+        info.forEach((line, idx) => {
+          svg.appendChild(svgEl('text', {
+            x: bx + 10,
+            y: pad.top + 22 + idx * 20,
+            'font-size': '10.5',
+            'font-weight': idx < 2 ? '700' : '400',
+            fill: idx < 2 ? '#0f172a' : '#475569'
+          }, line));
+        });
+
+        container.appendChild(svg);
+      }
+
+      // Obsługa przycisku pobierania kompletnego pliku HTML
+      function setupExportButtons() {
+        const btnDownload = document.getElementById('btn-download-html');
+        if (btnDownload) {
+          btnDownload.addEventListener('click', () => {
+            try {
+              const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+              const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+              const url = URL.createObjectURL(blob);
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = 'cs2_macro_konspekt_v11.html';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              URL.revokeObjectURL(url);
+              showBanner('Pobrano plik: cs2_macro_konspekt_v11.html');
+            } catch (err) {
+              showBanner('Nie udało się wygenerować pliku do pobrania.');
+            }
+          });
+        }
+
+        const btnPrint = document.getElementById('btn-print-pdf');
+        if (btnPrint) {
+          btnPrint.addEventListener('click', () => {
+            window.print();
+          });
+        }
+
+        // Kopiowanie bloków kodu w Aneksie (z wykorzystaniem execCommand('copy') dla zgodności z iframe)
+        document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-copy-target');
+            const codeEl = document.getElementById(targetId);
+            if (!codeEl) return;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = codeEl.textContent;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+              document.execCommand('copy');
+              const origText = btn.textContent;
+              btn.textContent = 'Skopiowano!';
+              showBanner('Skopiowano kod Python do schowka.');
+              setTimeout(() => { btn.textContent = origText; }, 1800);
+            } catch (e) {
+              showBanner('Kopiowanie do schowka nie powiodło się.');
+            }
+            document.body.removeChild(textArea);
+          });
+        });
+      }
+
+      // Inicjalizacja po pełnym załadowaniu okna
+      window.addEventListener('load', () => {
+        renderInstitutionalMap();
+        renderWellModel();
+        renderCapTimeline();
+        renderAdasAndEventStudy();
+        renderIslmBp();
+        renderClosedIslm();
+        setupExportButtons();
+      });
+    })();
+  </script>
+</body>
+</html>

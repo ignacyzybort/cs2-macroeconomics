@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Makroekonomia rynku CS2 (2020–2026) – Konspekt Akademicki</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f9fafb;
+        }
+        h1 {
+            color: #111827;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #1f2937;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 6px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #374151;
+            margin-top: 25px;
+        }
+        p, li {
+            font-size: 16px;
+        }
+        ul {
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .meta-box {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .slide-container {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            padding: 25px 30px;
+            margin-bottom: 35px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .speaker-notes {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .speaker-notes strong {
+            color: #1d4ed8;
+        }
+        /* Color coded diff styles */
+        del {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            text-decoration: line-through;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        ins {
+            background-color: #dcfce7;
+            color: #15803d;
+            text-decoration: none;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        .comment-tag {
+            background-color: #fef3c7;
+            color: #b45309;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+            font-style: italic;
+            border: 1px solid #fde68a;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            color: #374151;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Makroekonomia rynku CS2 (2020–2026) <span class="badge">Konspekt Akademicki v3.0</span></h1>
+    
+    <div class="meta-box">
+        <p><strong>Tytuł roboczy:</strong> Niewidzialna ręka w cyfrowym świecie – rynek CS2 jako <del>model zamkniętej gospodarki makroekonomicznej</del> <ins>laboratorium makroekonomiczne</ins>.</p>
+        <p><strong>Teza główna (35 słów):</strong> <del>Wirtualny rynek CS2 funkcjonuje jako pełnoprawna gospodarka narodowa, w której zagregowane wyceny aktywów podlegają rygorystycznym prawom makroekonomicznym: polityce monetarnej i fiskalnej emitenta, sztywnemu kursowi walutowemu (parytet 1:1 do walut fiat), cyklicznym wstrząsom zagregowanego popytu (AD) i podaży (AS) oraz międzynarodowym przepływom kapitału w strefie offshore.</del> <ins>Wirtualny rynek CS2 stanowi unikalne laboratorium makroekonomiczne (quasi-gospodarkę wymienną): mimo braku rynku pracy i realnej produkcji dóbr konsumpcyjnych, zagregowane wyceny oraz płynność dają się opisać za pomocą polityki fiskalnej, sztywnego kursu 1:1 i przepływów offshore.</ins></p>
+    </div>
+
+    <!-- Slajd 1 -->
+    <div class="slide-container">
+        <h2>Slajd 1: Architektura ekosystemu – Emitent, asymetria informacji i podaż pierwotna</h2>
+        <ul>
+            <li><strong>Monopol regulacyjny i <del>zamknięty obieg</del> <ins>obieg zamknięty de iure</ins>:</strong> Valve pełni funkcję absolutnego banku centralnego oraz <del>rządu</del> <ins>regulatora fiskalnego</ins>. Oficjalny ekosystem jest skonstruowany jako gospodarka zamknięta <span class="comment-tag">[DODANO: de iure – pozbawiona]</span> <del>bez</del> oficjalnego kanału wypłaty środków do walut fiducjarnych (fiat), <span class="comment-tag">[DODANO: co stanowi punkt wyjścia do powstawania równoległego rynku zewnętrznego (Slajd 5)]</span>.</li>
+            <li><strong>Asymetria informacji i ryzyko regulacyjne (Policy Risk):</strong> Emitent działa w warunkach pełnej <del>nieprzejrzystości</del> <ins>uznaniowości</ins> decyzyjnej – nie publikuje harmonogramu zmian parametrów <del>monetarnych ani</del> podatkowych <span class="comment-tag">[DODANO: ani reguł podaży]</span>, wywołując nagłe, egzogeniczne szoki rynkowe poprzez aktualizacje gry.</li>
+            <li><strong><del>Polityka monetarna</del> <ins>Podaż pierwotna</ins> oparta na „pracy” (Proof-of-Work):</strong> Choć Valve kontroluje strukturę i alokację (które skrzynki <del>są</del> <ins>znajdują się</ins> w puli aktywnej, a które w rzadkiej), <del>faktyczny</del> <ins>bieżący</ins> przyrost podaży zależy od aktywności bazy użytkowników. <del>Podaż nowych aktywów (skrzynek) trafia</del> <ins>Nowe skrzynki trafiają</ins> na rynek wyłącznie jako wynagrodzenie za „pracę” (zdobycie poziomu raz w tygodniu), co wiąże <del>inflację</del> <ins>ekspansję</ins> podażową bezpośrednio z liczbą aktywnych graczy.</li>
+        </ul>
+        <p><strong>Kapitalizacja rynku CS vs. Podaż pracy (2020–2026):</strong> Zestawienie łącznej kapitalizacji rynkowej (mld USD wg Pricempire) ze szczytową liczbą graczy online (mln graczy wg SteamDB jako <del>miara</del> <ins>miarą</ins> zagregowanej bazy „siły roboczej”): <em>[Miejsce na wykres 1]</em></p>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Oficjalna architektura rynku CS2 przypomina gospodarkę zamkniętą <em>de iure</em>: Valve pełni rolę banku centralnego i regulatora fiskalnego, blokując wypłaty do walut fiat. Emitent działa w warunkach uznaniowości, nie zapowiadając zmian podatków ani reguł emisji. Podaż pierwotna skrzynek zależy od cotygodniowej aktywności graczy. Na Wykresie 1 kapitalizacja zestawiona jest z bazą aktywnych graczy jako przybliżeniem (*proxy*) podaży pracy, pamiętając że *peak concurrent players* nie równa się unikalnym kontom dropowym.
+        </div>
+    </div>
+
+    <!-- Slajd 2 -->
+    <div class="slide-container">
+        <h2>Slajd 2: Struktura podaży i sześć klas aktywów</h2>
+        <p>Gospodarka CS2 dzieli się na sześć sektorów o odmiennej elastyczności podaży:</p>
+        <ol>
+            <li><strong>Skrzynki z puli aktywnej (Active Drop Pool) – Surowce o stałej inflacji:</strong> Aktywa o charakterze inflacyjnym. Ich podaż <del>na rynku nieustannie</del> rośnie <del>wprost</del> proporcjonalnie do <del>liczby aktywnych</del> <ins>aktywności</ins> graczy (*Proof-of-Work*). <del>Posiadają bardzo wysoką płynność, ale ich cena jest zbijana przez ciągłą nadpodaż, dopóki emitent (Valve) nie usunie ich z puli.</del> <ins>Charakteryzują się wysoką płynnością, lecz ich cena pozostaje pod presją stałej nadpodaży, dopóki emitent nie usunie ich z puli aktywnej.</ins></li>
+            <li><strong>Skrzynki wycofane (Discontinued) – Aktywa <del>hiperdeflacyjne</del> <ins>deflacyjne</ins> o zerowej nowej <del>podaży</del> <ins>emisji</ins>:</strong> Całkowite usunięcie z puli dropów oznacza <del>że nowa podaż wynosi równe zero</del> <ins>zerową podaż pierwotną – w ujęciu sektorowym ich krzywa podaży staje się pionowa (doskonale nieelastyczna)</ins>. Ponieważ gracze nieustannie je otwierają (bezpowrotnie „paląc” je w systemie), <del>całkowita liczba</del> <ins>łączny zasób</ins> tych skrzynek <del>w ekosystemie</del> systematycznie <del>i nieodwracalnie</del> maleje.</li>
+            <li><strong>Przedmioty eventowe (Naklejki z Majorów, Souveniry) – Emisje zamknięte i aktywa spekulacyjne:</strong> Ekwiwalent rynkowych IPO <del>(Initial Public Offering)</del> o ograniczonym oknie czasowym <span class="comment-tag">[DODANO: sprzedaży przez emitenta]</span>. <del>Valve sprzedaje je tylko przez krótki okres. Ich</del> <ins>Po zakończeniu wydarzenia</ins> wycena <del>po zakończeniu eventu</del> opiera się <del>w 100%</del> <ins>wyłącznie</ins> na rynku wtórnym, co czyni je głównym celem baniek spekulacyjnych (FOMO) oraz <del>masowych wyprzedaży (jak w przypadku naklejek z Paris 2023)</del> <ins>gwałtownych korekt (np. po turniejach Paris 2023 czy Budapest 2025)</ins>.</li>
+            <li><strong>Przedmioty z Armory (Armory Pass) – Systemy kredytowe i waluty celowe <del>(CBDC)</del>:</strong> <del>Nowy mechanizm ekonomiczny. Przepustka działa jak system kredytowy – gracz kupuje prawo do "zdobycia" określonej liczby gwiazdek (kredytów), które może wymienić na specyficzne dobra. To odgórnie sterowana alokacja kapitału, w której Valve zmusza graczy do wyboru między różnymi nagrodami, regulując w ten sposób ich rzadkość.</del> <ins>Mechanizm odgórnie sterowanej alokacji kapitału: gracz nabywa przepustkę i wypracowuje gwiazdki (kredyty celowe), które wymienia na wybrane pule przedmiotów, co pozwala Valve bezpośrednio regulować strukturę rzadkości nowych kolekcji.</ins></li>
+            <li><strong>Skiny z weekly drop (Dropy konsumpcyjne) – Dobra powszechnego użytku (FMCG):</strong> Przedmioty o najniższej rzadkości i <del>ogromnej</del> <ins>masowej</ins> podaży. Nie <del>mają wartości inwestycyjnej</del> <ins>pełnią funkcji tezauryzacyjnej</ins>, a ich <del>rynkowa</del> cena <span class="comment-tag">[DODANO: rynkowa]</span> dąży do <del>absolutnego minimum. Pełnią jednak kluczową rolę jako "paliwo" do kontraktów.</del> <ins>podłogi regulacyjnej – stanowią jednak podstawowy surowiec wsadowy dla kontraktów wymiany.</ins></li>
+            <li><strong>Trade-up Contracts (Kontrakty) – Sektor <del>przemysłowy</del> <ins>przetwórczy</ins> i redukcja podaży:</strong> <del>W ekonomii CS2 kontrakt nie jest aktywem, lecz procesem transformacji. Gracz "pali" (niszczy) 10 aktywów niższej klasy, aby wyprodukować 1 aktywo wyższej klasy. Jest to genialny makroekonomiczny mechanizm deflacyjny, który nieustannie zdejmuje z rynku nadmiar tanich przedmiotów, zapobiegając hiperinflacji podaży w najniższych warstwach rynku.</del> <ins>Proces transformacji przemysłowej, w którym gracz bezpowrotnie niszczy („spala”) 10 aktywów niższej klasy (lub 5 klasy Covert po aktualizacji z października 2025 r.), aby wytworzyć 1 dobro wyższej klasy. Działa jak automatyczny stabilizator deflacyjny zdejmujący nadwyżkę tanich przedmiotów z rynku.</ins></li>
+        </ol>
+        <p><strong>Dynamiczny Indeks Łańcuchowy Point-in-Time (2020–2026):</strong> Podział skrzynek na dwa rozłączne koszyki <span class="comment-tag">[DODANO: (aktywne vs. wycofane)]</span> według faktycznego statusu w danym <del>roku</del> <ins>momencie, eliminujący błąd przeżywalności (survivorship bias) oraz look-ahead bias</ins> (N rośnie z 26 do 38 <del>sztuk</del> <ins>skrzynek</ins>, finalny wzrost koszyka wycofanego: <strong>7,1x</strong> oraz <strong>~10,6x</strong>): <em>[Miejsce na wykres 2]</em></p>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Ekosystem dzieli się na sześć sektorów o skrajnie różnej elastyczności podaży. Kluczowy podział zachodzi między skrzynkami aktywnymi a wycofanymi, dla których nowa emisja wynosi zero. Wykres 2 prezentuje indeks łańcuchowy point-in-time, który eliminuje survivorship bias i pokazuje rzeczywisty, skumulowany wzrost rzadkości wycofanych aktywów (7,1x do ~10,6x).
+        </div>
+    </div>
+
+    <!-- Slajd 3 -->
+    <div class="slide-container">
+        <h2>Slajd 3: Polityka fiskalna, <del>unikalność</del> <ins>mikrostruktura</ins> SCM i kotwica nominalna fiat</h2>
+        <ul>
+            <li><strong>Bezpośrednia denominacja w walutach fiat <del>(Direct Fiat Denomination)</del> <ins>(kotwica nominalna)</ins>:</strong> W przeciwieństwie do banków centralnych Valve nie <del>“drukuje” salda w “Portfelu Steam” uzytkownika. Kazda jednostka ma pokrycie i jest denominowana w walutach fiat (pln, usd, eur) i ma realna wartosc uzytkowa poza gospodarka cs2 - sluzy do zakupu gier oraz fizycznego sprzetu na platformie - dodatkowo stanowi uniwersalny standard fiskalny dla wszystkich gier kozystajacych z SCM (CS2, Dota 2, Rust).</del> <ins>kreuje salda kredytowego w Portfelu Steam. Każda jednostka salda posiada pokrycie w walutach fiducjarnych (PLN, USD, EUR) i ma realną wartość użytkową poza ekosystemem CS2 – służy do zakupu gier oraz sprzętu fizycznego na platformie Steam, co stanowi naturalną kotwicę antyinflacyjną.</ins></li>
+            <li><span class="comment-tag">[SCALONO Z PUNKTEM POWYŻEJ I POPRAWIONO LITERÓWKI]</span></li>
+            <li><strong><del>Podatek regresywny i zdolaryzowana cena minimalna (0,12 zł)</del> <ins>Regresywny podatek transakcyjny i zdolaryzowana podłoga cenowa (0,12 zł)</ins>:</strong> Każda transakcja na <del>SCM</del> <ins>Rynku Społeczności Steam (SCM)</ins> obciążona jest <del>opłatą</del> <ins>prowizją narzutową 15% (</ins>5% <span class="comment-tag">[DODANO: opłaty]</span> Steam + 10% <span class="comment-tag">[DODANO: opłaty wydawcy]</span> CS2<ins>)</ins>. Od grudnia 2025 r. Valve powiązało <del>minimum z dolarem</del> <ins>progi minimalne z dolarem amerykańskim</ins> (min. 0,01 USD <span class="comment-tag">[DODANO: netto dla sprzedającego oraz min. 0,01 USD]</span> na każdą z <del>3 składowych</del> <ins>dwóch opłat</ins>, łącznie 0,03 USD <span class="comment-tag">[DODANO: brutto]</span>), co w Polsce ustaliło sztywną <strong>cenę minimalną na poziomie 0,12 zł</strong> (wobec dawnych 0,03 zł). <del>Tworzy to silną podłogę cenową, zamraża obrót najtańszych dóbr i winduje efektywną stopę podatkową na dole skali do ~64%–71%.</del> <ins>Przy cenie minimalnej 0,12 zł brutto sprzedający otrzymuje 0,04 zł netto, a łączna opłata wynosi 0,08 zł (0,04 zł Steam + 0,04 zł CS2), co winduje efektywną stopę podatkową τ_eff = opłata / cena brutto do 66,67% (w paśmie ~64%–71% przy zaokrągleniach kursowych). Dopiero powyżej progu ok. 0,61 zł brutto (gdy 15% prowizji przekracza minimum 0,02 USD) podatek przechodzi w reżim proporcjonalny ze stałą efektywną stopą 13,04% (15/115 ceny brutto).</ins></li>
+            <li><strong>Prędkość obiegu pieniądza (Velocity of Money):</strong> Zgodnie z <del>klasycznym</del> równaniem wymiany Fishera (M · V = P · Y), <del>prędkość obiegu pieniądza ma dla Valve kluczowe znaczenie. Im wyższe V (czyli im wyższy wolumen i częstotliwość handlu), tym szybciej kapitał systemowy znika przez 15% podatek. Krótko mówiąc: wysoka płynność na rynku błyskawicznie drenuje system z pieniędzy, zmuszając użytkowników do ciągłego transferu nowych, realnych środków (fiat) na platformę.</del> <ins>wysoka prędkość obiegu V na SCM błyskawicznie drenuje zasób sald użytkowników poprzez podatek 13,04%+, wymuszając stały dopływ nowego kapitału fiat z zewnątrz.</ins></li>
+            <li><strong>Krzywa Laffera <del>i ucieczka do “szarej strefy” (system “offshore”)</del> <ins>(analogia) i ucieczka do strefy offshore</ins>:</strong> <del>15% podatku, twardy limitu ceny maksymalnej na SCM (ok.2000usd) oraz brak mozliwosci bezposredniej mozliwosci wyplaty srodkow doprowadził do klasycznego zjawiska ucieczki kapitału. Inwestorzy przenieśli obrót na zewnętrzne platformy third-party (np.Buff163, csfloat), gdzie prowizje wynosza jednocyfrowe wartosci lub nawet ulamki procenta, a transakcje rozliczane sa przelewami bankowymi lub w kryptowalutach. Valve calkowicie utracilo kontrole fiskalna nad najdrozszymi przedmiotami w swojej wlasnej gospodarce. Jest to ksiazkowy przyklad powstania szarej strefy w wyniku opresyjnej polityki fiskalnej centralnego emitenta, co zmusza Valve do agresywnych regulacji (np czasowe blokady handlu nakladane na przedmiot)</del> <ins>Wysokie opodatkowanie obrotowe, limit ceny maksymalnej na SCM (ok. 2000 USD) oraz zakaz wypłat fiat wywołały klasyczną ucieczkę kapitału na rynki zewnętrzne (third-party, np. Buff163, CSFloat), gdzie prowizje wynoszą ułamki procenta lub wartości jednocyfrowe, a rozliczenia następują w pieniądzu bankowym lub kryptowalutach.</ins></li>
+            <li><strong>Arbitraż <del>z zewnetrznymi rynkami</del> <ins>międzyrynkowy</ins>:</strong> <del>Istnienie zewnetrznych marketow funkcjonujacych w czystym pieniadzu fiat, tworzy mechanizm arbitrazu. przedmioty na zewnetrznych rynkach wyceniane sa z dyskontem(60%-70% wartosci na SCM) ze wzgledu na mozliwosc bezposredniej wyplaty. Uzytkownicy wykozystuja to do kupowania balansu steam ze znizka i wykozystuja go od kupowania gier i sprzetu. ten ciagly arbitraz twardo spina ceny wirtualnych przedmiotow z globalnym rynkiem walutowym.</del> <ins>Możliwość bezpośredniej wypłaty gotówki sprawia, że saldo Steam wyceniane jest na rynkach zewnętrznych po kursie równoległym 65–75% wartości nominalnej na SCM (1 USD salda Steam = 0,65–0,75 USD w gotówce), co odpowiada dyskontu gotówkowemu na poziomie 25–35%. Arbitraż ten trwale spina wyceny wirtualnych aktywów z realnym rynkiem walutowym.</ins></li>
+        </ul>
+        <p><strong>Efektywna stopa opodatkowania na SCM (%):</strong> <em>[Miejsce na zaktualizowany wykres 3 z nowymi punktami groszowymi od 0,12 zł]</em></p>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Valve nie kreuje pustego pieniądza kredytowego: saldo Steam ma pokrycie w fiat i ofercie sklepu Steam. Od grudnia 2025 r. Valve zdolaryzowało progi minimalne do 0,03 USD (0,12 zł brutto), co przy opłacie 0,08 zł daje efektywną stopę podatkową na poziomie 66,67% (pasmo ~64-71%). Powyżej ok. 0,61 zł podatek stabilizuje się na poziomie 13,04%. To wysokie opodatkowanie oraz brak wypłat napędzają ucieczkę na rynki offshore, gdzie dolar Steam ma dyskonto 25-35%.
+        </div>
+    </div>
+
+    <!-- Slajd 4 -->
+    <div class="slide-container">
+        <h2>Slajd 4: Makroekonomia behawioralna i dowody empiryczne (2020–2026)</h2>
+        <ul>
+            <li><strong>Efekt <em>momentum</em> i teoria większego głupca:</strong> Ponieważ aktywa w CS2 nie generują dywidend ani przepływów pieniężnych (*cash flow*), wyceny w krótkim okresie napędza popyt spekulacyjny (FOMO) oraz oczekiwanie odsprzedaży aktywa kolejnemu nabywcy po wyższej cenie.</li>
+            <li><strong>Płytki rynek i manipulacje podażowe (*market cornering*):</strong> Niska kapitalizacja pojedynczych nisz (np. konkretnych naklejek turniejowych) umożliwia dużym graczom („wielorybom”) skup większości podaży, sztuczne wywołanie trendu wzrostowego i dystrybucję pozycji wśród inwestorów detalicznych.</li>
+            <li><strong>Mechanika pękania baniek (*exhaustion of buyers*):</strong> Załamanie trendu następuje w momencie wyczerpania krańcowego popytu lub jednoczesnej realizacji zysków przez dużych posiadaczy (*dump*), co na płytkim arkuszu zleceń prowadzi do kaskadowej wyprzedaży (*panic sell*).</li>
+            <li><del>Cykle turniejowe (Majory)...</del> <ins>Empiria cykli turniejowych ex-post (Budapest 2025 vs. Cologne 2026):</ins>
+                <ul>
+                    <li><ins>StarLadder Budapest Major 2025 (listopad–grudzień 2025 r.): Potwierdził klasyczny cykl przedturniejowej spekulacji oraz głębokiej przeceny na rynku wtórnym po uruchomieniu 75-procentowej wyprzedaży kapsuł w sklepie gry (zakończonej 15.03.2026 r., źródło: komunikat Valve).</ins></li>
+                    <li><ins>IEM Cologne Major 2026 (czerwiec 2026 r.): Przyniósł strukturalną zmianę reguł – Valve zrezygnowało z losowych kapsuł i paczek Souvenir na rzecz bezpośredniej sprzedaży konkretnych naklejek w sklepie gry oraz płatnej konwersji dowolnego skina w pamiątkowy (źródło: blog CS2, 21.05.2026 r.).</ins></li>
+                </ul>
+            </li>
+            <li><del>Cykle koniunkturalne i inwestowanie z momentum...</del> <span class="comment-tag">[USUNIĘTO: powtórzenie punktu 1]</span></li>
+            <li><strong>Efekt majątkowy (*wealth effect*) i procykliczność:</strong> Wzrost łącznej kapitalizacji portfeli graczy podczas hossy zwiększa ich skłonność do konsumpcji wewnętrznej (otwierania skrzynek i wykonywania kontraktów), co przyspiesza prędkość obiegu pieniądza V i dochody fiskalne Valve.</li>
+            <li><strong>Szoki <del>zagregowanego</del> popytu <del>(AD)</del> i <span class="comment-tag">[DODANO: sektorowe szoki]</span> podaży <del>(AS)</del>:</strong> Lockdowny COVID-19 (2020) <del>czy</del> <ins>oraz</ins> premiera CS2 (2023) <del>przesuwają krzywą AD w prawo</del> <ins>wywołały silne dodatnie szoki popytowe</ins>. Z kolei <del>zmiany reguł przez Valve (np. aktualizacja kontraktów Covert z 22 października 2025 r.) działają jak szok podażowy AS, wywołując gwałtowną rewaluację indeksu.</del> <ins>aktualizacja kontraktów Covert z 22 października 2025 r. (dopuszczenie wymiany 5 skinów Covert na nóż lub rękawice) zadziałała jak gwałtowny, egzogeniczny szok podażowy w segmencie dóbr rzadkich – łączna kapitalizacja rynku spadła z ~6,0 mld USD do ~4,1 mld USD w ciągu 24 godzin (o ~1,9 mld USD / ~31,7%, źródło: Pricempire, 23.10.2025 r.).</ins></li>
+        </ul>
+        <p><strong>Wykres 4 (Event Study):</strong> Znormalizowany indeks kapitalizacji w oknie ±30 dni wokół aktualizacji Covert (22.10.2025) oraz Majorów: <em>[Miejsce na wykres event study]</em></p>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Ponieważ skiny nie generują dywidend, cykle napędza FOMO i płytkość nisz. Na Wykresie 4 weryfikujemy to metodą event study w oknie ±30 dni. Największy wstrząs wywołała aktualizacja kontraktów Covert z 22 października 2025 r., obniżając kapitalizację rynku o ok. 1,9 mld USD w 24 godziny. Z kolei zestawienie Majorów w Budapeszcie i Kolonii ukazuje zmianę polityki podażowej Valve z wyprzedaży kapsuł na bezpośrednią sprzedaż pamiątek.
+        </div>
+    </div>
+
+    <!-- Slajd 5 -->
+    <div class="slide-container">
+        <h2>Slajd 5: Gospodarka otwarta <span class="comment-tag">[DODANO: de facto]</span> – Bilans płatniczy, system dwukursowy i strefa Offshore</h2>
+        <ul>
+            <li><strong>Bilans płatniczy ekosystemu:</strong> W oficjalnym obiegu na rachunku kapitałowym występują wyłącznie wpływy (doładowania Portfela Steam), podczas gdy odpływ gotówki jest zablokowany. Równowaga bilansu płatniczego domykana jest przez import dóbr własnych emitenta (gry i sprzęt). Dopiero rynki *offshore* przywracają wymienialność rachunku kapitałowego i umożliwiają repatriację zysków do walut fiat.</li>
+            <li><strong>System dwukursowy i dyskonto płynnościowe:</strong>
+                <ul>
+                    <li><strong>Kurs oficjalny (Steam):</strong> Sztywny parytet <strong>1:1</strong> z walutami fiat dla środków uwięzionych w ekosystemie (z korektami regionalnymi, np. dolaryzacja Turcji i Argentyny).</li>
+                    <li><strong>Kurs równoległy (Offshore):</strong> Na rynkach zewnętrznych <del>"dolar Steam" jest wyceniany z głębokim dyskontem (zazwyczaj 65%–75% wartości nominalnej). Różnica ta to czysta premia za płynność oraz koszt ominięcia kontroli kapitału narzuconej przez Valve.</del> <ins>saldo Steam wyceniane jest po kursie równoległym 65–75% wartości nominalnej, co oznacza dyskonto płynnościowe 25–35% będące ceną ominięcia kontroli kapitału narzuconej przez Valve.</ins></li>
+                </ul>
+            </li>
+            <li><strong>Międzynarodowe przepływy kapitału (FPI) i rola rynku chińskiego:</strong> Głównym źródłem zagranicznych inwestycji portfelowych w CS2 jest kapitał z Azji, przede wszystkim z Chin (platformy Buff163, Youpin). W warunkach kontroli przepływów walutowych (limity SAFE) oraz dekoniunktury na chińskim rynku nieruchomości płynne skiny stały się alternatywną klasą aktywów, a platformy z Chin wyznaczają benchmark (*BUFF price*).</li>
+            <li><strong>Asymetria rozliczeniowa (T+0 vs. T+7) i prywatna egzekucja kontraktów:</strong> Natychmiastową ostateczność rozliczenia (T+0) zachował wyłącznie oficjalny SCM. Obrót pozagiełdowy podlega od <strong>16 lipca 2025 r.</strong> 7-dniowej ochronie transakcji (Trade Protection T+7), która zamraża aktywa w depozytach *escrow* i obniża prędkość obiegu pieniądza. Rynki zewnętrzne wykształciły własny system egzekucji umów: dożywotni ban na Zachodzie oraz kary w Chinach (10–20% wartości).</li>
+        </ul>
+        <p><em>[Miejsce na wykres struktury bilansu i T+0 vs T+7]</em></p>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Gospodarka CS2 działa de facto jako otwarta z podwójnym kursem. Oficjalne 1:1 działa wewnątrz Steam, a offshore rozlicza się po kursie 65-75% nominału. Chiny stanowią główny silnik FPI z uwagi na ograniczenia SAFE. Wprowadzona 16 lipca 2025 r. ochrona T+7 zmusiła rynki offshore do budowy prywatnych mechanizmów escrow i surowych kar umownych.
+        </div>
+    </div>
+
+    <!-- Slajd 6 -->
+    <div class="slide-container">
+        <h2>Slajd 6: Synteza instytucjonalna, ograniczenia pomiarowe i wnioski</h2>
+        <ul>
+            <li><strong>Spontaniczna ewolucja instytucji finansowych:</strong> Wysoka kapitalizacja i tarcia regulacyjne doprowadziły do samoczynnego powstania izb rozliczeniowych (*escrow*), depozytów zabezpieczających, mechanizmów egzekucji kontraktów oraz pożyczek pod zastaw aktywów.</li>
+            <li><strong>Trilemma <del>regulacyjna</del> <ins>Mundella-Fleminga w polityce</ins> emitenta:</strong> <del>Valve mierzy się ze sprzecznością celów makroekonomicznych – jednoczesne utrzymanie wysokiego podatku obrotowego (15%), blokady wypłat fiat oraz wydłużonego czasu rozliczenia (T+7) wypchnęło zdecydowaną większość kapitału i płynności do zewnętrznej strefy offshore. Próba maksymalizacji kontroli i przychodów fiskalnych na SCM bezpośrednio zmniejsza udział emitenta w globalnym wolumenie obrotu.</del> <ins>Utrzymując jednocześnie sztywny kurs 1:1 salda Steam wobec walut fiat oraz pełną autonomię regulacyjno-fiskalną (prowizja 13,04%+, reguły podaży), Valve musi rezygnować ze swobodnego przepływu kapitału. Podatek 13,04%+ i zakaz wypłat wywołały przeciek kapitału do strefy offshore, natomiast wprowadzenie T+7 (16.07.2025 r.) było próbą uszczelnienia: zdławiło wolumen offshore o ~26% i pogłębiło dyskonto, lecz płynność nie wróciła na SCM.</ins></li>
+            <li><del>Wrażliwość na cykle koniunkturalne i przepływy FPI...</del> <span class="comment-tag">[ZASTĄPIONO: treść była powtórzeniem ze slajdów 4 i 5; w to miejsce dodano ograniczenia pomiarowe]</span></li>
+            <li><span class="comment-tag">[DODANO: Ograniczenia pomiarowe badania:]</span> Analiza rynku CS2 napotyka istotne bariery metodologiczne: brak publicznych rejestrów transakcji bezpośrednich P2P, ryzyko zawyżania wolumenów przez transakcje pozorne (*wash trading*) na części platform zewnętrznych oraz niepełną obserwowalność faktycznych przepływów walutowych poza SCM.</li>
+            <li><strong>Wnioski dla ekonomii empirycznej:</strong> Cyfrowe ekosystemy wymienne stanowią <ins>częściowo obserwowalne</ins> laboratoria makroekonomiczne, umożliwiające obserwację w czasie rzeczywistym reakcji podmiotów na podatki regresywne, szoki podażowe oraz restrykcje kapitałowe.</li>
+        </ul>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Trilemma wyjaśnia politykę Valve. Ważna korekta przyczynowo-skutkowa: to podatki i brak wypłat stworzyły przeciek do offshore, a T+7 miało go uszczelnić (co zdławiło wolumen offshore o 26% i pogłębiło dyskonto). Z uwzględnieniem ograniczeń pomiarowych (np. wash trading), rynek CS2 pozostaje unikalnym laboratorium.
+        </div>
+    </div>
+
+    <!-- Slajd 7 -->
+    <div class="slide-container">
+        <h2>Slajd 7: Źródła danych i literatura</h2>
+        <ul>
+            <li><strong>Dane rynkowe:</strong> Pricempire (2020–2026; kapitalizacja, indeksy, dane śróddzienne z 22–23.10.2025 r.); SteamDB (peak concurrent players); SCM (tabele opłat i progi po dolaryzacji z grudnia 2025 r.).</li>
+            <li><strong>Komunikaty Valve / CS2:</strong> Trade Protection T+7 (16.07.2025 r.); Aktualizacja kontraktów Covert (22.10.2025 r.); Wyprzedaż kapsuł Budapest Major (ogłoszenie 11.03.2026 r., zamknięcie 15.03.2026 r.); IEM Cologne Major 2026 (blog CS2, 21.05.2026 r.).</li>
+            <li><strong>Literatura akademicka:</strong> Fleming, J. M. (1962); Mundell, R. A. (1963) – model IS-LM-BP i trilemma; Hicks, J. R. (1937) – ramy IS-LM; Fisher, I. (1911) – równanie wymiany; materiał wideo *The reverse trade is breaking the CS2 market* (2025).</li>
+        </ul>
+        
+        <div class="speaker-notes">
+            <strong>Notatki prelegenta:</strong> Prezentacja opiera się na twardych danych z Pricempire i SteamDB, oficjalnej dokumentacji Valve oraz klasycznych modelach makroekonomicznych Mundella-Fleminga i IS-LM.
+        </div>
+    </div>
+
+    <!-- Aparatura -->
+    <div class="slide-container">
+        <h2>Aparatura makroekonomiczna (do wpięcia w prezentację)</h2>
+        <ol>
+            <li><strong>Model IS-LM – Dwa sekwencyjne szoki regulacyjne (lipiec 2025 r. vs. grudzień 2025 r.):</strong>
+                <ul>
+                    <li>Zmienna Y oznacza realny wolumen obrotów rynkowych, natomiast r reprezentuje <strong>koszt alternatywny zamrożenia kapitału / wymaganą premię za płynność</strong> (substytut stopy procentowej w ekosystemie bez kreacji kredytu).</li>
+                    <li><strong>Szok I (16.07.2025 r. – T+7, szok płynnościowy):</strong> zamrożenie aktywów w depozycie *escrow* obniża prędkość obiegu V w równaniu M · V = P · Y, przesuwając <strong>krzywą LM w lewo</strong> (spadek Y, presja w górę na r).</li>
+                    <li><strong>Szok II (XII 2025 r. – podłoga 0,12 zł, szok fiskalny):</strong> podniesienie min. ceny brutto do 0,12 zł (efekt. stopa 66,67%) tłumi popyt obrotowy, przesuwając <strong>krzywą IS w lewo</strong> (dalszy spadek Y, presja w dół na r).</li>
+                    <li><strong>Efekt równowagi:</strong> Aktywność rynkowa <strong>Y jednoznacznie spada</strong>, natomiast <strong>kierunek zmiany r pozostaje teoretycznie niejednoznaczny</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>Równowaga sektorowa Popyt–Podaż (zamiast makroekonomicznego LRAS):</strong>
+                <ul>
+                    <li><strong>Sektor wycofanych skrzynek (*discontinued*):</strong> pionowa, doskonale nieelastyczna krzywa podaży pierwotnej (S) w segmencie przy stałym ubywaniu zasobu – wzrost popytu (D → D') bezpośrednio podnosi cenę równowagi.</li>
+                    <li><strong>Sektor dóbr rzadkich (kontrakty *Covert* z 22.10.2025 r.):</strong> umożliwienie wytwarzania noży i rękawic z 5 skinów Covert zadziałało jako <strong>egzogeniczny szok podażowy w prawo (S → S')</strong> w segmencie noży i rękawic (spadek cen i spadek kapitalizacji o ~1,9 mld USD) przy jednoczesnym <strong>szoku popytowym w prawo (D → D')</strong> na tanie skiny Covert.</li>
+                </ul>
+            </li>
+            <li><strong>Model Mundella-Fleminga (IS-LM-BP) i trilemma:</strong>
+                <ul>
+                    <li>Opisuje przejście od zamkniętej architektury <em>de iure</em> do otwartej gospodarki <em>de facto</em> i trilemmę emitenta. Sztywny kurs 1:1 oraz autonomia fiskalna wymuszają kontrolę kapitału; wprowadzenie bariery T+7 zwiększyło nachylenie krzywej bilansu płatniczego (<strong>BP</strong>), co oznacza <strong>niższą mobilność kapitału</strong> i pogłębiło dyskonto na kursie offshore do <strong>25–35%</strong> (kurs <strong>65–75%</strong> nominału).</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+</body>
+</html>

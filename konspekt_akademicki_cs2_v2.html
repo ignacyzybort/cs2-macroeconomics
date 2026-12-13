@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makroekonomia rynku CS2 (2020–2026) — Konspekt prezentacji akademickiej</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Bazowa typografia akademicka: czytelny sans-serif o normalnej grubości */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 400;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Stylizacja śledzenia zmian (tryb domyślny: Diff) */
+        del {
+            background-color: #fee2e2;
+            color: #991b1b;
+            text-decoration: line-through;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        ins {
+            background-color: #dcfce7;
+            color: #166534;
+            text-decoration: none;
+            border-bottom: 1.5px solid #22c55e;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        /* Stylizacja po przełączeniu na wersję czystą (Po zaakceptowaniu zmian) */
+        body.clean-mode del {
+            display: none;
+        }
+
+        body.clean-mode ins {
+            background-color: transparent;
+            color: inherit;
+            border-bottom: none;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        /* Style wydruku */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff;
+                color: #0f172a;
+                padding: 0;
+            }
+            .academic-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                margin-bottom: 1.25rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Pasek narzędziowy (wykluczony z wydruku) -->
+    <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Przełącznik trybu widoku -->
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200 w-full sm:w-auto" role="group">
+                <button id="btn-diff" type="button" onclick="setViewMode('diff')"
+                    class="flex-1 sm:flex-initial px-3.5 py-2 text-sm font-medium rounded-md bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
+                    Śledzenie zmian (Diff)
+                </button>
+                <button id="btn-clean" type="button" onclick="setViewMode('clean')"
+                    class="flex-1 sm:flex-initial px-3.5 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                    Wersja czysta (Po zaakceptowaniu zmian)
+                </button>
+            </div>
+
+            <!-- Legenda zmian i przycisk pobierania -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
+                <div id="diff-legend" class="hidden md:flex items-center gap-2 text-xs text-slate-500">
+                    <span class="px-2 py-0.5 rounded bg-red-100 text-red-800 line-through">Usunięto</span>
+                    <span class="px-2 py-0.5 rounded bg-green-100 text-green-800 border-b border-green-500">Dodano / poprawiono</span>
+                </div>
+                <button id="btn-download" type="button" onclick="downloadHtmlFile()"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-lg shadow-sm transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+                    </svg>
+                    Pobierz plik HTML
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Główny kontener dokumentu -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
+
+        <!-- Nagłówek i Slajd tytułowy -->
+        <section class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <div class="border-b border-slate-200 pb-4 mb-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">Konspekt prezentacji akademickiej</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                    Makroekonomia rynku CS2 (2020–2026) — Konspekt prezentacji akademickiej
+                </h1>
+            </div>
+
+            <div class="space-y-4 text-slate-700 text-base">
+                <p>
+                    <strong class="font-semibold text-slate-900">Tytuł roboczy:</strong> Niewidzialna ręka w cyfrowym świecie – rynek CS2 jako laboratorium makroekonomiczne.
+                </p>
+                <div class="bg-slate-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
+                    <p>
+                        <strong class="font-semibold text-slate-900">Teza główna:</strong>
+                        <del>Wirtualny rynek CS2 stanowi unikalne laboratorium makroekonomiczne (quasi-gospodarkę wymienną): mimo braku rynku pracy i realnej produkcji dóbr konsumpcyjnych, zagregowane wyceny oraz płynność podlegają rygorystycznym prawom makroekonomicznym – od polityki fiskalnej i sztywnego parytetu walutowego (1:1 do walut fiat) w architekturze zamkniętej de iure, po sektorowe szoki podażowo-popytowe i międzynarodowy obieg kapitału w strefie offshore otwartej de facto.</del><ins>Wirtualny rynek CS2 działa jak częściowo obserwowalne laboratorium makroekonomiczne: mimo braku rynku pracy i produkcji realnej, jego wyceny oraz płynność dają się opisać za pomocą polityki fiskalnej, sztywnego kursu 1:1 i przepływów offshore.</ins>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slajd 1 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 1: Architektura ekosystemu – Emitent, asymetria informacji i podaż pierwotna
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ul class="list-disc pl-5 space-y-2.5 text-slate-800">
+                    <li><strong class="font-semibold text-slate-900">Monopol regulacyjny i obieg zamknięty <em>de iure</em>:</strong> Valve jako jedyny emitent i regulator fiskalny; brak oficjalnej wypłaty środków do walut fiat.</li>
+                    <li><strong class="font-semibold text-slate-900">Ryzyko regulacyjne (<em>policy risk</em>):</strong> brak harmonogramu zmian podatków i reguł podaży; nagłe szoki egzogeniczne.</li>
+                    <li><strong class="font-semibold text-slate-900">Podaż oparta na aktywności (<em>Proof-of-Work</em>):</strong> emisja skrzynek powiązana z cotygodniowym awansem poziomu graczy.</li>
+                    <li><strong class="font-semibold text-slate-900">[Wykres 1]</strong> Kapitalizacja rynku CS (mld USD, Pricempire) vs. szczytowa liczba graczy online (mln, SteamDB, 2020–2026).</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 border-l-4 border-l-blue-500 rounded-r-lg p-4 sm:p-5 text-slate-700 text-sm sm:text-base">
+                <p class="font-semibold text-blue-900 mb-1.5">Notatki prelegenta</p>
+                <p>
+                    Oficjalna architektura rynku CS2 przypomina gospodarkę zamkniętą <em>de iure</em>: Valve pełni jednocześnie rolę banku centralnego i regulatora fiskalnego, nie dopuszczając do oficjalnej wymiany salda Steam na waluty fiducjarne. Emitent działa w warunkach pełnej uznaniowości decyzyjnej — nie zapowiada zmian parametrów podatkowych ani reguł emisji. O ile alokację między pulą aktywną a rzadką ustala odgórnie Valve, o tyle bieżący przyrost podaży skrzynek zależy od aktywności graczy zdobywających cotygodniowe poziomy. Na Wykresie 1 zestawiamy łączną kapitalizację z bazą aktywnych graczy jako przybliżeniem podaży pracy (<em>proxy</em>), pamiętając wyraźnie, że szczytowa liczba graczy online (<em>peak concurrent players</em>) ≠ liczba unikalnych kont odbierających cotygodniowe dropy.
+                </p>
+            </div>
+        </article>
+
+        <!-- Slajd 2 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 2: Struktura podaży i sześć klas aktywów
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ol class="list-decimal pl-5 space-y-2.5 text-slate-800 mb-4">
+                    <li><strong class="font-semibold text-slate-900">Skrzynki z puli aktywnej (<em>Active Drop Pool</em>):</strong> surowce inflacyjne (stały dopływ z gry, wysoka płynność).</li>
+                    <li><strong class="font-semibold text-slate-900">Skrzynki wycofane (<em>Discontinued</em>):</strong> aktywa <del>hiperdeflacyjne</del><ins>deflacyjne</ins> o zerowej nowej emisji (pionowa podaż <em>S</em>, spadek zasobu).</li>
+                    <li><strong class="font-semibold text-slate-900">Przedmioty eventowe (naklejki Majorów, Souveniry):</strong> zamknięte emisje pierwotne; wycena wyłącznie na rynku wtórnym.</li>
+                    <li><strong class="font-semibold text-slate-900">Przedmioty z <em>Armory Pass</em>:</strong> system kredytów celowych (gwiazdki wymieniane na wybrane pule).</li>
+                    <li><strong class="font-semibold text-slate-900">Skiny z <em>weekly drop</em> (FMCG):</strong> dobra masowe dążące do podłogi cenowej; surowiec wsadowy do kontraktów.</li>
+                    <li><strong class="font-semibold text-slate-900"><em>Trade-up Contracts</em> (kontrakty):</strong> sektor przetwórczy i stabilizator deflacyjny (spalanie 10 skinów niższej klasy lub 5 <em>Covert</em>).</li>
+                </ol>
+                <ul class="list-disc pl-5 text-slate-800">
+                    <li><strong class="font-semibold text-slate-900">[Wykres 2]</strong> Dynamiczny Indeks Łańcuchowy <em>Point-in-Time</em> (2020–2026): koszyk wycofany vs. aktywny (<em>N</em> rośnie z 26 do 38).</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 border-l-4 border-l-blue-500 rounded-r-lg p-4 sm:p-5 text-slate-700 text-sm sm:text-base">
+                <p class="font-semibold text-blue-900 mb-1.5">Notatki prelegenta</p>
+                <p>
+                    Ekosystem dzieli się na sześć sektorów o skrajnie różnej elastyczności podaży. Kluczowy podział przebiega między skrzynkami z puli aktywnej — podlegającymi ciągłej presji podażowej — a skrzynkami wycofanymi, dla których nowa emisja wynosi zero, a otwieranie nieodwracalnie kurczy dostępny zasób. Aby uniknąć błędu przeżywalności (<em>survivorship bias</em>) i <em>look-ahead bias</em>, na Wykresie 2 konstruujemy indeks łańcuchowy <em>point-in-time</em>, klasyfikując każdą skrzynkę według jej faktycznego statusu w danym momencie. Pozwala to precyzyjnie zmierzyć <del>skumulowaną premię za rzadkość w koszyku wycofanym (wzrost 7,1x / ~10,6x) względem koszyka aktywnego</del><ins>dynamikę cenową: indeks cen skrzynek wycofanych wzrósł ok. 10,6x (100 → ~1065), aktywnych ok. 1,5x (100 → ~150), a rozjazd między nimi wynosi 7,1x</ins>.
+                </p>
+            </div>
+        </article>
+
+        <!-- Slajd 3 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 3: Polityka fiskalna, mikrostruktura SCM i kotwica nominalna fiat
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ul class="list-disc pl-5 space-y-2.5 text-slate-800">
+                    <li><strong class="font-semibold text-slate-900">Kotwica nominalna fiat:</strong> brak kreacji kredytu; saldo Steam ma pokrycie 1:1 w walutach fiat i alternatywną użyteczność w sklepie Steam.</li>
+                    <li><strong class="font-semibold text-slate-900">Regresywny podatek i podłoga 0,12 zł (od XII 2025 r.):</strong> minimum 0,01 USD netto + 0,01 USD Steam + 0,01 USD CS2 = 0,03 USD brutto (0,12 zł); podłoga 0,12 zł brutto = 0,04 zł netto + 0,08 zł opłaty (τ<sub>eff</sub> = 66,67%, pasmo ~64%–71%); powyżej progu ~0,61 zł przejście w stałą stawkę 13,04% (15/115).</li>
+                    <li><strong class="font-semibold text-slate-900">Prędkość obiegu pieniądza (M · V = P · Y):</strong> wysoka częstotliwość <em>V</em> drenuje salda przez podatek 13,04%+, wymuszając dopływ kapitału fiat.</li>
+                    <li><strong class="font-semibold text-slate-900"><del>Krzywa Laffera i ucieczka do strefy offshore</del><ins>Ucieczka kapitału (analogia do krzywej Laffera) i arbitraż</ins>:</strong> podatek 13,04%+, limit ceny SCM (~2000 USD) i brak wypłat wypychają handel na rynki <em>third-party</em> (Buff163, CSFloat), gdzie kurs równoległy wynosi 65–75% nominału SCM (dyskonto 25–35%).</li>
+                    <li><strong class="font-semibold text-slate-900">[Wykres 3]</strong> Efektywna stopa opodatkowania na SCM (%) po dolaryzacji progów (0,12 zł → 66,67%, próg ~0,61 zł → 13,11%, 1,15–57,50 zł → 13,04%).</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 border-l-4 border-l-blue-500 rounded-r-lg p-4 sm:p-5 text-slate-700 text-sm sm:text-base">
+                <p class="font-semibold text-blue-900 mb-1.5">Notatki prelegenta</p>
+                <p>
+                    Valve nie kreuje pustego pieniądza kredytowego: każda jednostka w Portfelu Steam jest denominowana w walucie fiat i zakotwiczona w realnej ofercie sklepu Steam. Od grudnia 2025 r. Valve zdolaryzowało minimalne progi na Rynku Społeczności (SCM) do 0,01 USD na każdy z trzech składników (łącznie 0,03 USD, czyli 0,12 zł). Oznacza to, że przy cenie minimalnej 0,12 zł brutto sprzedający otrzymuje 0,04 zł netto, a łączna opłata wynosi 0,08 zł — efektywna stopa podatkowa sięga więc 66,67% (w paśmie ~64%–71% przy zaokrągleniach kursowych). Dopiero powyżej ok. 0,61 zł podatek przechodzi w reżim proporcjonalny ze stałą stawką 13,04%. W połączeniu z zakazem wypłat gotówkowych wysoki klin podatkowy wywołuje ucieczkę kapitału na platformy zewnętrzne (analogia do krzywej Laffera), gdzie dolar Steam wyceniany jest po kursie równoległym 65–75%, co odpowiada dyskontu gotówkowemu na poziomie 25–35%.
+                </p>
+            </div>
+        </article>
+
+        <!-- Slajd 4 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 4: Makroekonomia behawioralna i dowody empiryczne (2020–2026)
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ul class="list-disc pl-5 space-y-2.5 text-slate-800">
+                    <li><strong class="font-semibold text-slate-900">A. Mechanizmy behawioralne (brak <em>cash flow</em>):</strong> popyt napędzany efektem <em>momentum</em> (FOMO) oraz niską głębokością nisz (<em>market cornering</em>); pękanie baniek przez wyczerpanie krańcowego popytu (<em>exhaustion of buyers</em>) i realizację zysków (<em>dump</em>).</li>
+                    <li>
+                        <strong class="font-semibold text-slate-900">B. Empiria i <em>Event Study</em> (±30 dni):</strong>
+                        <ul class="list-disc pl-5 mt-2 space-y-2 text-slate-700">
+                            <li><strong class="font-semibold text-slate-900">Szok kontraktów <em>Covert</em> (22.10.2025 r.):</strong> wymiana 5 skinów <em>Covert</em> na nóż/rękawice; <del>spadek kapitalizacji z ~6,0 mld do ~4,1 mld USD (−1,9 mld USD / −31,7% w 24 h) oraz spadek cen noży o 40–60% w 48 h</del><ins>spadek łącznej kapitalizacji rynku ze szczytu ~10,4 mld USD do ~8,5 mld USD (−1,9 mld USD / −18,3% w 24 h; źródło: Pricempire, dane z 22–23.10.2025 r., pobrane w listopadzie 2026 r.)</ins>.</li>
+                            <li><strong class="font-semibold text-slate-900">StarLadder Budapest Major 2025 (zima 2025/2026):</strong> przedturniejowa spekulacja i przecena po uruchomieniu 75-proc. wyprzedaży kapsuł (po 0,25 USD; <ins>start na początku marca 2026 r., </ins>zamknięcie sprzedaży 15.03.2026 r.; źródło: komunikat Valve / CS2 z 11.03.2026 r.).</li>
+                            <li><strong class="font-semibold text-slate-900">IEM Cologne Major 2026 (czerwiec 2026 r.):</strong> rezygnacja z losowych kapsuł na rzecz bezpośredniego zakupu pojedynczych naklejek i konwersji skinów (<ins>źródło: blog CS2 z 21.05.2026 r.</ins>).</li>
+                        </ul>
+                    </li>
+                    <li><del>[Miejsce na wykres]</del><ins><strong class="font-semibold text-slate-900">[Wykres 4 – Event Study]</strong> Znormalizowany indeks kapitalizacji (Pricempire) w oknie ±30 dni wokół: (1) aktualizacji <em>Covert</em> z 22.10.2025 r., (2) wyprzedaży kapsuł Budapest 2025 oraz (3) premiery naklejek Cologne 2026.</ins></li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 border-l-4 border-l-blue-500 rounded-r-lg p-4 sm:p-5 text-slate-700 text-sm sm:text-base">
+                <p class="font-semibold text-blue-900 mb-1.5">Notatki prelegenta</p>
+                <p>
+                    Ponieważ skiny nie generują dywidend, krótkoterminowe cykle napędza efekt <em>momentum</em>, efekt majątkowy w trakcie hossy oraz płytkość nisz pozwalająca na lokalne wykupy podaży (<em>market cornering</em>). Na Wykresie 4 weryfikujemy te mechanizmy metodą <em>event study</em> w oknie ±30 dni dla trzech punktów zwrotnych. Najgwałtowniejszy wstrząs nastąpił 22 października 2025 r., gdy Valve umożliwiło wytwarzanie noży i rękawic z pięciu skinów <em>Covert</em> — według danych Pricempire łączna kapitalizacja rynku spadła w ciągu doby ze szczytu ~10,4 mld USD do ~8,5 mld USD (o blisko 1,9 mld USD). Z kolei zestawienie dwóch ostatnich Majorów ukazuje ewolucję polityki podażowej emitenta: po turnieju w Budapeszcie (gdzie 75-procentowa wyprzedaż kapsuł ruszyła na początku marca 2026 r., a zakończyła się 15 marca 2026 r.) zadziałał klasyczny mechanizm przeceny, natomiast przed IEM Cologne Major 2026 Valve zlikwidowało losowe kapsuły na rzecz bezpośredniej sprzedaży pojedynczych naklejek (komunikat z 21 maja 2026 r.), przejmując kontrolę nad ceną pierwotną.
+                </p>
+            </div>
+        </article>
+
+        <!-- Slajd 5 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 5: Gospodarka otwarta <em>de facto</em> – Bilans płatniczy, system dwukursowy i strefa Offshore
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ul class="list-disc pl-5 space-y-2.5 text-slate-800">
+                    <li><strong class="font-semibold text-slate-900">Bilans płatniczy:</strong> jednostronny napływ kapitału na SCM (domykany importem gier i sprzętu Valve); rynki <em>offshore</em> przywracają wymienialność rachunku kapitałowego.</li>
+                    <li><strong class="font-semibold text-slate-900">System dwukursowy:</strong> kurs oficjalny SCM 1:1 z walutami fiat (z dolaryzacją regionów, np. Turcji i Argentyny) vs. kurs równoległy <em>offshore</em> 65–75% nominału SCM (dyskonto 25–35%).</li>
+                    <li><strong class="font-semibold text-slate-900">Przepływy portfelowe (FPI) i rola Chin:</strong> nadpłynność z Azji (Buff163, Youpin) w warunkach kontroli kapitału (limity SAFE); <em>BUFF price</em> jako globalny benchmark.</li>
+                    <li><strong class="font-semibold text-slate-900">Asymetria rozliczeniowa (T+0 vs. T+7):</strong> natychmiastowa ostateczność (T+0) tylko na SCM; poza SCM od 16.07.2025 r. obowiązkowa ochrona <em>Trade Protection</em> T+7 oraz rygorystyczne kary umowne na prywatnych izbach rozliczeniowych <em>escrow</em> (10–20% w Chinach, dożywotni ban na Zachodzie).</li>
+                    <li><strong class="font-semibold text-slate-900">[Wykres 5]</strong> Struktura bilansu płatniczego oraz porównanie ścieżki rozliczeniowej T+0 (SCM) i T+7 (<em>offshore</em>).</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 border-l-4 border-l-blue-500 rounded-r-lg p-4 sm:p-5 text-slate-700 text-sm sm:text-base">
+                <p class="font-semibold text-blue-900 mb-1.5">Notatki prelegenta</p>
+                <p>
+                    Choć <em>de iure</em> gospodarka CS2 jest zamknięta, w praktyce funkcjonuje jako gospodarka otwarta z reżimem podwójnego kursu walutowego. Oficjalny parytet 1:1 obowiązuje wyłącznie wewnątrz ekosystemu Steam, podczas gdy na rynkach równoległych saldo upłynniane jest po kursie 65–75% (z dyskontem 25–35%). Głównym dostawcą zagranicznego kapitału portfelowego (FPI) jest rynek chiński — w obliczu ograniczeń wywozu kapitału SAFE płynne skiny stały się tam alternatywnym magazynem wartości, a platforma Buff163 wyznacza globalny benchmark cenowy. Wprowadzenie 16 lipca 2025 r. mechanizmu <em>Trade Protection</em> T+7 (7-dniowego okna cofnięcia wymiany po stronie Valve) utworzyło asymetrię rozliczeniową: natychmiastowa ostateczność transakcji (T+0) pozostała tylko na SCM, podczas gdy <del>T+7 zmusiło rynki offshore do budowy escrow</del><ins>wprowadzenie przez Valve 7-dniowej ochrony wymiany (T+7) wymusiło na niezależnych platformach i prywatnych izbach rozliczeniowych (<em>escrow</em>) zaostrzenie kar umownych za cofnięcie transakcji</ins> (10–20% wartości transakcji w Chinach oraz dożywotnie wykluczenie konta na platformach zachodnich).
+                </p>
+            </div>
+        </article>
+
+        <!-- Slajd 6 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 6: Synteza instytucjonalna, ograniczenia pomiarowe i wnioski
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ul class="list-disc pl-5 space-y-2.5 text-slate-800">
+                    <li><strong class="font-semibold text-slate-900">Spontaniczna ewolucja instytucji:</strong> prywatne izby rozliczeniowe (<em>escrow</em>), depozyty zabezpieczające i rynek pożyczek pod zastaw aktywów.</li>
+                    <li>
+                        <strong class="font-semibold text-slate-900">Trilemma Mundella-Fleminga i efekt uszczelnienia T+7:</strong>
+                        <ul class="list-disc pl-5 mt-2 space-y-2 text-slate-700">
+                            <li>Sztywny kurs 1:1 + <del>autonomia regulacyjno-fiskalna</del><ins>autonomia polityki podażowej i prowizyjnej (odpowiednik autonomii monetarnej)</ins> wymuszają kontrolę przepływu kapitału.</li>
+                            <li><del>Zaostrzenie kontroli kapitału poprzez depozyt T+7 wywołało klasyczny „przeciek” płynności do strefy offshore.</del><ins>Podatek obrotowy (13,04%+) i zakaz wypłat fiat wywołały przeciek do strefy <em>offshore</em>; wprowadzenie depozytu T+7 (16.07.2025 r.) było próbą uszczelnienia – zdławiło wolumen <em>offshore</em> o ok. 26% i pogłębiło dyskonto (podnosząc koszt ucieczki), ale płynność nie wróciła na SCM.</ins></li>
+                        </ul>
+                    </li>
+                    <li><strong class="font-semibold text-slate-900">Ograniczenia pomiarowe:</strong> brak publicznego rejestru P2P, ryzyko <em>wash tradingu</em> na platformach zewnętrznych oraz niepełna obserwowalność rozliczeń fiat.</li>
+                    <li><strong class="font-semibold text-slate-900">Wniosek końcowy:</strong> wirtualne ekosystemy wymienne działają jako <del>wysokiej rozdzielczości laboratoria makroekonomiczne umożliwiające obserwację w czasie rzeczywistym</del><ins>częściowo obserwowalne laboratoria makroekonomiczne</ins>.</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 border-l-4 border-l-blue-500 rounded-r-lg p-4 sm:p-5 text-slate-700 text-sm sm:text-base">
+                <p class="font-semibold text-blue-900 mb-1.5">Notatki prelegenta</p>
+                <p>
+                    Podsumowując, wysoka kapitalizacja i tarcia regulacyjne doprowadziły do spontanicznego wykształcenia pełnej infrastruktury finansowej poza oficjalnym systemem. Politykę Valve dobrze wyjaśnia trilemma Mundella-Fleminga: utrzymując jednocześnie sztywny kurs 1:1 oraz pełną autonomię polityki podażowej i prowizyjnej (będącą odpowiednikiem autonomii monetarnej), emitent musi ograniczać swobodny przepływ kapitału. Kluczowe jest tu rozróżnienie przyczynowo-skutkowe: to wysoki podatek obrotowy (13,04%+) i blokada wypłat wywołały ucieczkę kapitału do strefy <em>offshore</em>, natomiast wprowadzenie depozytu T+7 w lipcu 2025 r. było próbą uszczelnienia tego wycieku. Uszczelnienie to podniosło koszt ucieczki — pogłębiło dyskonto gotówkowe i obniżyło wolumen <em>offshore</em> o około 26% — lecz nie przywróciło obrotów na oficjalny Rynek Społeczności. Pamiętając o ograniczeniach pomiarowych, takich jak nieobserwowalność transakcji P2P czy ryzyko <em>wash tradingu</em>, rynek CS2 pozostaje cennym, częściowo obserwowalnym laboratorium makroekonomicznym.
+                </p>
+            </div>
+        </article>
+
+        <!-- Slajd 7 -->
+        <article class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Slajd 7: Źródła danych i literatura
+            </h2>
+
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Na ekran (hasła slajdu)</h3>
+                <ul class="list-disc pl-5 space-y-2.5 text-slate-800">
+                    <li>
+                        <strong class="font-semibold text-slate-900">Dane rynkowe i dokumentacja:</strong>
+                        <ul class="list-disc pl-5 mt-1.5 space-y-1.5 text-slate-700">
+                            <li>Pricempire (2020–2026<ins>, dane pobrane w listopadzie 2026 r.</ins>) – kapitalizacja i indeksy śróddzienne.</li>
+                            <li>SteamDB (2020–2026<ins>, dane pobrane w listopadzie 2026 r.</ins>) – szereg <em>peak concurrent players</em>.</li>
+                            <li>Valve / Komunikaty CS2 – aktualizacje T+7 (16.07.2025), <em>Covert Trade-Up</em> (22.10.2025), wyprzedaż Budapest (11.03.2026 / zamknięcie 15.03.2026) i Cologne (21.05.2026).</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong class="font-semibold text-slate-900">Literatura ekonomiczna:</strong>
+                        <ul class="list-disc pl-5 mt-1.5 space-y-1.5 text-slate-700">
+                            <ins><li>Castronova, E. (2005), <em>Synthetic Worlds: The Business and Culture of Online Games</em> (ekonomia gospodarek wirtualnych).</li></ins>
+                            <li>Mundell, R. A. (1963) / Fleming, J. M. (1962) – model IS-LM-BP i trilemma.</li>
+                            <li>Hicks, J. R. (1937) – ramy teoretyczne IS-LM.</li>
+                            <li>Fisher, I. (1911) – równanie wymiany (M · V = P · Y).</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <ins><strong class="font-semibold text-slate-900">Materiały pomocnicze:</strong></ins>
+                        <ul class="list-disc pl-5 mt-1.5 space-y-1.5 text-slate-700">
+                            <li>Analiza wideo: <em>The reverse trade is breaking the CS2 market</em> (2025).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Aparatura makroekonomiczna -->
+        <section class="academic-card bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-5">
+                Aparatura makroekonomiczna (do wpięcia w prezentację)
+            </h2>
+
+            <ol class="list-decimal pl-5 space-y-6 text-slate-800">
+                <li>
+                    <strong class="font-semibold text-slate-900">Model IS-LM — dwa sekwencyjne szoki regulacyjne (lipiec 2025 r. vs. grudzień 2025 r.):</strong>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-slate-700">
+                        <li>Zmienna <em>Y</em> oznacza realny wolumen obrotów rynkowych, natomiast <em>r</em> reprezentuje <strong class="font-semibold text-slate-900">koszt alternatywny zamrożenia kapitału / wymaganą premię za płynność</strong> (substytut stopy procentowej w ekosystemie bez kreacji kredytu).</li>
+                        <li><strong class="font-semibold text-slate-900">Szok I (16.07.2025 r. – <em>Trade Protection</em> T+7, szok płynnościowy):</strong> zamrożenie aktywów w 7-dniowym depozycie <em>escrow</em> obniża prędkość obiegu pieniądza <em>V</em> w równaniu M · V = P · Y, przesuwając <strong class="font-semibold text-slate-900">krzywą LM w lewo</strong> (spadek wolumenu <em>Y</em>, presja w górę na premię za płynność <em>r</em>).</li>
+                        <li><strong class="font-semibold text-slate-900">Szok II (XII 2025 r. – dolaryzacja progów i podłoga 0,12 zł, szok fiskalny):</strong> podniesienie minimalnej ceny brutto do 0,12 zł (efektywna stopa podatku 66,67% na dole skali) podnosi koszty transakcyjne i tłumi popyt obrotowy, przesuwając <strong class="font-semibold text-slate-900">krzywą IS w lewo</strong> (dalszy spadek <em>Y</em>, presja w dół na <em>r</em>).</li>
+                        <li><strong class="font-semibold text-slate-900">Wynik łączny:</strong> po obu szokach aktywność rynkowa <strong class="font-semibold text-slate-900"><em>Y</em> jednoznacznie spada</strong>, natomiast <strong class="font-semibold text-slate-900">kierunek zmiany <em>r</em> pozostaje teoretycznie niejednoznaczny</strong> i zależy od relatywnej siły szoku płynnościowego (LM) względem szoku fiskalno-popytowego (IS).</li>
+                    </ul>
+                </li>
+
+                <li>
+                    <strong class="font-semibold text-slate-900">Równowaga sektorowa Popyt–Podaż (D / S):</strong>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-slate-700">
+                        <li><strong class="font-semibold text-slate-900">Sektor wycofanych skrzynek (<em>discontinued</em>):</strong> pionowa, doskonale nieelastyczna krzywa podaży pierwotnej (<em>S</em>) dla <del>hiperdeflacyjnych</del><ins>deflacyjnych</ins> wycofanych skrzynek w pojedynczym segmencie przy stałym ubywaniu zasobu wskutek otwierania – wzrost popytu (<em>D</em> → <em>D'</em>) bezpośrednio podnosi cenę równowagi.</li>
+                        <li><strong class="font-semibold text-slate-900">Sektor dóbr rzadkich (aktualizacja kontraktów <em>Covert</em> z 22.10.2025 r.):</strong> umożliwienie wytwarzania noży i rękawic z 5 skinów <em>Covert</em> zadziałało jako <strong class="font-semibold text-slate-900">egzogeniczny szok podażowy w prawo (<em>S</em> → <em>S'</em>)</strong> w segmencie noży i rękawic (spadek cen i kapitalizacji rynku o ~1,9 mld USD) oraz <strong class="font-semibold text-slate-900">szok popytowy w prawo (<em>D</em> → <em>D'</em>)</strong> na tanie skiny <em>Covert</em> jako surowiec.</li>
+                    </ul>
+                </li>
+
+                <li>
+                    <strong class="font-semibold text-slate-900">Model Mundella-Fleminga (IS-LM-BP) i trilemma:</strong>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-slate-700">
+                        <li>Opisuje relację między zamkniętą architekturą <em>de iure</em> a otwartą gospodarką <em>de facto</em>. Utrzymanie sztywnego kursu 1:1 oraz autonomii polityki podażowej i prowizyjnej wymusza kontrolę przepływu kapitału; wprowadzenie bariery T+7 zwiększyło nachylenie krzywej bilansu płatniczego (<strong class="font-semibold text-slate-900">BP</strong>), co oznacza <strong class="font-semibold text-slate-900">niższą mobilność kapitału</strong> między ekosystemem Steam a rynkiem zewnętrznym i wymusiło pogłębienie dyskonta na kursie równoległym <em>offshore</em> do <strong class="font-semibold text-slate-900">25–35%</strong> (kurs <strong class="font-semibold text-slate-900">65–75%</strong> nominału).</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * Przełącza widok między trybem śledzenia zmian (Diff) a wersją czystą (po zaakceptowaniu zmian).
+         */
+        function setViewMode(mode) {
+            const body = document.body;
+            const btnDiff = document.getElementById('btn-diff');
+            const btnClean = document.getElementById('btn-clean');
+            const legend = document.getElementById('diff-legend');
+
+            if (mode === 'clean') {
+                body.classList.add('clean-mode');
+                btnClean.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-sm font-medium rounded-md bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
+                btnDiff.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                if (legend) legend.style.visibility = 'hidden';
+            } else {
+                body.classList.remove('clean-mode');
+                btnDiff.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-sm font-medium rounded-md bg-white text-slate-900 shadow-sm transition-all cursor-pointer';
+                btnClean.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                if (legend) legend.style.visibility = 'visible';
+            }
+        }
+
+        /**
+         * Pobiera kompletny dokument HTML jako plik lokalny cs2_macro_konspekt_v2.html.
+         */
+        function downloadHtmlFile() {
+            const wasClean = document.body.classList.contains('clean-mode');
+            if (wasClean) {
+                setViewMode('diff');
+            }
+
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'cs2_macro_konspekt_v2.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            if (wasClean) {
+                setViewMode('clean');
+            }
+        }
+    </script>
+</body>
+</html>

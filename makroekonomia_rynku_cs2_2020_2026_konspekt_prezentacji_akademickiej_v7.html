@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makroekonomia rynku CS2 (2020–2026) — Konspekt prezentacji akademickiej (v7)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+    }
+
+    /* Inline Diff Styling (v6 -> v7) */
+    body.mode-diff del {
+      background-color: #fee2e2;
+      color: #991b1b;
+      text-decoration: line-through;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    body.mode-diff ins {
+      background-color: #dcfce7;
+      color: #166534;
+      text-decoration: none;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border-bottom: 1.5px solid #22c55e;
+      font-weight: 600;
+    }
+
+    /* Clean View Styling (Post-Acceptance) */
+    body.mode-clean del {
+      display: none !important;
+    }
+
+    body.mode-clean ins {
+      background-color: transparent;
+      color: inherit;
+      text-decoration: none;
+      padding: 0;
+      border: none;
+      font-weight: inherit;
+    }
+
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .slide-card:hover {
+      box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .svg-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+      .slide-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 18pt !important;
+      }
+      .page-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      a {
+        color: #1e3a8a !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="mode-diff">
+
+  <!-- Sticky Control Bar (Hidden on Print) -->
+  <header class="no-print sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+          WERSJA v7
+        </span>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+            Makroekonomia rynku CS2 (2020–2026) — Konspekt akademicki
+          </h1>
+          <p class="text-xs text-slate-400 hidden sm:block">
+            Pełna synchronizacja szeregów, zweryfikowane źródła Valve, bez surowego LaTeXa
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Toggle Diff / Clean Mode -->
+        <button
+          id="toggleModeBtn"
+          type="button"
+          onclick="toggleViewMode()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer shadow-sm"
+          title="Przełącz między widokiem korekt (v6 → v7) a czystą wersją gotową do prezentacji"
+        >
+          <span id="modeIndicatorDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          <span id="toggleModeLabel">Widok zmian (v6 → v7)</span>
+        </button>
+
+        <!-- Download Standalone HTML -->
+        <button
+          type="button"
+          onclick="downloadStandaloneHtml()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Pobierz plik (.html)</span>
+        </button>
+
+        <!-- Print / Save PDF -->
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>Drukuj / Zapisz PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Bar -->
+    <nav class="bg-slate-950/70 border-t border-slate-800/80 px-4 py-1.5 overflow-x-auto">
+      <div class="max-w-6xl mx-auto flex items-center gap-1.5 text-xs whitespace-nowrap">
+        <span class="text-slate-500 font-medium mr-1">Nawigacja:</span>
+        <a href="#slajd-1" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 1: Ekosystem</a>
+        <a href="#slajd-2" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 2: 6 klas aktywów</a>
+        <a href="#slajd-3" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 3: Fiskalizm SCM</a>
+        <a href="#slajd-4" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 4: Empiria i D/S</a>
+        <a href="#slajd-5" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 5: Offshore i IS-LM</a>
+        <a href="#slajd-6" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 6: Mundell-Fleming</a>
+        <a href="#slajd-7" class="px-2.5 py-1 rounded hover:bg-slate-800 text-slate-300 transition">Slajd 7: Źródła</a>
+        <a href="#aneks" class="px-2.5 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 font-medium transition">Aneks i kod Python</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Message Box (replaces alert()) -->
+  <div id="toastBox" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Skopiowano do schowka.</span>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- Title & Core Thesis Banner -->
+    <section class="slide-card p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-widest text-amber-400">
+          Konspekt Prezentacji Akademickiej • Ekonomia Wirtualnych Światów
+        </span>
+        <span class="text-xs text-slate-400">
+          Zakres czasowy: 2020–2026 • Wersja zrewidowana (v7)
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+        Makroekonomia rynku CS2 (2020–2026). Niewidzialna ręka w cyfrowym laboratorium
+      </h1>
+      <div class="p-4 sm:p-5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Teza główna</p>
+        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
+          Wirtualny rynek CS2 działa jak <strong>częściowo obserwowalne laboratorium makroekonomiczne</strong>: mimo braku rynku pracy i produkcji realnej, jego wyceny oraz płynność dają się opisać za pomocą polityki fiskalnej, sztywnego kursu 1:1 i przepływów <em>offshore</em>.
+        </p>
+      </div>
+
+      <!-- Diff Legend Banner (visible only in mode-diff) -->
+      <div id="diffLegendBanner" class="no-print mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-semibold text-white">Legenda rewizji v6 → v7:</span>
+          <span><del>usunięty fragment (v6)</del></span>
+          <span><ins>zrewidowany / dodany zapis (v7)</ins></span>
+        </div>
+        <span class="text-slate-400">Kliknij przycisk w pasku u góry, aby przełączyć na czystą wersję do druku.</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 1 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-1" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 1 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Architektura ekosystemu – Emitent, asymetria informacji i podaż pierwotna
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Źródło danych: Pricempire &amp; SteamDB (odczyty historyczne)</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (hasła slajdu)
+        </h3>
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+          <li>
+            <strong>Monopol regulacyjny i obieg zamknięty <em>de iure</em>:</strong> Valve jako jedyny emitent i regulator fiskalny; brak oficjalnej wypłaty środków do walut fiat.
+          </li>
+          <li>
+            <strong>Ryzyko regulacyjne (<em>policy risk</em>):</strong> brak harmonogramu zmian podatków i reguł podaży; nagłe szoki egzogeniczne.
+          </li>
+          <li>
+            <strong>Podaż oparta na aktywności (<em>Proof-of-Work</em>):</strong> emisja skrzynek powiązana z cotygodniowym awansem poziomu graczy.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Block 2: Wbudowany wykres SVG -->
+      <section class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-white">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            Wykres 1. Kapitalizacja rynku CS (mld USD) vs. szczytowa liczba graczy online (mln) w latach 2020–2026
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            <del>Dane rzeczywiste z serwerów Pricempire i SteamDB.</del>
+            <ins>Odczyty punktowe z wykresów historycznych Pricempire (próbkowanie co 7–12 dni) i miesięcznych szczytów SteamDB (stan na XI 2026); ograniczenie proxy: <em>peak concurrent</em> ≠ konta odbierające dropy.</ins>
+          </p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 390" role="img" aria-label="Wykres kapitalizacji rynku CS oraz liczby graczy online 2020-2026">
+            <defs>
+              <linearGradient id="mcapArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+
+            <!-- Background & Plot Frame -->
+            <rect x="0" y="0" width="920" height="390" fill="#ffffff" rx="8" />
+            <rect x="75" y="32" width="765" height="285" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+
+            <!-- Horizontal Gridlines (Left Axis: 0 to 12 mld USD) -->
+            <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="75" y1="269.5" x2="840" y2="269.5" />
+              <line x1="75" y1="222.0" x2="840" y2="222.0" />
+              <line x1="75" y1="174.5" x2="840" y2="174.5" />
+              <line x1="75" y1="127.0" x2="840" y2="127.0" />
+              <line x1="75" y1="79.5" x2="840" y2="79.5" />
+            </g>
+
+            <!-- Left Y-Axis Labels (Market Cap mld USD) -->
+            <g font-size="11" fill="#1e40af" text-anchor="end" font-weight="600">
+              <text x="67" y="321">0</text>
+              <text x="67" y="273">2</text>
+              <text x="67" y="226">4</text>
+              <text x="67" y="178">6</text>
+              <text x="67" y="131">8</text>
+              <text x="67" y="83">10</text>
+              <text x="67" y="38">12</text>
+              <text x="20" y="175" transform="rotate(-90 20 175)" text-anchor="middle" font-size="12">Kapitalizacja (mld USD)</text>
+            </g>
+
+            <!-- Right Y-Axis Labels (Peak Players mln) -->
+            <g font-size="11" fill="#0f766e" text-anchor="start" font-weight="600">
+              <text x="848" y="321">0,0</text>
+              <text x="848" y="264">0,4</text>
+              <text x="848" y="207">0,8</text>
+              <text x="848" y="150">1,2</text>
+              <text x="848" y="93">1,6</text>
+              <text x="848" y="38">2,0</text>
+              <text x="902" y="175" transform="rotate(90 902 175)" text-anchor="middle" font-size="12">Szczyt graczy online (mln)</text>
+            </g>
+
+            <!-- X-Axis Year Ticks -->
+            <g font-size="11" fill="#475569" text-anchor="middle" font-weight="500">
+              <text x="85" y="336">I 2020</text>
+              <text x="195" y="336">2021</text>
+              <text x="305" y="336">2022</text>
+              <text x="415" y="336">VII 2023</text>
+              <text x="515" y="336">2024</text>
+              <text x="605" y="336">VII 2025</text>
+              <text x="705" y="336">X–XI 2025</text>
+              <text x="820" y="336">XI 2026</text>
+            </g>
+
+            <!-- Shaded Data Gap Band (V-VIII 2020) -->
+            <rect x="122" y="32" width="44" height="285" fill="#fef3c7" opacity="0.65" />
+            <line x1="122" y1="32" x2="122" y2="317" stroke="#f59e0b" stroke-dasharray="3 3" />
+            <line x1="166" y1="32" x2="166" y2="317" stroke="#f59e0b" stroke-dasharray="3 3" />
+            <text x="144" y="50" font-size="9.5" fill="#92400e" text-anchor="middle" font-weight="700">Luka Pricempire</text>
+            <text x="144" y="62" font-size="9" fill="#92400e" text-anchor="middle">(V–VIII 2020)</text>
+
+            <!-- Peak Players Series (Teal dashed line) -->
+            <!-- Y scale: 317 - (players / 2.0) * 285 -->
+            <!-- I 2020 (85, 0.82 -> 200.2), IV 2020 (122, 1.31 -> 130.3), IX 2020 (166, 1.05 -> 167.4), VII 2023 (415, 1.52 -> 100.4), V 2025 (575, 1.86 -> 51.9), X 2025 (675, 1.56 -> 94.7), XI 2026 (820, 1.48 -> 106.1) -->
+            <polyline
+              fill="none"
+              stroke="#0d9488"
+              stroke-width="2.2"
+              stroke-dasharray="6 4"
+              points="85,200.2 122,130.3 166,167.4 305,153.1 415,100.4 515,114.6 575,51.9 675,94.7 820,106.1"
+            />
+            <g fill="#0d9488">
+              <circle cx="85" cy="200.2" r="3.5" />
+              <circle cx="122" cy="130.3" r="3.5" />
+              <circle cx="415" cy="100.4" r="3.5" />
+              <circle cx="575" cy="51.9" r="4" />
+              <circle cx="820" cy="106.1" r="3.5" />
+            </g>
+            <text x="575" y="43" font-size="10" fill="#0f766e" font-weight="700" text-anchor="middle">ATH graczy: 1,86 mln (V 2025)</text>
+
+            <!-- Market Cap Series (Blue solid line) -->
+            <!-- Y scale: 317 - (mcap / 12.0) * 285 -->
+            <!-- I 2020: 0.63 -> 302.0 (x=85) -->
+            <!-- IV 2020: 0.72 -> 299.9 (x=122) -->
+            <!-- [GAP 122..166] -->
+            <!-- IX 2020: 1.27 -> 286.8 (x=166) -->
+            <!-- VII 2023: 5.98 -> 175.0 (x=415) -->
+            <!-- 06.07.2025: 8.36 -> 118.5 (x=598) -->
+            <!-- 11.08.2025: 7.84 -> 130.8 (x=622) -->
+            <!-- 18.10.2025 ATH: 10.35 -> 71.2 (x=672) -->
+            <!-- 25.10.2025 V-bottom: 7.85 -> 130.6 (x=692) -->
+            <!-- 26.11.2025 Rebound: 9.53 -> 90.7 (x=725) -->
+            <!-- 14.11.2026: 5.67 -> 182.3 (x=820) -->
+
+            <!-- Pre-gap segment -->
+            <polyline fill="none" stroke="#2563eb" stroke-width="3" points="85,302.0 122,299.9" />
+            <!-- Dashed bridge over gap -->
+            <line x1="122" y1="299.9" x2="166" y2="286.8" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4 4" />
+            <!-- Post-gap main series -->
+            <polyline
+              fill="none"
+              stroke="#2563eb"
+              stroke-width="3"
+              points="166,286.8 305,233.9 415,175.0 515,163.1 598,118.5 622,130.8 672,71.2 692,130.6 725,90.7 820,182.3"
+            />
+
+            <!-- Data Points & Non-overlapping Callouts -->
+            <g fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5">
+              <circle cx="85" cy="302.0" r="4" />
+              <circle cx="122" cy="299.9" r="4" />
+              <circle cx="166" cy="286.8" r="4" />
+              <circle cx="415" cy="175.0" r="4.5" />
+              <circle cx="598" cy="118.5" r="4.5" />
+              <circle cx="622" cy="130.8" r="4.5" />
+              <circle cx="672" cy="71.2" r="5" fill="#dc2626" />
+              <circle cx="692" cy="130.6" r="5" fill="#dc2626" />
+              <circle cx="725" cy="90.7" r="4.5" fill="#16a34a" />
+              <circle cx="820" cy="182.3" r="4.5" />
+            </g>
+
+            <!-- Callout Labels with Leader Lines -->
+            <text x="85" y="290" font-size="10" fill="#1e3a8a" font-weight="700" text-anchor="start">0,63 mld (I '20)</text>
+            <text x="172" y="282" font-size="10" fill="#1e3a8a" font-weight="600">1,27 mld (IX '20)</text>
+            <text x="410" y="164" font-size="10" fill="#1e3a8a" font-weight="700" text-anchor="end">5,98 mld (VII '23)</text>
+
+            <!-- T+7 Callout -->
+            <line x1="598" y1="118.5" x2="555" y2="95" stroke="#64748b" stroke-width="1" />
+            <text x="552" y="91" font-size="10" fill="#1e293b" font-weight="700" text-anchor="end">06.07.25: 8,36 mld</text>
+            <text x="552" y="103" font-size="9.5" fill="#475569" text-anchor="end">→ 11.08: 7,84 (−6,2%)</text>
+
+            <!-- ATH Callout -->
+            <text x="672" y="60" font-size="10.5" fill="#b91c1c" font-weight="800" text-anchor="middle">ATH 18.10.25: 10,35 mld</text>
+
+            <!-- V-Bottom Callout (placed cleanly below the curve!) -->
+            <line x1="692" y1="130.6" x2="675" y2="178" stroke="#dc2626" stroke-width="1" />
+            <rect x="605" y="180" width="136" height="30" rx="4" fill="#fef2f2" stroke="#fca5a5" />
+            <text x="673" y="193" font-size="9.5" fill="#991b1b" font-weight="700" text-anchor="middle">V-dołek 25.10: 7,85 mld</text>
+            <text x="673" y="205" font-size="9" fill="#991b1b" text-anchor="middle">(−24,2% w 1 tydz.)</text>
+
+            <!-- Rebound Callout (26.11.2025) -->
+            <line x1="725" y1="90.7" x2="742" y2="76" stroke="#16a34a" stroke-width="1" />
+            <text x="745" y="74" font-size="10" fill="#166534" font-weight="700" text-anchor="start">Odbicie 26.11: 9,53 mld</text>
+            <text x="745" y="86" font-size="9" fill="#166534" text-anchor="start">(+21,4% po 32 dniach)</text>
+
+            <!-- End Point Callout -->
+            <text x="820" y="199" font-size="10" fill="#1e3a8a" font-weight="700" text-anchor="end">14.11.26: 5,67 mld</text>
+            <text x="820" y="211" font-size="9" fill="#475569" text-anchor="end">(−45,2% od ATH)</text>
+
+            <!-- Legend Box (Top Left) -->
+            <g transform="translate(88, 42)">
+              <rect x="0" y="0" width="255" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <line x1="10" y1="15" x2="32" y2="15" stroke="#2563eb" stroke-width="3" />
+              <text x="38" y="19" font-size="10.5" fill="#0f172a" font-weight="600">Kapitalizacja rynku CS (Pricempire)</text>
+              <line x1="10" y1="32" x2="32" y2="32" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="5 3" />
+              <text x="38" y="36" font-size="10.5" fill="#0f172a" font-weight="600">Szczytowa liczba graczy (SteamDB)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          Z perspektywy ekonomii instytucjonalnej rynek przedmiotów w Counter-Strike 2 stanowi <em>de iure</em> zamknięty obieg wartości, w którym firma Valve pełni rolę jedynego emitenta podaży pierwotnej oraz monopolistycznego regulatora fiskalnego. W odróżnieniu od banków centralnych emitent nie publikuje reguł polityki pieniężnej ani harmonogramu interwencji — uczestnicy rynku działają w warunkach permanentnego ryzyka regulacyjnego (<em>policy risk</em>). Podaż pierwotna opiera się na mechanizmie zbliżonym do <em>Proof-of-Work</em>: cotygodniowy awans poziomu konta w grze generuje przydział skrzynki i skina. Należy jednak podkreślić ograniczenie pomiarowe widoczne na wykresie: szczytowa liczba jednoczesnych graczy online (SteamDB, maksimum 1,86 mln w maju 2025 r.) jest jedynie przybliżeniem (<em>proxy</em>) bazy aktywnych kont odbierających cotygodniowe przydziały (<em>weekly care package</em>). <del>Między majem a sierpniem 2020 r. widoczna jest przerwa spowodowana awarią serwerów ekwipunku Steam.</del> <ins>Między majem a sierpniem 2020 r. widoczna jest luka w zagregowanym szeregu historycznym Pricempire, nad którą przeprowadzono interpolację liniową (0,72 → 1,27 mld USD).</ins>
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 2 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-2" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 2 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Struktura podaży i sześć klas aktywów
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Metodologia: Indeks łańcuchowy point-in-time (ilustracja)</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (hasła slajdu)
+        </h3>
+        <ol class="space-y-2 text-sm sm:text-base text-slate-800 list-decimal pl-5">
+          <li>
+            <strong>Skrzynki z puli aktywnej (<em>Active Drop Pool</em>):</strong> surowce inflacyjne (stały dopływ z gry, wysoka płynność).
+          </li>
+          <li>
+            <strong>Skrzynki wycofane (<em>Discontinued</em>):</strong> aktywa <strong>deflacyjne</strong> o zerowej nowej emisji (pionowa podaż S, spadek zasobu).
+          </li>
+          <li>
+            <strong>Przedmioty eventowe (naklejki Majorów, <em>Souveniry</em>):</strong> zamknięte emisje pierwotne; <del>zmiana reguł emisji od 2014 r. — likwidacja losowych kapsuł</del><ins>IEM Cologne 2026 (21/22.05.2026): koniec losowych kapsuł (obowiązujących od 2014 r.), zastąpionych sprzedażą bezpośrednią za tokeny</ins>.
+          </li>
+          <li>
+            <strong>Przedmioty z <em>Armory Pass</em>:</strong> system kredytów celowych (gwiazdki wymieniane na wybrane pule).
+          </li>
+          <li>
+            <strong>Skiny z <em>weekly drop</em> (FMCG):</strong> dobra masowe dążące do podłogi cenowej; surowiec wsadowy dla kontraktów.
+          </li>
+          <li>
+            <strong><em>Trade-up Contracts</em> (kontrakty):</strong> sektor przetwórczy i stabilizator deflacyjny (spalanie 10 skinów niższej klasy, 5 <em>Covert</em> lub <ins>od 21/22.05.2026 r. także skinów <em>Souvenir</em> w kontraktach 10:1</ins>).
+          </li>
+        </ol>
+      </section>
+
+      <!-- Block 2: Wbudowany wykres SVG -->
+      <section class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-white">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            Wykres 2. <del>Zweryfikowany indeks łańcuchowy skrzynek (2020–2026)</del><ins>Ilustracja metody: Dynamiczny Indeks Łańcuchowy Point-in-Time (2020–2026)</ins>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            <ins>Stylizowany przykład ilustracyjny (zagregowane szacunki roczne, baza 2020 = 100 pkt) prezentujący działanie formuły <code>oblicz_indeks_lancuchowy_pit</code> bez błędu przeżywalności i antycypacji (<em>look-ahead bias</em>).</ins>
+          </p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 350" role="img" aria-label="Ilustracja indeksu łańcuchowego point-in-time skrzynek wycofanych i aktywnych">
+            <rect x="0" y="0" width="920" height="350" fill="#ffffff" rx="8" />
+            <rect x="80" y="30" width="760" height="255" fill="#f8fafc" stroke="#cbd5e1" />
+
+            <!-- Gridlines (0 to 1200) -->
+            <g stroke="#e2e8f0" stroke-dasharray="4 4">
+              <line x1="80" y1="242.5" x2="840" y2="242.5" />
+              <line x1="80" y1="200.0" x2="840" y2="200.0" />
+              <line x1="80" y1="157.5" x2="840" y2="157.5" />
+              <line x1="80" y1="115.0" x2="840" y2="115.0" />
+              <line x1="80" y1="72.5" x2="840" y2="72.5" />
+            </g>
+
+            <!-- Y Axis -->
+            <g font-size="11" fill="#475569" text-anchor="end" font-weight="600">
+              <text x="72" y="289">0</text>
+              <text x="72" y="246">200</text>
+              <text x="72" y="204">400</text>
+              <text x="72" y="161">600</text>
+              <text x="72" y="119">800</text>
+              <text x="72" y="76">1000</text>
+              <text x="72" y="35">1200</text>
+              <text x="22" y="158" transform="rotate(-90 22 158)" text-anchor="middle" font-size="12">Indeks łańcuchowy (2020 = 100)</text>
+            </g>
+
+            <!-- X Axis Years -->
+            <g font-size="11.5" fill="#334155" text-anchor="middle" font-weight="600">
+              <text x="115" y="305">2020</text>
+              <text x="230" y="305">2021</text>
+              <text x="345" y="305">2022</text>
+              <text x="460" y="305">2023</text>
+              <text x="575" y="305">2024</text>
+              <text x="690" y="305">2025</text>
+              <text x="805" y="305">2026</text>
+            </g>
+
+            <!-- Structural Event Marker (XII 2025 - III 2026) -->
+            <line x1="725" y1="30" x2="725" y2="285" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" />
+            <rect x="520" y="124" width="198" height="44" rx="5" fill="#fffbeb" stroke="#fcd34d" />
+            <text x="619" y="139" font-size="9.5" fill="#92400e" font-weight="700" text-anchor="middle">Usunięcie Rare Drop Pool</text>
+            <text x="619" y="151" font-size="9" fill="#92400e" text-anchor="middle">(XII 2025 – I 2026, niepotw. przez Valve)</text>
+            <text x="619" y="163" font-size="9" fill="#b45309" font-weight="600" text-anchor="middle">+ wycofanie Recoil Case (11/12.03.2026)</text>
+
+            <!-- Discontinued Cases Series: [100, 182, 315, 710, 625, 1120, 1065] -->
+            <!-- Y = 285 - (val / 1200) * 255 -->
+            <!-- 100->263.8, 182->246.3, 315->218.1, 710->134.1, 625->152.2, 1120->47.0, 1065->58.7 -->
+            <polyline
+              fill="none"
+              stroke="#7c3aed"
+              stroke-width="3.2"
+              points="115,263.8 230,246.3 345,218.1 460,134.1 575,152.2 690,47.0 805,58.7"
+            />
+            <g fill="#7c3aed" stroke="#ffffff" stroke-width="1.5">
+              <circle cx="115" cy="263.8" r="4.5" />
+              <circle cx="230" cy="246.3" r="4.5" />
+              <circle cx="345" cy="218.1" r="4.5" />
+              <circle cx="460" cy="134.1" r="4.5" />
+              <circle cx="575" cy="152.2" r="4.5" />
+              <circle cx="690" cy="47.0" r="5" />
+              <circle cx="805" cy="58.7" r="5" />
+            </g>
+
+            <!-- Active Drop Pool Series: [100, 128, 195, 380, 265, 185, 150] -->
+            <!-- 100->263.8, 128->257.8, 195->243.6, 380->204.3, 265->228.7, 185->245.7, 150->253.1 -->
+            <polyline
+              fill="none"
+              stroke="#0284c7"
+              stroke-width="2.8"
+              stroke-dasharray="6 4"
+              points="115,263.8 230,257.8 345,243.6 460,204.3 575,228.7 690,245.7 805,253.1"
+            />
+            <g fill="#0284c7" stroke="#ffffff" stroke-width="1.5">
+              <circle cx="115" cy="263.8" r="4" />
+              <circle cx="230" cy="257.8" r="4" />
+              <circle cx="345" cy="243.6" r="4" />
+              <circle cx="460" cy="204.3" r="4" />
+              <circle cx="575" cy="228.7" r="4" />
+              <circle cx="690" cy="245.7" r="4" />
+              <circle cx="805" cy="253.1" r="4" />
+            </g>
+
+            <!-- Value Labels -->
+            <text x="460" y="122" font-size="10" fill="#5b21b6" font-weight="700" text-anchor="middle">710 pkt (CS2 hype)</text>
+            <text x="690" y="38" font-size="10.5" fill="#5b21b6" font-weight="800" text-anchor="middle">1120 pkt</text>
+            <text x="805" y="48" font-size="10.5" fill="#5b21b6" font-weight="800" text-anchor="middle">1065 pkt (+965%)</text>
+            <text x="805" y="271" font-size="10" fill="#0369a1" font-weight="700" text-anchor="middle">150 pkt (+50%)</text>
+
+            <!-- Divergence Callout -->
+            <line x1="805" y1="64" x2="805" y2="246" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2" />
+            <rect x="742" y="142" width="90" height="24" rx="4" fill="#f3e8ff" stroke="#d8b4fe" />
+            <text x="787" y="158" font-size="10" fill="#6b21a8" font-weight="700" text-anchor="middle">Rozjazd: 7,1× (ilustr.)</text>
+
+            <!-- Legend -->
+            <g transform="translate(95, 42)">
+              <rect x="0" y="0" width="320" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <line x1="12" y1="15" x2="36" y2="15" stroke="#7c3aed" stroke-width="3.2" />
+              <text x="44" y="19" font-size="10.5" fill="#0f172a" font-weight="600">Koszyk wycofany (Discontinued — model PIT)</text>
+              <line x1="12" y1="33" x2="36" y2="33" stroke="#0284c7" stroke-width="2.8" stroke-dasharray="6 4" />
+              <text x="44" y="37" font-size="10.5" fill="#0f172a" font-weight="600">Koszyk aktywny (Active Drop Pool — model PIT)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          Podaż w CS2 jest silnie heterogeniczna i dzieli się na sześć klas aktywów o odmiennej elastyczności podaży. Skrzynki z puli aktywnej zachowują się jak surowce inflacyjne, natomiast po przeniesieniu skrzynki do puli wycofanej jej nowa emisja spada do zera, a otwieranie skrzynek przez graczy trwale kurczy dostępny zasób. Kluczowa zmiana instytucjonalna nastąpiła podczas Majora IEM Cologne 2026 (21/22 maja 2026 r.): Valve zakończyło trwający od 2014 r. model sprzedaży losowych kapsuł z naklejkami i paczek <em>Souvenir</em>, wprowadzając bezpośredni zakup naklejek za tokeny (z 24-godzinną ochroną ceny w razie spadku powyżej 25 tokenów) oraz dopuszczając skiny <em>Souvenir</em> do standardowych kontraktów 10:1 (gdzie wynik traci status pamiątkowy i staje się zwykłym przedmiotem klasy wyższej). Aby w analizie skrzynek uniknąć błędu przeżywalności (<em>survivorship bias</em>) i błędu antycypacji (<em>look-ahead bias</em>), indeks powinien być liczony metodą łańcuchową <em>point-in-time</em> (przeważanie koszyka dokładnie w momencie ogłoszenia rotacji). Wykres 2 stanowi stylizowaną ilustrację tej metody (baza 2020 = 100 pkt), pokazującą mechanizm rozwarstwienia wycen koszyka wycofanego i aktywnego.
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 3 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-3" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 3 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Polityka fiskalna, mikrostruktura SCM i kotwica nominalna fiat
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Model mikrostruktury opłat: 5% Steam + 10% CS2 (min. 0,01 USD/składnik)</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (hasła slajdu)
+        </h3>
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+          <li>
+            <strong>Kotwica nominalna fiat:</strong> brak kreacji kredytu; saldo Steam ma pokrycie 1:1 w walutach fiat i alternatywną użyteczność w sklepie Steam.
+          </li>
+          <li>
+            <strong>Regresywny podatek i podłoga 0,12 zł (od 5.12.2025 r.):</strong>
+            <ul class="list-circle pl-5 mt-1 space-y-1 text-sm text-slate-700">
+              <li>
+                Minimum 0,03 USD brutto (0,01 USD na składnik) = <strong>0,12 zł brutto</strong> (0,04 zł netto + 0,04 zł Steam + 0,04 zł CS2 ⇒ <strong>τ_eff = 66,67%</strong>).
+              </li>
+              <li>
+                <del>Powyżej progu ~0,61 zł przejście w stałą stawkę 13,04%.</del>
+                <ins>Spójna para progów pierwszego przekroczenia minimum 0,04 zł (zaokrąglanie w dół): <strong>0,59 zł brutto</strong> (opłata gry 10% &gt; 0,04 zł) oraz <strong>1,15 zł brutto</strong> (opłata Steam 5% &gt; 0,04 zł; pełny reżim proporcjonalny <strong>13,04%</strong> = 15/115).</ins>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Prędkość obiegu pieniądza (M · V = P · Y):</strong> wysoka częstotliwość V drenuje salda przez podatek 13,04%+, wymuszając dopływ kapitału fiat.
+          </li>
+          <li>
+            <strong>Ucieczka kapitału (krzywa Laffera) i arbitraż:</strong> prowizje, limit ~1800–2000 USD i brak wypłat wypychają handel na rynki <em>third-party</em> (kurs równoległy <strong>63–75,5%</strong>, pasmo bazowe <strong>65–75%</strong>, dyskonto <strong>24,5–37%</strong>).
+          </li>
+        </ul>
+      </section>
+
+      <!-- Block 2: Wbudowany wykres SVG -->
+      <section class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-white">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            Wykres 3. Efektywna stopa opodatkowania τ_eff na SCM (%) po dolaryzacji progów (skala logarytmiczna ceny brutto)
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Model oparty na regule <code>max(4 gr, floor(s · rate))</code> dla kursu USD/PLN ≈ 4,00 zł (podłoga 0,12 zł brutto; progi pierwszego przekroczenia: 0,59 zł i 1,15 zł).
+          </p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 350" role="img" aria-label="Wykres efektywnej stopy opodatkowania SCM od 0,12 zł do 50 zł">
+            <rect x="0" y="0" width="920" height="350" fill="#ffffff" rx="8" />
+            <rect x="80" y="30" width="770" height="250" fill="#f8fafc" stroke="#cbd5e1" />
+
+            <!-- Horizontal Gridlines (0% to 75%) -->
+            <!-- Y scale: 280 - (tau / 75) * 250 -->
+            <g stroke="#e2e8f0" stroke-dasharray="4 4">
+              <line x1="80" y1="246.7" x2="850" y2="246.7" />
+              <line x1="80" y1="213.3" x2="850" y2="213.3" />
+              <line x1="80" y1="180.0" x2="850" y2="180.0" />
+              <line x1="80" y1="146.7" x2="850" y2="146.7" />
+              <line x1="80" y1="113.3" x2="850" y2="113.3" />
+              <line x1="80" y1="80.0" x2="850" y2="80.0" />
+              <line x1="80" y1="46.7" x2="850" y2="46.7" />
+            </g>
+
+            <!-- Y Axis Labels -->
+            <g font-size="11" fill="#475569" text-anchor="end" font-weight="600">
+              <text x="72" y="284">0%</text>
+              <text x="72" y="250">10%</text>
+              <text x="72" y="217">20%</text>
+              <text x="72" y="184">30%</text>
+              <text x="72" y="150">40%</text>
+              <text x="72" y="117">50%</text>
+              <text x="72" y="84">60%</text>
+              <text x="72" y="50">70%</text>
+              <text x="22" y="155" transform="rotate(-90 22 155)" text-anchor="middle" font-size="12">Efektywna stawka podatku τ_eff (%)</text>
+            </g>
+
+            <!-- X Axis (Log scale from 0.03 to 60 PLN: x = 95 + (log10(P) - log10(0.03)) / (log10(60) - log10(0.03)) * 735) -->
+            <!-- log10(0.03) = -1.5229, log10(60) = 1.7782, span = 3.3010 -->
+            <!-- P = 0.03 -> x = 95 -->
+            <!-- P = 0.12 -> log10(0.12)=-0.9208 -> norm = 0.6021/3.3010 = 0.1824 -> x = 229.1 -->
+            <!-- P = 0.59 -> log10(0.59)=-0.2291 -> norm = 1.2937/3.3010 = 0.3919 -> x = 383.1 -->
+            <!-- P = 1.15 -> log10(1.15)=0.0607 -> norm = 1.5836/3.3010 = 0.4797 -> x = 447.6 -->
+            <!-- P = 5.00 -> log10(5.00)=0.6990 -> norm = 2.2218/3.3010 = 0.6731 -> x = 589.7 -->
+            <!-- P = 50.0 -> log10(50.0)=1.6990 -> norm = 3.2218/3.3010 = 0.9760 -> x = 812.4 -->
+
+            <!-- Blocked Zone (0.03 to 0.12 PLN) -->
+            <rect x="95" y="30" width="134.1" height="250" fill="#fee2e2" opacity="0.65" />
+            <line x1="229.1" y1="30" x2="229.1" y2="280" stroke="#dc2626" stroke-width="2" />
+            <text x="162" y="135" font-size="10" fill="#991b1b" font-weight="700" text-anchor="middle">Strefa zablokowana</text>
+            <text x="162" y="149" font-size="9.5" fill="#991b1b" text-anchor="middle">(0,03–0,11 zł brutto)</text>
+            <text x="162" y="162" font-size="9" fill="#b91c1c" text-anchor="middle">Min. 0,04 zł × 3 składniki</text>
+
+            <!-- Threshold Vertical Guides -->
+            <line x1="383.1" y1="30" x2="383.1" y2="280" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="447.6" y1="30" x2="447.6" y2="280" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <!-- Asymptote Line 13.04% (Y = 280 - (13.04/75)*250 = 236.5) -->
+            <line x1="229.1" y1="236.5" x2="840" y2="236.5" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="838" y="229" font-size="10" fill="#0f766e" font-weight="700" text-anchor="end">Asymptota proporcjonalna: 13,04% (15/115)</text>
+
+            <!-- Tax Rate Curve -->
+            <!-- P=0.12 (x=229.1, tau=66.67% -> y=57.8) -->
+            <!-- P=0.15 (x=250.7, tau=53.33% -> y=102.2) -->
+            <!-- P=0.20 (x=278.5, tau=40.00% -> y=146.7) -->
+            <!-- P=0.30 (x=317.7, tau=26.67% -> y=191.1) -->
+            <!-- P=0.48 (x=363.2, tau=16.67% -> y=224.4) -->
+            <!-- P=0.59 (x=383.1, tau=15.25% -> y=229.2) -->
+            <!-- P=0.80 (x=412.6, tau=15.00% -> y=230.0) -->
+            <!-- P=1.15 (x=447.6, tau=13.04% -> y=236.5) -->
+            <!-- P=5.00 (x=589.7, tau=13.04% -> y=236.5) -->
+            <!-- P=50.0 (x=812.4, tau=13.04% -> y=236.5) -->
+            <polyline
+              fill="none"
+              stroke="#2563eb"
+              stroke-width="3.2"
+              points="229.1,57.8 250.7,102.2 278.5,146.7 317.7,191.1 363.2,224.4 383.1,229.2 412.6,230.0 447.6,236.5 589.7,236.5 812.4,236.5"
+            />
+
+            <!-- Key Points -->
+            <g stroke="#ffffff" stroke-width="1.5">
+              <circle cx="229.1" cy="57.8" r="5" fill="#dc2626" />
+              <circle cx="383.1" cy="229.2" r="4.5" fill="#d97706" />
+              <circle cx="447.6" cy="236.5" r="4.5" fill="#059669" />
+              <circle cx="589.7" cy="236.5" r="4" fill="#2563eb" />
+              <circle cx="812.4" cy="236.5" r="4" fill="#2563eb" />
+            </g>
+
+            <!-- Callout Boxes -->
+            <rect x="242" y="42" width="215" height="36" rx="5" fill="#fef2f2" stroke="#fca5a5" />
+            <text x="349" y="57" font-size="10" fill="#991b1b" font-weight="700" text-anchor="middle">Podłoga 0,12 zł brutto: τ_eff = 66,67%</text>
+            <text x="349" y="70" font-size="9" fill="#991b1b" text-anchor="middle">(0,04 zł netto + 0,04 zł Steam + 0,04 zł CS2)</text>
+
+            <rect x="335" y="135" width="175" height="36" rx="5" fill="#fffbeb" stroke="#fcd34d" />
+            <text x="422" y="150" font-size="9.5" fill="#92400e" font-weight="700" text-anchor="middle">Próg I: 0,59 zł brutto (15,25%)</text>
+            <text x="422" y="162" font-size="9" fill="#92400e" text-anchor="middle">Opłata gry 10% &gt; 0,04 zł</text>
+            <line x1="383.1" y1="229.2" x2="383.1" y2="171" stroke="#d97706" stroke-width="1" />
+
+            <rect x="462" y="178" width="185" height="36" rx="5" fill="#ecfdf5" stroke="#6ee7b7" />
+            <text x="554" y="193" font-size="9.5" fill="#065f46" font-weight="700" text-anchor="middle">Próg II: 1,15 zł brutto (13,04%)</text>
+            <text x="554" y="205" font-size="9" fill="#065f46" text-anchor="middle">Opłata Steam 5% &gt; 0,04 zł</text>
+            <line x1="447.6" y1="236.5" x2="462" y2="198" stroke="#059669" stroke-width="1" />
+
+            <!-- Spaced X-Axis Labels (Zero Overlap!) -->
+            <g font-size="10.5" fill="#334155" text-anchor="middle" font-weight="600">
+              <text x="95" y="298">0,03 zł</text>
+              <text x="229" y="298" fill="#b91c1c" font-weight="700">0,12 zł</text>
+              <text x="229" y="311" font-size="9" fill="#b91c1c">(min. SCM)</text>
+              <text x="383" y="298" fill="#b45309">0,59 zł</text>
+              <text x="448" y="298" fill="#047857">1,15 zł</text>
+              <text x="590" y="298">5,00 zł</text>
+              <text x="812" y="298">50,00 zł</text>
+              <text x="465" y="334" font-size="11.5" fill="#0f172a">Cena brutto płacona przez kupującego (PLN, skala logarytmiczna)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          W ekosystemie Steam nie istnieje system bankowy ani kreacja pieniądza kredytowego — każde euro lub dolar w portfelu Steam ma pełne pokrycie w walutach fiat, a jego siłę nabywczą zakotwicza alternatywna możliwość zakupu gier i sprzętu (np. Steam Deck). Polityka fiskalna Rynku Społeczności Steam (SCM) opiera się na dwuskładnikowej prowizji: 5% opłaty platformy Steam oraz 10% opłaty wydawcy gry CS2 (łącznie 15% narzutu na kwotę netto sprzedawcy, co odpowiada efektywnej stawce 13,04% ceny brutto dla towarów droższych). Po dolaryzacji minimalnych progów z 5 grudnia 2025 r. (minimum 0,03 USD brutto, po 0,01 USD na składnik) przy kursie ~4,00 zł minimalna cena brutto na polskim SCM wynosi 0,12 zł (0,04 zł netto + 0,04 zł Steam + 0,04 zł CS2), co generuje silnie regresywną efektywną stopę podatkową 66,67%. <del>Powyżej progu ok. 0,61 zł następuje przejście w stałą stawkę 13,04%.</del> <ins>Przy zaokrąglaniu każdego składnika w dół do pełnego grosza występują dwa spójne progi pierwszego przekroczenia minimum 0,04 zł: 0,59 zł brutto (gdzie opłata gry 10% rośnie do 0,05 zł) oraz 1,15 zł brutto (gdzie opłata Steam 5% osiąga 0,05 zł i stabilizuje stawkę na poziomie 13,04%).</ins> Zgodnie z równaniem wymiany Fishera (M · V = P · Y) wysoka prędkość obiegu pieniądza przy braku wypłat fiat wywołuje efekt krzywej Laffera — ucieczkę kapitału na rynki <em>offshore</em>, gdzie kurs równoległy w latach 2020–2026 wynosi 63–75,5% (pasmo bazowe 65–75%, dyskonto płynności 24,5–37%).
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 4 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-4" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 4 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Makroekonomia behawioralna i obserwacje empiryczne (2020–2026)
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Zestawienie okien zdarzeń + model równowagi sektorowej D/S</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (hasła slajdu)
+        </h3>
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+          <li>
+            <strong>A. Mechanizmy behawioralne (brak <em>cash flow</em>):</strong> efekt <em>momentum</em> (FOMO), niska głębokość nisz (bańka Stockholm 2021 vs. nadpodaż Paris 2023) oraz pękanie baniek (<em>exhaustion of buyers</em> i <em>dump</em>).
+          </li>
+          <li>
+            <strong>B. Obserwacje empiryczne (spójne z modelem D/S):</strong>
+            <ul class="list-circle pl-5 mt-1.5 space-y-1.5 text-sm text-slate-700">
+              <li>
+                <strong>Okno kontrolne T+7 (15/16.07.2025):</strong>
+                <del>8,52 (06.07) → 7,84 (30.07), −8,0%.</del>
+                <ins>8,36 mld USD (06.07, przed wdrożeniem) → 8,52 (18.07) → 8,10 (30.07) → minimum 7,84 mld USD (11.08.2025; <strong>−6,2%</strong>).</ins>
+              </li>
+              <li>
+                <strong>Szok kontraktów <em>Covert</em> (22.10.2025):</strong> rynek skinów wg Pricempire / Strafe Esports: <strong>−1,84 mld USD</strong> w &lt;24 h (noże/rękawice do <strong>−43%</strong>, tanie <em>Covert</em> do <strong>+67%</strong>); szeroki indeks Pricempire (próbkowanie tyg.): <strong>10,35 mld (18.10) → 7,85 mld USD (25.10; −24,2%)</strong>.
+              </li>
+              <li>
+                <strong>Odbicie (hipoteza <em>Trade Revert</em>, XI 2025):</strong>
+                <del>odbicie do 9,53 mld USD (14.11) w kolejnych trzech tygodniach.</del>
+                <ins>wzrost do <strong>8,93 mld (14.11; +13,8%)</strong> i <strong>9,53 mld USD (26.11; +21,4% po 32 dniach)</strong> — spójne z hipotezą cofania wymian i popytem spekulacyjnym.</ins>
+              </li>
+              <li>
+                <strong>Schłodzenie 2026:</strong> spadek do <strong>5,67 mld USD (14.11.2026; −45,2% od ATH)</strong> — <del>efekt reform z 2026 r.</del><ins>spójne z wygasaniem cyklu po szczycie z X 2025 oraz reformami podażowymi z I–V 2026</ins>.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Block 2: Wbudowany wykres SVG (2 Panels) -->
+      <section class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-white">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            Wykres 4. Panel A: Zestawienie okien zdarzeń (szereg Pricempire, próbkowanie tyg.) | Panel B: Model sektorowy D/S
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Zagregowany indeks jest spójny z kierunkiem szoku podażowego (pełna weryfikacja mechanizmu wymaga osobnych sub-indeksów noży/rękawic oraz skinów <em>Covert</em>).
+          </p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 365" role="img" aria-label="Porównanie okien T+7 i Covert oraz model popytu i podaży">
+            <rect x="0" y="0" width="920" height="365" fill="#ffffff" rx="8" />
+
+            <!-- ==================== PANEL A (Left: 15..455) ==================== -->
+            <rect x="15" y="15" width="440" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="235" y="38" font-size="12" fill="#0f172a" font-weight="800" text-anchor="middle">
+              Panel A. Empiria: Okno T+7 vs. Szok Covert (mld USD)
+            </text>
+            <text x="235" y="53" font-size="9.5" fill="#64748b" text-anchor="middle">
+              Odczyty z szeregu Pricempire (próbkowanie co 7–12 dni)
+            </text>
+
+            <!-- Sub-plot A1: Window T+7 (y: 72..182) -->
+            <rect x="65" y="70" width="370" height="108" fill="#ffffff" stroke="#e2e8f0" rx="4" />
+            <text x="75" y="85" font-size="10" fill="#1e40af" font-weight="700">1. Okno kontrolne T+7 (VII–VIII 2025): spadek −6,2%</text>
+            <!-- Y scale for A1: 7.5 to 8.8 mld -> y = 168 - ((val - 7.5) / 1.3) * 72 -->
+            <!-- 06.07: 8.36 -> 120.4 (x=95) -->
+            <!-- 18.07: 8.52 -> 111.5 (x=195) -->
+            <!-- 30.07: 8.10 -> 134.8 (x=295) -->
+            <!-- 11.08: 7.84 -> 149.2 (x=395) -->
+            <line x1="155" y1="90" x2="155" y2="174" stroke="#f59e0b" stroke-dasharray="3 3" />
+            <text x="158" y="100" font-size="8.5" fill="#b45309" font-weight="600">Wdrożenie T+7 (16.07)</text>
+
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="95,120.4 195,111.5 295,134.8 395,149.2" />
+            <g fill="#2563eb" stroke="#ffffff" stroke-width="1.2">
+              <circle cx="95" cy="120.4" r="4" />
+              <circle cx="195" cy="111.5" r="4" />
+              <circle cx="295" cy="134.8" r="4" />
+              <circle cx="395" cy="149.2" r="4.5" fill="#dc2626" />
+            </g>
+            <g font-size="9" fill="#1e293b" text-anchor="middle" font-weight="600">
+              <text x="95" y="112">06.07: 8,36</text>
+              <text x="208" y="104">18.07: 8,52</text>
+              <text x="295" y="126">30.07: 8,10</text>
+              <text x="395" y="164" fill="#b91c1c" font-weight="700">11.08: 7,84 (−6,2%)</text>
+            </g>
+
+            <!-- Sub-plot A2: Window Covert & Rebound (y: 192..335) -->
+            <rect x="65" y="192" width="370" height="142" fill="#ffffff" stroke="#e2e8f0" rx="4" />
+            <text x="75" y="207" font-size="10" fill="#b91c1c" font-weight="700">2. Szok Covert (22.10) i odbicie (XI 2025): −24,2% → +21,4%</text>
+            <!-- Y scale for A2: 7.4 to 10.7 mld -> y = 318 - ((val - 7.4) / 3.3) * 98 -->
+            <!-- 18.10: 10.35 -> 230.4 (x=95) -->
+            <!-- 25.10: 7.85 -> 304.6 (x=195) -->
+            <!-- 14.11: 8.93 -> 272.6 (x=295) -->
+            <!-- 26.11: 9.53 -> 254.7 (x=395) -->
+            <line x1="145" y1="212" x2="145" y2="328" stroke="#dc2626" stroke-dasharray="3 3" />
+            <text x="148" y="222" font-size="8.5" fill="#b91c1c" font-weight="600">Patch 22.10</text>
+
+            <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="95,230.4 195,304.6" />
+            <polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="195,304.6 295,272.6 395,254.7" />
+            <g stroke="#ffffff" stroke-width="1.2">
+              <circle cx="95" cy="230.4" r="4.5" fill="#dc2626" />
+              <circle cx="195" cy="304.6" r="4.5" fill="#dc2626" />
+              <circle cx="295" cy="272.6" r="4" fill="#16a34a" />
+              <circle cx="395" cy="254.7" r="4.5" fill="#16a34a" />
+            </g>
+            <g font-size="9" text-anchor="middle" font-weight="700">
+              <text x="102" y="223" fill="#1e293b">18.10: 10,35</text>
+              <text x="195" y="320" fill="#b91c1c">25.10: 7,85 (−24,2%)</text>
+              <text x="295" y="263" fill="#166534">14.11: 8,93 (+13,8%)</text>
+              <text x="382" y="245" fill="#166534">26.11: 9,53 (+21,4%)</text>
+            </g>
+
+            <!-- ==================== PANEL B (Right: 470..905) ==================== -->
+            <rect x="470" y="15" width="435" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="687" y="38" font-size="12" fill="#0f172a" font-weight="800" text-anchor="middle">
+              Panel B. Model równowagi sektorowej (adas.py)
+            </text>
+            <text x="687" y="53" font-size="9.5" fill="#64748b" text-anchor="middle">
+              Mechanizm asymetrycznej zmiany podaży i popytu
+            </text>
+
+            <!-- Sub-panel B1: Deflationary Cases -->
+            <rect x="485" y="70" width="198" height="264" fill="#ffffff" stroke="#e2e8f0" rx="6" />
+            <text x="584" y="88" font-size="10" fill="#5b21b6" font-weight="700" text-anchor="middle">(i) Skrzynki wycofane</text>
+            <text x="584" y="100" font-size="8.5" fill="#64748b" text-anchor="middle">(S pionowe, otwieranie kurczy S)</text>
+
+            <!-- Axes B1 -->
+            <line x1="510" y1="295" x2="665" y2="295" stroke="#475569" stroke-width="1.5" />
+            <line x1="510" y1="115" x2="510" y2="295" stroke="#475569" stroke-width="1.5" />
+            <text x="504" y="122" font-size="9.5" fill="#334155" font-weight="700" text-anchor="end">P</text>
+            <text x="665" y="308" font-size="9.5" fill="#334155" font-weight="700" text-anchor="end">Q</text>
+
+            <!-- Vertical Supply S0 and S1 -->
+            <line x1="615" y1="125" x2="615" y2="295" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="615" y="120" font-size="9.5" fill="#64748b" font-weight="700" text-anchor="middle">S₀</text>
+            <line x1="565" y1="125" x2="565" y2="295" stroke="#7c3aed" stroke-width="2.5" />
+            <text x="565" y="120" font-size="9.5" fill="#6d28d9" font-weight="700" text-anchor="middle">S₁</text>
+            <!-- Arrow S0 -> S1 -->
+            <line x1="610" y1="275" x2="572" y2="275" stroke="#7c3aed" stroke-width="1.5" />
+            <polygon points="572,272 566,275 572,278" fill="#7c3aed" />
+
+            <!-- Demand D0 and D1 -->
+            <line x1="525" y1="175" x2="650" y2="275" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="653" y="280" font-size="9.5" fill="#64748b" font-weight="700">D₀</text>
+            <line x1="525" y1="130" x2="650" y2="230" stroke="#2563eb" stroke-width="2.5" />
+            <text x="653" y="234" font-size="9.5" fill="#1d4ed8" font-weight="700">D₁</text>
+
+            <!-- Equilibria E0 and E1 -->
+            <circle cx="615" cy="247" r="4" fill="#64748b" />
+            <text x="628" y="246" font-size="9" fill="#475569" font-weight="700">E₀</text>
+            <circle cx="565" cy="162" r="4.5" fill="#dc2626" />
+            <text x="553" y="156" font-size="9.5" fill="#b91c1c" font-weight="800">E₁</text>
+            <text x="584" y="324" font-size="9.5" fill="#5b21b6" font-weight="700" text-anchor="middle">Efekt: gwałtowny wzrost P (ΔP &gt;&gt; 0)</text>
+
+            <!-- Sub-panel B2: Supply Shock Knives/Gloves -->
+            <rect x="692" y="70" width="198" height="264" fill="#ffffff" stroke="#e2e8f0" rx="6" />
+            <text x="791" y="88" font-size="10" fill="#b91c1c" font-weight="700" text-anchor="middle">(ii) Szok Covert (noże/rękawice)</text>
+            <text x="791" y="100" font-size="8.5" fill="#64748b" text-anchor="middle">(Nowa ścieżka podaży 5:1)</text>
+
+            <!-- Axes B2 -->
+            <line x1="717" y1="295" x2="872" y2="295" stroke="#475569" stroke-width="1.5" />
+            <line x1="717" y1="115" x2="717" y2="295" stroke="#475569" stroke-width="1.5" />
+            <text x="711" y="122" font-size="9.5" fill="#334155" font-weight="700" text-anchor="end">P</text>
+            <text x="872" y="308" font-size="9.5" fill="#334155" font-weight="700" text-anchor="end">Q</text>
+
+            <!-- Demand D0 -->
+            <line x1="730" y1="135" x2="860" y2="275" stroke="#2563eb" stroke-width="2.5" />
+            <text x="862" y="282" font-size="9.5" fill="#1d4ed8" font-weight="700">D₀</text>
+
+            <!-- Supply S0 -> S1 shifting right -->
+            <line x1="730" y1="245" x2="825" y2="130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="828" y="128" font-size="9.5" fill="#64748b" font-weight="700">S₀</text>
+            <line x1="765" y1="275" x2="865" y2="155" stroke="#dc2626" stroke-width="2.5" />
+            <text x="867" y="152" font-size="9.5" fill="#b91c1c" font-weight="700">S₁</text>
+            <!-- Arrow S0 -> S1 -->
+            <line x1="802" y1="168" x2="834" y2="184" stroke="#dc2626" stroke-width="1.5" />
+            <polygon points="831,186 839,186 834,180" fill="#dc2626" />
+
+            <!-- Equilibria E0 and E1 -->
+            <circle cx="775" cy="184" r="4" fill="#64748b" />
+            <text x="763" y="179" font-size="9" fill="#475569" font-weight="700">E₀</text>
+            <circle cx="814" cy="225" r="4.5" fill="#dc2626" />
+            <text x="826" y="232" font-size="9.5" fill="#b91c1c" font-weight="800">E₁</text>
+            <text x="791" y="324" font-size="9.5" fill="#b91c1c" font-weight="700" text-anchor="middle">Efekt: spadek P noży (ΔP &lt; 0)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          Ponieważ skiny nie generują dywidendy ani strumienia przepływów pieniężnych, ich wyceny podlegają silnym efektom behawioralnym: podążaniu za trendem (<em>momentum</em>), płytkości nisz (bańka naklejek Stockholm 2021 kontra nadpodaż kapsuł Paris 2023) oraz nagłym załamaniom po wyczerpaniu napływu nowych kupujących. <del>Empiria precyzyjnie potwierdza ten mechanizm na przykładzie dwóch szoków z 2025 r.</del> <ins>Zestawienie dwóch okien zdarzeń z 2025 r. dostarcza obserwacji spójnych z sektorowym modelem popytu i podaży, choć należy wyraźnie rozdzielić skalę zagregowaną od sektorowej.</ins> W oknie kontrolnym T+7 (15/16 lipca 2025 r.) kapitalizacja spadła z 8,36 mld USD (06.07, ostatni odczyt przed wdrożeniem) do lokalnego minimum 7,84 mld USD (11.08.2025 r., czyli o −6,2%). Natomiast szok kontraktów <em>Covert</em> z 22 października 2025 r. (możliwość wymiany 5 skinów <em>Covert</em> na nóż lub rękawice) wywołał gwałtowną korektę: według danych Pricempire cytowanych przez Strafe Esports segment skinów stracił w ciągu niespełna doby 1,84 mld USD (wyceny noży i rękawic spadały do −43%, podczas gdy tanie skiny <em>Covert</em> drożały do +67%), a w naszym tygodniowym szeregu szeroki rynek obniżył się z 10,35 mld (18.10) do 7,85 mld USD (25.10, −24,2%). <del>W kolejnych trzech tygodniach rynek odbił do 9,53 mld USD (14.11) dzięki mechanizmowi Trade Revert.</del> <ins>W kolejnych 32 dniach rynek odbił do 8,93 mld USD (14.11; +13,8%) oraz 9,53 mld USD (26.11.2025 r.; +21,4%), co jest spójne z hipotezą cofania części transakcji (Trade Revert) i napływem popytu spekulacyjnego — przy czym brak publicznego rejestru cofnięć oraz brak osobnych sub-indeksów sektorowych w naszym szeregu nie pozwala na jednoznaczną identyfikację przyczynową.</ins> Spadek do 5,67 mld USD w listopadzie 2026 r. (−45,2% od szczytu) jest natomiast spójny zarówno z wygasaniem cyklu koniunkturalnego po ATH z października 2025 r., jak i z reformami podażowymi z pierwszej połowy 2026 r.
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 5 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-5" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 5 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Gospodarka otwarta de facto – Bilans płatniczy, system dwukursowy i strefa Offshore
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Ilustracja reżimu dwukursowego + model IS-LM (islm.py)</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (hasła slajdu)
+        </h3>
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+          <li>
+            <strong>Bilans płatniczy:</strong> jednostronny napływ kapitału na SCM (domykany importem gier i sprzętu Valve); rynki <em>offshore</em> przywracają wymienialność rachunku kapitałowego.
+          </li>
+          <li>
+            <strong>System dwukursowy:</strong> kurs oficjalny SCM <strong>1:1</strong> vs. kurs równoległy <em>offshore</em> <strong>63–75,5%</strong> (pasmo bazowe <strong>65–75%</strong>, dyskonto <strong>24,5–37%</strong>).
+          </li>
+          <li>
+            <strong>Przepływy portfelowe (FPI) i rola Chin:</strong> kapitał z Azji (Buff163, Youpin) w warunkach limitów SAFE; <em>BUFF price</em> jako globalny benchmark wyceny.
+          </li>
+          <li>
+            <strong><em>Trade Protection</em> i <em>Trade Revert</em> (15/16.07.2025):</strong>
+            <del>Valve wprowadziło 7-dniowy escrow na wszystkie wymiany między graczami, blokując natychmiastowe rozliczenia na stronach zewnętrznych i wymuszając sankcje finansowe w Chinach oraz bany na Zachodzie.</del>
+            <ins>natychmiastowa ostateczność tylko na SCM; poza SCM 7-dniowe okno cofnięcia wszystkich wymian (<em>all-or-nothing</em>, 30-dniowy ban tylko dla inicjatora) wymusiło prywatne izby <em>escrow</em> i sankcje umowne (10–20% w Chinach, ban na Zachodzie).</ins>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Block 2: Wbudowany wykres SVG (2 Panels) -->
+      <section class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-white">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            Wykres 5. Panel A: Stylizowany kurs równoległy e_offshore (2020–2026) | Panel B: Szoki w modelu IS-LM
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            <del>Rzeczywisty kurs wypłat i wolumen offshore (eco-fin-arch.py).</del>
+            <ins>Panel A stanowi stylizowaną ilustrację modelową (szacunki kwartalne oparte na spreadach CSFloat / Skinport / Buff163); Panel B ilustruje sekwencję szoków z VII i XII 2025 r.</ins>
+          </p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 355" role="img" aria-label="Stylizowany kurs równoległy offshore oraz model IS-LM">
+            <rect x="0" y="0" width="920" height="355" fill="#ffffff" rx="8" />
+
+            <!-- ==================== PANEL A (Left: 15..455) ==================== -->
+            <rect x="15" y="15" width="440" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="235" y="38" font-size="11.5" fill="#0f172a" font-weight="800" text-anchor="middle">
+              Panel A. Ilustracja modelowa: Kurs równoległy offshore (%)
+            </text>
+            <text x="235" y="53" font-size="9.5" fill="#64748b" text-anchor="middle">
+              Zakres 63,0–75,5% (pasmo bazowe 65–75% względem parytetu SCM 100%)
+            </text>
+
+            <!-- Plot Box A -->
+            <rect x="65" y="68" width="370" height="225" fill="#ffffff" stroke="#e2e8f0" />
+
+            <!-- Y Scale: 55% to 85% -> y = 293 - ((val - 55) / 30) * 225 -->
+            <!-- 80% -> 105.5, 75% -> 143.0, 70% -> 180.5, 65% -> 218.0, 60% -> 255.5 -->
+            <g stroke="#e2e8f0" stroke-dasharray="3 3">
+              <line x1="65" y1="105.5" x2="435" y2="105.5" />
+              <line x1="65" y1="143.0" x2="435" y2="143.0" />
+              <line x1="65" y1="180.5" x2="435" y2="180.5" />
+              <line x1="65" y1="218.0" x2="435" y2="218.0" />
+              <line x1="65" y1="255.5" x2="435" y2="255.5" />
+            </g>
+
+            <!-- Baseline Band 65% - 75% -->
+            <rect x="65" y="143.0" width="370" height="75.0" fill="#dbeafe" opacity="0.45" />
+            <text x="72" y="155" font-size="9" fill="#1e40af" font-weight="700">Pasmo bazowe: 65–75% (dyskonto 25–35%)</text>
+
+            <!-- Y Axis Labels -->
+            <g font-size="10" fill="#475569" text-anchor="end" font-weight="600">
+              <text x="58" y="296">55%</text>
+              <text x="58" y="259">60%</text>
+              <text x="58" y="221">65%</text>
+              <text x="58" y="184">70%</text>
+              <text x="58" y="146">75%</text>
+              <text x="58" y="109">80%</text>
+              <text x="58" y="72">85%</text>
+            </g>
+
+            <!-- X Axis Labels -->
+            <g font-size="10" fill="#334155" text-anchor="middle" font-weight="600">
+              <text x="85" y="309">2020</text>
+              <text x="140" y="309">2021</text>
+              <text x="195" y="309">2022</text>
+              <text x="250" y="309">2023</text>
+              <text x="305" y="309">2024</text>
+              <text x="360" y="309">2025</text>
+              <text x="415" y="309">2026</text>
+            </g>
+
+            <!-- T+7 Vertical Line (x=355) -->
+            <line x1="355" y1="68" x2="355" y2="293" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="351" y="82" font-size="9" fill="#b91c1c" font-weight="700" text-anchor="end">Bariera T+7 (16.07.25)</text>
+
+            <!-- Stylized Rate Series (63.0% to 75.5%) -->
+            <!-- 2020: 66.5 -> 206.8, 2021: 71.0 -> 173.0, 2022: 73.5 -> 154.3, 2023: 75.5 -> 139.3, 2024: 74.0 -> 150.5, Q2 25: 73.5 -> 154.3, Q3 25: 66.0 -> 210.5, Q4 25: 64.5 -> 221.8, 2026: 63.0 -> 233.0 -->
+            <polyline
+              fill="none"
+              stroke="#1d4ed8"
+              stroke-width="2.8"
+              points="85,206.8 140,173.0 195,154.3 250,139.3 305,150.5 345,154.3 365,210.5 390,221.8 415,233.0"
+            />
+            <g fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2">
+              <circle cx="85" cy="206.8" r="3.5" />
+              <circle cx="195" cy="154.3" r="3.5" />
+              <circle cx="250" cy="139.3" r="4" />
+              <circle cx="345" cy="154.3" r="4" />
+              <circle cx="365" cy="210.5" r="4" fill="#dc2626" />
+              <circle cx="415" cy="233.0" r="4" fill="#dc2626" />
+            </g>
+
+            <text x="250" y="130" font-size="9" fill="#1e3a8a" font-weight="700" text-anchor="middle">Maks.: 75,5%</text>
+            <text x="415" y="248" font-size="9" fill="#991b1b" font-weight="700" text-anchor="end">Min.: 63,0% (dyskonto 37%)</text>
+            <text x="235" y="328" font-size="9" fill="#64748b" font-style="italic" text-anchor="middle">
+              Szacunek stylizowany — ilustracja mechanizmu premii za ryzyko płynności
+            </text>
+
+            <!-- ==================== PANEL B (Right: 470..905) ==================== -->
+            <rect x="470" y="15" width="435" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="687" y="38" font-size="11.5" fill="#0f172a" font-weight="800" text-anchor="middle">
+              Panel B. Model IS-LM: Szok płynności (T+7) i fiskalny (0,12 zł)
+            </text>
+            <text x="687" y="53" font-size="9.5" fill="#64748b" text-anchor="middle">
+              Jednoznaczny spadek wolumenu obrotu Y (Y₀ → Y₁); wpływ na r niejednoznaczny
+            </text>
+
+            <!-- Plot Box B -->
+            <rect x="520" y="68" width="365" height="225" fill="#ffffff" stroke="#e2e8f0" />
+
+            <!-- Axes -->
+            <line x1="535" y1="278" x2="870" y2="278" stroke="#334155" stroke-width="1.5" />
+            <line x1="535" y1="80" x2="535" y2="278" stroke="#334155" stroke-width="1.5" />
+            <text x="528" y="88" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="end">r</text>
+            <text x="870" y="292" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="end">Y (obrót)</text>
+
+            <!-- Curves:
+                 IS0: (565, 105) -> (780, 260)
+                 IS1: (540, 130) -> (730, 267)
+                 LM0: (555, 255) -> (785, 110)
+                 LM1: (540, 225) -> (740, 98)
+            -->
+            <!-- IS0 & IS1 -->
+            <line x1="565" y1="105" x2="780" y2="260" stroke="#2563eb" stroke-width="2.5" />
+            <text x="784" y="264" font-size="10" fill="#1d4ed8" font-weight="700">IS₀</text>
+
+            <line x1="540" y1="130" x2="730" y2="267" stroke="#60a5fa" stroke-width="2.2" stroke-dasharray="5 3" />
+            <text x="734" y="271" font-size="10" fill="#2563eb" font-weight="700">IS₁</text>
+
+            <!-- LM0 & LM1 -->
+            <line x1="555" y1="255" x2="785" y2="110" stroke="#0d9488" stroke-width="2.5" />
+            <text x="788" y="108" font-size="10" fill="#0f766e" font-weight="700">LM₀</text>
+
+            <line x1="540" y1="225" x2="740" y2="98" stroke="#dc2626" stroke-width="2.5" />
+            <text x="743" y="95" font-size="10" fill="#b91c1c" font-weight="700">LM₁</text>
+
+            <!-- Equilibrium E0 (intersection IS0 & LM0 ~ (673, 181)) -->
+            <line x1="673" y1="181" x2="673" y2="278" stroke="#94a3b8" stroke-dasharray="3 3" />
+            <line x1="535" y1="181" x2="673" y2="181" stroke="#94a3b8" stroke-dasharray="3 3" />
+            <circle cx="673" cy="181" r="4.5" fill="#0f172a" />
+            <text x="683" y="185" font-size="10" fill="#0f172a" font-weight="800">E₀</text>
+            <text x="673" y="291" font-size="10" fill="#0f172a" font-weight="700" text-anchor="middle">Y₀</text>
+            <text x="528" y="184" font-size="9.5" fill="#0f172a" font-weight="700" text-anchor="end">r*</text>
+
+            <!-- Equilibrium E1 (intersection IS1 & LM1 ~ (612, 180)) -->
+            <line x1="612" y1="180" x2="612" y2="278" stroke="#dc2626" stroke-dasharray="3 3" />
+            <circle cx="612" cy="180" r="4.5" fill="#dc2626" />
+            <text x="598" y="175" font-size="10" fill="#b91c1c" font-weight="800">E₁</text>
+            <text x="612" y="291" font-size="10" fill="#b91c1c" font-weight="700" text-anchor="middle">Y₁</text>
+
+            <!-- Shift Arrow Y0 -> Y1 -->
+            <line x1="666" y1="268" x2="620" y2="268" stroke="#dc2626" stroke-width="1.8" />
+            <polygon points="621,265 615,268 621,271" fill="#dc2626" />
+
+            <!-- Legend Box Placed Outside Curves (Top-Right Corner of Panel B) -->
+            <g transform="translate(755, 122)">
+              <rect x="0" y="0" width="124" height="72" rx="5" fill="#f8fafc" stroke="#cbd5e1" />
+              <text x="8" y="15" font-size="9" fill="#0f172a" font-weight="700">Legenda szoków:</text>
+              <text x="8" y="29" font-size="8.5" fill="#b91c1c" font-weight="600">1. LM₀ → LM₁ (T+7)</text>
+              <text x="8" y="42" font-size="8.5" fill="#2563eb" font-weight="600">2. IS₀ → IS₁ (0,12 zł)</text>
+              <text x="8" y="56" font-size="8.5" fill="#334155">Wynik: Y₁ &lt; Y₀,</text>
+              <text x="8" y="67" font-size="8.5" fill="#334155">r₁ ≈ r₀ (niejednozn.)</text>
+            </g>
+
+            <text x="687" y="328" font-size="9" fill="#475569" text-anchor="middle">
+              W zamkniętym IS-LM równoczesne przesunięcie IS i LM w lewo obniża Y, lecz kierunek r zależy od parametrów.
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          Mimo że regulamin Steam zakazuje spieniężania przedmiotów, w praktyce CS2 funkcjonuje jako gospodarka otwarta z dwukursowym reżimem walutowym: oficjalny kurs na SCM wynosi 1:1, podczas gdy na rynkach równoległych (CSFloat, Skinport, Buff163) ukształtował się płynny kurs <em>offshore</em> w przedziale 63–75,5% (pasmo bazowe 65–75%, co implikuje dyskonto płynności 24,5–37%). Ogromną rolę odgrywają portfelowe przepływy kapitału (FPI) z Azji, gdzie w warunkach restrykcji walutowych SAFE skiny pełnią funkcję alternatywnego wehikułu alokacji kapitału, a notowania na Buff163 stały się globalnym punktem odniesienia (<em>BUFF price</em>). Przełom instytucjonalny nastąpił 15/16 lipca 2025 r. wraz z wdrożeniem mechanizmu <em>Trade Protection</em>: o ile zakupy bezpośrednio na SCM zachowały natychmiastową ostateczność rozliczenia, o tyle każda wymiana P2P została objęta 7-dniowym okresem ochronnym z możliwością jednostronnego cofnięcia (<em>Trade Reverse</em>) wszystkich chronionych wymian z ostatnich 7 dni naraz (<em>all-or-nothing</em>) za cenę 30-dniowej blokady konta inicjatora. Ponieważ giełdy zewnętrzne nie mogły już natychmiast zaksięgować wpłaty skina, spontanicznie wykształciły prywatne instytucje <em>escrow</em> i sankcje umowne (10–20% kaucji w Chinach oraz dożywotnie wykluczenie konta na platformach zachodnich). Na diagramie IS-LM (Panel B) bariera T+7 działa jak kontrakcyjny szok płynnościowy (LM₀ → LM₁), a grudniowe podniesienie podłogi opłat do 0,12 zł jak szok fiskalny (IS₀ → IS₁) — oba jednoznacznie obniżają wolumen obrotu (Y₁ &lt; Y₀), przy niejednoznacznym wpływie na stopę dyskontową r.
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 6 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-6" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 6 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Synteza instytucjonalna, ograniczenia pomiarowe i wnioski
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Model Mundella-Fleminga IS-LM-BP (mundel_fleming.py)</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (hasła slajdu)
+        </h3>
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+          <li>
+            <strong>Spontaniczna ewolucja instytucji:</strong> prywatne izby rozliczeniowe (<em>escrow</em>), depozyty zabezpieczające i rynek pożyczek pod zastaw aktywów.
+          </li>
+          <li>
+            <strong>Trilemma Mundella-Fleminga i efekt T+7:</strong>
+            <ul class="list-circle pl-5 mt-1 space-y-1 text-sm text-slate-700">
+              <li>
+                Sztywny kurs <strong>1:1</strong> + <strong>autonomia polityki podażowej i prowizyjnej (odpowiednik monetarnej)</strong> wymuszają <strong>kontrolę przepływu kapitału</strong>.
+              </li>
+              <li>
+                Podatek 13,04%+ i brak wypłat <strong>wywołały przeciek</strong> do <em>offshore</em>; <del>efekt T+7 był jednoznaczny i zmniejszył wolumen offshore o 26%, a P2P o 48%.</del><ins>niezależnie od deklarowanej intencji Valve (ochrona przed kradzieżą kont), barierą <strong>T+7 (15/16.07.2025)</strong> uszczelniono odpływ — podnosząc koszt ucieczki i pogłębiając dyskonto, lecz nie zawracając płynności na SCM.</ins>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Ograniczenia pomiarowe:</strong> brak publicznego rejestru P2P, brak sub-indeksów sektorowych w prezentowanym szeregu, ryzyko <em>wash tradingu</em> i niepełna obserwowalność rozliczeń fiat.
+          </li>
+          <li>
+            <strong>Wniosek końcowy:</strong> <del>dowodzi to, że wirtualne gospodarki podlegają tym samym prawom ekonomii co rynki realne.</del><ins>wirtualne ekosystemy wymienne działają jako <strong>częściowo obserwowalne laboratoria makroekonomiczne</strong>.</ins>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Block 2: Wbudowany wykres SVG (Mundell-Fleming IS-LM-BP) -->
+      <section class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-white">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            Wykres 6. Model Mundella-Fleminga (IS-LM-BP) — Izolacja szoku płynności i mobilności kapitału po wdrożeniu T+7
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Skalibrowane równania: IS₀ = 10,60 − 0,80·Y | LM₀ = 1,40 + 0,75·Y | LM₁ = 2,80 + 0,75·Y | BP₀ = 3,77 + 0,35·Y | BP₁ = 1,29 + 1,05·Y.
+          </p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 360" role="img" aria-label="Wykres modelu Mundella-Fleminga IS-LM-BP z punktami E0 i E1">
+            <rect x="0" y="0" width="920" height="360" fill="#ffffff" rx="8" />
+            <rect x="85" y="28" width="540" height="275" fill="#f8fafc" stroke="#cbd5e1" />
+
+            <!-- Gridlines (Y from 3.5 to 7.5, r from 3.5 to 9.5) -->
+            <!-- X scale: Y in [3.5, 7.5] -> x = 85 + ((Y - 3.5) / 4.0) * 540 -->
+            <!-- Y scale: r in [3.5, 9.5] -> y = 303 - ((r - 3.5) / 6.0) * 275 -->
+            <g stroke="#e2e8f0" stroke-dasharray="4 4">
+              <line x1="85" y1="257.2" x2="625" y2="257.2" />
+              <line x1="85" y1="211.3" x2="625" y2="211.3" />
+              <line x1="85" y1="165.5" x2="625" y2="165.5" />
+              <line x1="85" y1="119.7" x2="625" y2="119.7" />
+              <line x1="85" y1="73.8" x2="625" y2="73.8" />
+              <line x1="220" y1="28" x2="220" y2="303" />
+              <line x1="355" y1="28" x2="355" y2="303" />
+              <line x1="490" y1="28" x2="490" y2="303" />
+            </g>
+
+            <!-- Y Axis Labels (r %) -->
+            <g font-size="11" fill="#475569" text-anchor="end" font-weight="600">
+              <text x="77" y="307">3,5%</text>
+              <text x="77" y="261">4,5%</text>
+              <text x="77" y="215">5,5%</text>
+              <text x="77" y="169">6,5%</text>
+              <text x="77" y="123">7,5%</text>
+              <text x="77" y="77">8,5%</text>
+              <text x="77" y="34">9,5%</text>
+              <text x="24" y="165" transform="rotate(-90 24 165)" text-anchor="middle" font-size="11.5">Wymagana premia / stopa r (%)</text>
+            </g>
+
+            <!-- X Axis Labels (Y) -->
+            <g font-size="11" fill="#475569" text-anchor="middle" font-weight="600">
+              <text x="85" y="320">3,5</text>
+              <text x="220" y="320">4,5</text>
+              <text x="355" y="320">5,5</text>
+              <text x="490" y="320">6,5</text>
+              <text x="625" y="320">7,5</text>
+              <text x="355" y="343" font-size="11.5" fill="#0f172a">Zagregowany wolumen obrotu Y (indeks)</text>
+            </g>
+
+            <!-- Curve Coordinates:
+                 IS0 = 10.6 - 0.8*Y:
+                   Y=3.8 -> r=7.56 -> (125.5, 116.9)
+                   Y=7.2 -> r=4.84 -> (584.5, 241.6)
+                 LM0 = 1.4 + 0.75*Y:
+                   Y=3.8 -> r=4.25 -> (125.5, 268.6)
+                   Y=7.2 -> r=6.80 -> (584.5, 151.8)
+                 LM1 = 2.8 + 0.75*Y:
+                   Y=3.8 -> r=5.65 -> (125.5, 204.5)
+                   Y=7.2 -> r=8.20 -> (584.5, 87.6)
+                 BP0 = 3.77 + 0.35*Y:
+                   Y=3.8 -> r=5.10 -> (125.5, 229.7)
+                   Y=7.2 -> r=6.29 -> (584.5, 175.1)
+                 BP1 = 1.29 + 1.05*Y:
+                   Y=3.8 -> r=5.28 -> (125.5, 221.4)
+                   Y=6.8 -> r=8.43 -> (530.5, 77.0)
+            -->
+
+            <!-- IS0 -->
+            <line x1="125.5" y1="116.9" x2="584.5" y2="241.6" stroke="#2563eb" stroke-width="2.8" />
+            <text x="589" y="246" font-size="11" fill="#1d4ed8" font-weight="800">IS₀</text>
+
+            <!-- LM0 & LM1 -->
+            <line x1="125.5" y1="268.6" x2="584.5" y2="151.8" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 4" />
+            <text x="589" y="155" font-size="11" fill="#0f766e" font-weight="800">LM₀</text>
+
+            <line x1="125.5" y1="204.5" x2="584.5" y2="87.6" stroke="#dc2626" stroke-width="2.8" />
+            <text x="589" y="91" font-size="11" fill="#b91c1c" font-weight="800">LM₁</text>
+
+            <!-- BP0 & BP1 -->
+            <line x1="125.5" y1="229.7" x2="584.5" y2="175.1" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3" />
+            <text x="589" y="179" font-size="11" fill="#6d28d9" font-weight="800">BP₀</text>
+
+            <line x1="125.5" y1="221.4" x2="530.5" y2="77.0" stroke="#d97706" stroke-width="2.8" />
+            <text x="534" y="73" font-size="11" fill="#b45309" font-weight="800">BP₁</text>
+
+            <!-- Equilibrium E0 (Y=5.94, r=5.85) -> x = 85 + (2.44/4)*540 = 414.4, y = 303 - (2.35/6)*275 = 195.3 -->
+            <line x1="414.4" y1="195.3" x2="414.4" y2="303" stroke="#64748b" stroke-dasharray="3 3" />
+            <line x1="85" y1="195.3" x2="414.4" y2="195.3" stroke="#64748b" stroke-dasharray="3 3" />
+            <circle cx="414.4" cy="195.3" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="423" y="198" width="98" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" />
+            <text x="472" y="210" font-size="9.5" fill="#0f172a" font-weight="800" text-anchor="middle">E₀ (5,94; 5,85)</text>
+            <text x="472" y="221" font-size="8.5" fill="#475569" text-anchor="middle">IS₀ ∩ LM₀ ∩ BP₀</text>
+
+            <!-- Equilibrium E1 (Y=5.03, r=6.57) -> x = 85 + (1.53/4)*540 = 291.6, y = 303 - (3.07/6)*275 = 162.3 -->
+            <line x1="291.6" y1="162.3" x2="291.6" y2="303" stroke="#dc2626" stroke-dasharray="3 3" />
+            <line x1="85" y1="162.3" x2="291.6" y2="162.3" stroke="#dc2626" stroke-dasharray="3 3" />
+            <circle cx="291.6" cy="162.3" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="180" y="131" width="102" height="28" rx="4" fill="#fef2f2" stroke="#fca5a5" />
+            <text x="231" y="143" font-size="9.5" fill="#991b1b" font-weight="800" text-anchor="middle">E₁ (5,03; 6,57)</text>
+            <text x="231" y="154" font-size="8.5" fill="#991b1b" text-anchor="middle">IS₀ ∩ LM₁ ∩ BP₁</text>
+
+            <!-- Right Side Explanatory Panel (640..905) -->
+            <rect x="640" y="28" width="265" height="275" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="772" y="50" font-size="11.5" fill="#0f172a" font-weight="800" text-anchor="middle">
+              Interpretacja równowagi
+            </text>
+
+            <g font-size="10" fill="#1e293b">
+              <text x="654" y="75" font-weight="700" fill="#0f172a">1. Punkt wyjścia E₀ (5,94; 5,85):</text>
+              <text x="654" y="90">Wysoka mobilność kapitału</text>
+              <text x="654" y="103">przez otwarte rynki P2P (płaska BP₀).</text>
+
+              <text x="654" y="128" font-weight="700" fill="#b91c1c">2. Bariera T+7 (LM₀ → LM₁, BP₀ → BP₁):</text>
+              <text x="654" y="143">Spadek podaży płynnego pieniądza</text>
+              <text x="654" y="156">transakcyjnego oraz wzrost tarcia</text>
+              <text x="654" y="169">kapitałowego (stroma krzywa BP₁).</text>
+
+              <text x="654" y="194" font-weight="700" fill="#166534">3. Nowa równowaga E₁ (5,03; 6,57):</text>
+              <text x="654" y="209">Izolując szok LM przy stałym IS₀,</text>
+              <text x="654" y="222">obrót spada (Y₁ &lt; Y₀), a wymagana</text>
+              <text x="654" y="235">premia za płynność rośnie (r₁ &gt; r₀),</text>
+              <text x="654" y="248">co pogłębia dyskonto offshore.</text>
+
+              <rect x="654" y="262" width="237" height="30" rx="4" fill="#eff6ff" stroke="#bfdbfe" />
+              <text x="772" y="275" font-size="9" fill="#1e40af" font-weight="700" text-anchor="middle">Obie krzywe BP przechodzą</text>
+              <text x="772" y="287" font-size="9" fill="#1e40af" text-anchor="middle">dokładnie przez E₀ i E₁.</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          Podsumowując analizę instytucjonalną, rynek CS2 dostarcza podręcznikowej ilustracji trilemmy Mundella-Fleminga. Valve utrzymuje sztywny kurs wymienny 1:1 salda Steam wobec walut fiat i jednocześnie zachowuje pełną autonomię polityki podażowej oraz prowizyjnej (odpowiednik polityki monetarnej). Zgodnie z trilemmą wymaga to kontroli przepływu kapitału (zakazu wypłat). Gdy jednak stawki podatkowe na SCM (13,04%+) wywołały ucieczkę kapitału na platformy zewnętrzne, emitent — niezależnie od deklarowanej intencji ochrony kont przed kradzieżami — zaostrzył restrykcje kapitałowe poprzez 7-dniowe okno <em>Trade Protection</em> (15/16 lipca 2025 r.). Na diagramie IS-LM-BP (Wykres 6), który izoluje szok płynnościowy przy niezmienionej krzywej IS₀, restrykcja T+7 przesuwa krzywą LM w lewo (LM₀ → LM₁) oraz usztywnia krzywą równowagi bilansu płatniczego (BP₀ → BP₁). W efekcie gospodarka przechodzi z punktu E₀ (5,94; 5,85) do E₁ (5,03; 6,57): obroty spadają, a wymagana stopa zwrotu kompensująca ryzyko zamrożenia kapitału rośnie (r₁ &gt; r₀), co znajduje odzwierciedlenie w pogłębieniu dyskonta na rynku równoległym. Należy przy tym uczciwie wskazać ograniczenia badawcze: brak publicznego rejestru wolumenu P2P, brak osobnych sub-indeksów sektorowych w naszym szeregu czasowym oraz niepełna obserwowalność rozliczeń fiat sprawiają, że wirtualne gospodarki należy traktować jako <strong>częściowo obserwowalne laboratoria makroekonomiczne</strong>.
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SLAJD 7 -->
+    <!-- ===================================================================== -->
+    <article id="slajd-7" class="slide-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            SLAJD 7 / 7
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Źródła danych, dokumentacja emitenta i literatura
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Pełna identyfikowalność metodologiczna i bibliograficzna</span>
+      </div>
+
+      <!-- Block 1: Na ekran -->
+      <section class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4 text-sm text-slate-800">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          Na ekran (zestawienie źródeł i statusu danych)
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">1. Dane ilościowe i status szeregów</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li>
+                <strong>Pricempire</strong> (<a href="https://pricempire.com/marketcap" target="_blank" rel="noopener" class="text-blue-700 underline">pricempire.com/marketcap</a>) &amp; <strong>SteamDB</strong> (<a href="https://steamdb.info" target="_blank" rel="noopener" class="text-blue-700 underline">steamdb.info</a>): odczyty punktowe z wykresów historycznych (próbkowanie co 7–12 dni, pobrane XI 2026).
+              </li>
+              <li>
+                <strong>Status szeregów na Slajdach 2 i 5:</strong> zagregowane indeksy łańcuchowe skrzynek oraz kwartalny kurs <em>offshore</em> stanowią <strong>stylizowane ilustracje modelowe</strong> (nie surowe eksporty giełdowe).
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">2. Komunikaty emitenta (Valve / Steam)</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li>
+                <em>Trade Protected Items FAQ</em> (15/16.07.2025): <a href="https://help.steampowered.com/en/faqs/view/365F-4BEE-2AE2-7BDD" target="_blank" rel="noopener" class="text-blue-700 underline">help.steampowered.com/en/faqs/view/365F-4BEE-2AE2-7BDD</a>
+              </li>
+              <li>
+                <em>Community Market FAQ</em> (prowizje 5%+10%, limit ~1800–2000 USD): <a href="https://help.steampowered.com/en/faqs/view/61F0-72B7-9A18-C70B" target="_blank" rel="noopener" class="text-blue-700 underline">help.steampowered.com/en/faqs/view/61F0-72B7-9A18-C70B</a>
+              </li>
+              <li>
+                <em>CS2 Update — Covert Trade-Up Contracts</em> (22.10.2025): <a href="https://www.counter-strike.net/newsentry/516350567072662004?l=english" target="_blank" rel="noopener" class="text-blue-700 underline">counter-strike.net/newsentry/516350567072662004</a>
+              </li>
+              <li>
+                <em>The Dead Hand Update</em> (11/12.03.2026): <a href="https://www.counter-strike.net/newsentry/518615049848225858" target="_blank" rel="noopener" class="text-blue-700 underline">counter-strike.net/newsentry/518615049848225858</a> (rotacja <em>Recoil Case</em> wg trackerów dropów; usunięcie <em>Rare Drop Pool</em> w XII 2025 – I 2026 niepotwierdzone oficjalnie przez Valve).
+              </li>
+              <li>
+                <em>IEM Cologne 2026 Major Hub &amp; Souvenir Trade-Ups</em> (21/22.05.2026): <a href="https://www.counter-strike.net/newsentry/672869045073084948" target="_blank" rel="noopener" class="text-blue-700 underline">newsentry/672869045073084948</a> oraz <a href="https://www.counter-strike.net/newsentry/685254577766793646" target="_blank" rel="noopener" class="text-blue-700 underline">newsentry/685254577766793646</a>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">3. Raporty rynkowe i dokumentacja opłat</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li>
+                <strong>Strafe Esports</strong> (23.10.2025, cyt. Pricempire: spadek rynku skinów o 1,84 mld USD w &lt;24 h, noże do −43%, <em>Covert</em> do +67%): <a href="https://www.strafe.com/news/read/cs2-skin-market-drops-2-billion-after-latest-update/" target="_blank" rel="noopener" class="text-blue-700 underline">strafe.com/news/read/cs2-skin-market-drops-2-billion...</a>
+              </li>
+              <li>
+                <strong>Sportskeeda</strong> (23.10.2025, analiza krachu i wzrostu cen <em>Covert</em>): <a href="https://www.sportskeeda.com/esports/why-cs2-skins-market-crash-today-october-23-2025-nearly-2-billion-market-cap-loss-explained" target="_blank" rel="noopener" class="text-blue-700 underline">sportskeeda.com/esports/why-cs2-skins-market-crash...</a>
+              </li>
+              <li>
+                <strong>Dokumentacja progu 0,03 USD (05.12.2025) i opłat SCM:</strong> <a href="https://steamcommunity.com/discussions/forum/0/695372712736982654/" target="_blank" rel="noopener" class="text-blue-700 underline">Steam Community Forum (05.12.2025)</a> oraz <a href="https://lootbusters.me/blog/steam-market-fees" target="_blank" rel="noopener" class="text-blue-700 underline">Lootbusters Fee Guide</a>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">4. Literatura akademicka i materiały</h4>
+            <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li><strong>Castronova, E. (2005)</strong>, <em>Synthetic Worlds: The Business and Culture of Online Games</em>, University of Chicago Press.</li>
+              <li><strong>Hicks, J. R. (1937)</strong>, <em>Mr. Keynes and the "Classics"; A Suggested Interpretation</em>, Econometrica, 5(2), 147–159.</li>
+              <li><strong>Mundell, R. A. (1963)</strong>, <em>Capital Mobility and Stabilization Policy under Fixed and Flexible Exchange Rates</em>, Canadian Journal of Economics; <strong>Fleming, J. M. (1962)</strong>, IMF Staff Papers.</li>
+              <li><strong>Fisher, I. (1911)</strong>, <em>The Purchasing Power of Money</em>.</li>
+              <li>Materiał wideo: <em>The reverse trade is breaking the CS2 market</em> (<a href="https://www.youtube.com/watch?v=tAkZ1QJPmRU" target="_blank" rel="noopener" class="text-blue-700 underline">youtube.com/watch?v=tAkZ1QJPmRU</a>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 3: Notatki prelegenta -->
+      <section class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          Notatki prelegenta
+        </h3>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          <del>Wszystkie szeregi czasowe wykorzystane w prezentacji zostały pobrane bezpośrednio z oficjalnych baz danych i zweryfikowane.</del>
+          <ins>W ramach rygoru metodologicznego wyraźnie rozdzielamy trzy warstwy źródłowe prezentacji: (1) odczyty punktowe z wykresów historycznych Pricempire oraz miesięcznych szczytów SteamDB (próbkowanie co 7–12 dni, pobrane w listopadzie 2026 r.), (2) bezpośrednie komunikaty techniczne Valve oraz komunikaty Steam Support dokumentujące daty i reguły szoków regulacyjnych (z zachowaniem konwencji datowania PST/CET dla aktualizacji z 15/16.07.2025, 11/12.03.2026 i 21/22.05.2026 oraz jawnym zaznaczeniem, że usunięcie puli rzadkich skrzynek na przełomie 2025 i 2026 r. było zmianą serwerową odnotowaną przez trackery, a nie oficjalnym wpisem Valve), oraz (3) stylizowane szeregi modelowe na Slajdach 2 i 5, służące jako ilustracja aparatu pojęciowego, a nie surowe pomiary transakcyjne.</ins> Ramy teoretyczne osadzono w klasycznej literaturze ekonomii światów syntetycznych Edwarda Castronovy (2005) oraz modelach równowagi makroekonomicznej Hicksa, Mundella, Fleminga i Fishera.
+        </p>
+      </section>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- ANEKS: APARATURA FORMALNA I SKRYPTY PYTHON -->
+    <!-- ===================================================================== -->
+    <section id="aneks" class="slide-card p-6 sm:p-8 space-y-6 page-break-before">
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 mb-1.5">
+            ANEKS METODOLOGICZNY I KOD
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Aparatura formalna modeli oraz zaktualizowane skrypty Python
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Zsynchronizowane z liczbami ze Slajdów 1–6</span>
+      </div>
+
+      <!-- Formal Equations (Clean Unicode/HTML, Zero Raw LaTeX) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h3 class="text-sm font-bold text-slate-900">1. Mikrostruktura opłat SCM (taxratescm.py)</h3>
+          <p class="text-xs text-slate-600">
+            Niech <em>s</em> oznacza cenę netto sprzedawcy wyrażoną w groszach (<em>s</em> ≥ 4 gr). Opłaty składowe oraz cena brutto <em>P(s)</em> wynoszą:
+          </p>
+          <div class="p-3 rounded-lg bg-white border border-slate-200 font-mono text-xs text-slate-800 space-y-1">
+            <div>F_Steam(s) = max(4, floor(0,05 · s))</div>
+            <div>F_CS2(s)   = max(4, floor(0,10 · s))</div>
+            <div>P(s)       = s + F_Steam(s) + F_CS2(s)</div>
+            <div>τ_eff(s)   = [F_Steam(s) + F_CS2(s)] / P(s)</div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Dla <em>s</em> = 4 gr: <em>P</em> = 12 gr (0,12 zł), <strong>τ_eff = 8/12 = 66,67%</strong>. Pierwsze przekroczenie minimum 4 gr następuje przy <em>s</em> = 50 gr (<strong>0,59 zł brutto</strong>, τ_eff = 15,25%) oraz <em>s</em> = 100 gr (<strong>1,15 zł brutto</strong>, <strong>τ_eff = 13,04%</strong>).
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h3 class="text-sm font-bold text-slate-900">2. Układ równań Mundella-Fleminga (mundel_fleming.py)</h3>
+          <p class="text-xs text-slate-600">
+            Skalibrowany układ liniowy dla gospodarki otwartej ze sztywnym kursem 1:1 i ograniczoną mobilnością kapitału po wdrożeniu T+7:
+          </p>
+          <div class="p-3 rounded-lg bg-white border border-slate-200 font-mono text-xs text-slate-800 space-y-1">
+            <div>IS₀: r = 10,60 − 0,80 · Y</div>
+            <div>LM₀: r =  1,40 + 0,75 · Y  →  LM₁: r = 2,80 + 0,75 · Y</div>
+            <div>BP₀: r =  3,77 + 0,35 · Y  →  BP₁: r = 1,29 + 1,05 · Y</div>
+            <div>E₀ = (5,94; 5,85)          →  E₁ = (5,03; 6,57)</div>
+          </div>
+          <p class="text-xs text-slate-600">
+            Wyrazy wolne krzywych BP₀ (3,77) i BP₁ (1,29) zostały dobrane tak, aby punkty równowagi E₀ i E₁ leżały dokładnie na przecięciu wszystkich trzech krzywych (IS ∩ LM ∩ BP).
+          </p>
+        </div>
+      </div>
+
+      <!-- Python Script 1: taxratescm.py -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Skrypt 1: <code>taxratescm.py</code> (poprawiona podłoga 0,12 zł i progi 0,59 zł / 1,15 zł)</h3>
+          <button
+            type="button"
+            onclick="copyCodeBlock('code-taxrate')"
+            class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition cursor-pointer"
+          >
+            Kopiuj kod
+          </button>
+        </div>
+        <pre id="code-taxrate" class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed"><code>import math
+import numpy as np
+
+# Zakres ceny netto sprzedawcy s w groszach (od s = 4 gr -> 0,12 zł brutto)
+net_grosze = np.arange(4, 5001)
+gross_pln = []
+eff_tax_pct = []
+
+for s in net_grosze:
+    # Minimalna opłata 0,01 USD ≈ 0,04 zł (4 gr) na każdy składnik przy zaokrąglaniu w dół
+    valve_fee = max(4, math.floor(s * 0.05))
+    game_fee = max(4, math.floor(s * 0.10))
+    total_gross = s + valve_fee + game_fee
+    tax_rate = ((valve_fee + game_fee) / total_gross) * 100.0
+
+    gross_pln.append(total_gross / 100.0)
+    eff_tax_pct.append(tax_rate)
+
+# Weryfikacja kluczowych punktów ze Slajdu 3:
+# s = 4 gr   -> P = 0,12 zł brutto, tau_eff = 66,67% (podłoga SCM)
+# s = 50 gr  -> P = 0,59 zł brutto, tau_eff = 15,25% (Próg I: game_fee = 5 gr > 4 gr)
+# s = 100 gr -> P = 1,15 zł brutto, tau_eff = 13,04% (Próg II: valve_fee = 5 gr > 4 gr)
+print(f"Podłoga: {gross_pln[0]:.2f} zł -> {eff_tax_pct[0]:.2f}%")
+print(f"Próg I:  {gross_pln[46]:.2f} zł -> {eff_tax_pct[46]:.2f}%")
+print(f"Próg II: {gross_pln[96]:.2f} zł -> {eff_tax_pct[96]:.2f}%")</code></pre>
+      </div>
+
+      <!-- Python Script 2: mundel_fleming.py -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Skrypt 2: <code>mundel_fleming.py</code> (skalibrowane krzywe BP₀ i BP₁ przechodzące przez E₀ i E₁)</h3>
+          <button
+            type="button"
+            onclick="copyCodeBlock('code-mf')"
+            class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition cursor-pointer"
+          >
+            Kopiuj kod
+          </button>
+        </div>
+        <pre id="code-mf" class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed"><code>import numpy as np
+
+Y = np.linspace(3.5, 7.5, 400)
+
+# Krzywe IS-LM-BP skalibrowane do E0 (5.94, 5.85) oraz E1 (5.03, 6.57)
+IS0 = 10.60 - 0.80 * Y
+LM0 = 1.40 + 0.75 * Y
+LM1 = 2.80 + 0.75 * Y
+BP0 = 3.77 + 0.35 * Y   # Przechodzi dokładnie przez E0: 3.77 + 0.35 * 5.9355 = 5.85
+BP1 = 1.29 + 1.05 * Y   # Przechodzi dokładnie przez E1: 1.29 + 1.05 * 5.0323 = 6.57
+
+Y0 = (10.60 - 1.40) / (0.80 + 0.75)  # 5.9355
+r0 = 10.60 - 0.80 * Y0               # 5.8516
+
+Y1 = (10.60 - 2.80) / (0.80 + 0.75)  # 5.0323
+r1 = 10.60 - 0.80 * Y1               # 6.5742
+
+print(f"E0 = ({Y0:.2f}; {r0:.2f}), BP0(Y0) = {3.77 + 0.35 * Y0:.2f}")
+print(f"E1 = ({Y1:.2f}; {r1:.2f}), BP1(Y1) = {1.29 + 1.05 * Y1:.2f}")</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Scripts -->
+  <script>
+    /**
+     * Przełącza widok między trybem rewizji (Inline Diff v6 -> v7) a czystą wersją po akceptacji.
+     */
+    function toggleViewMode() {
+      const body = document.body;
+      const label = document.getElementById('toggleModeLabel');
+      const dot = document.getElementById('modeIndicatorDot');
+      const legend = document.getElementById('diffLegendBanner');
+      const btn = document.getElementById('toggleModeBtn');
+
+      if (body.classList.contains('mode-diff')) {
+        body.classList.remove('mode-diff');
+        body.classList.add('mode-clean');
+        label.textContent = 'Czysta wersja (Po akceptacji)';
+        dot.classList.remove('bg-amber-300');
+        dot.classList.add('bg-white');
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+        btn.classList.add('bg-sky-600', 'hover:bg-sky-500');
+        if (legend) legend.style.display = 'none';
+        showToast('Przełączono na czystą wersję gotową do prezentacji i eksportu PDF.');
+      } else {
+        body.classList.remove('mode-clean');
+        body.classList.add('mode-diff');
+        label.textContent = 'Widok zmian (v6 → v7)';
+        dot.classList.remove('bg-white');
+        dot.classList.add('bg-amber-300');
+        btn.classList.remove('bg-sky-600', 'hover:bg-sky-500');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+        if (legend) legend.style.display = 'flex';
+        showToast('Przywrócono widok rewizji (v6 → v7).');
+      }
+    }
+
+    /**
+     * Pobiera kompletny, samodzielny plik HTML na dysk użytkownika.
+     */
+    function downloadStandaloneHtml() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cs2_macro_konspekt_v7.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Pobrano plik cs2_macro_konspekt_v7.html');
+      } catch (err) {
+        showToast('Nie udało się wygenerować pliku do pobrania.');
+      }
+    }
+
+    /**
+     * Kopiuje wskazany blok kodu Pythona do schowka przy użyciu execCommand('copy').
+     */
+    function copyCodeBlock(elementId) {
+      const codeEl = document.getElementById(elementId);
+      if (!codeEl) return;
+
+      const text = codeEl.innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Kod Python skopiowany do schowka.');
+      } catch (e) {
+        showToast('Nie udało się skopiować kodu.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    /**
+     * Wyświetla nieinwazyjne powiadomienie w rogu ekranu.
+     */
+    let toastTimeout = null;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastText');
+      if (!box || !text) return;
+
+      text.textContent = message;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
