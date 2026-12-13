@@ -25,8 +25,6 @@ Obie wersje są samodzielnymi plikami HTML (otwierane w przeglądarce, z trybem 
 |---|---|
 | `cs2sh_full_market_raw.csv` | Przekrój rynku z API cs2.sh: 40 404 pozycji (Steam / BUFF163 / CSFloat / Youpin, ceny i wolumeny). Po filtrach: 25 032 aktywne, 13 663 płynne. |
 | `steam_scm_daily_raw-2.csv` | Dzienne ceny i wolumeny z SCM dla 9 aktywów (2015–2026) – koszyki noży/rękawic, Covert i grupa kontrolna. |
-| `steam_scm_daily_raw.csv` | Pusty nagłówek (zapasowy plik ścieżki w `steamapi.py`). |
-| `cs2sh_raw_history.csv` | Pusty nagłówek (surowy eksport historyczny). |
 
 Szereg kapitalizacji Pricempire nie jest przechowywany jako plik – pochodzi z publicznego wykresu [pricempire.com/marketcap](https://pricempire.com/marketcap) (estymacja podaży przez Pricempire), a jego wartości dla kluczowych dat są wpisane w `mcap_vs_pcount.py` i w Aneksie A2 prezentacji.
 
