@@ -21,7 +21,7 @@ Legenda statusów:
 | Limit portfela Steam 2 000 USD | ✅ | Steam Support FAQ |
 | Brak oficjalnej wypłaty środków (cash-out) | ✅ | Steam Support FAQ: funds cannot be withdrawn |
 | Dolaryzacja podłogi 05.12.2025 | 🟡 | Doniesienia użytkowników (forum Steam, XII 2025); Valve bez oficjalnej noty |
-| Podłoga w PLN = 0,12 zł | 🟡 | Zaokrąglenie regionalne; przy kursie NBP 4,1325 (11.12.2026) $0,03 ≈ 0,124 zł |
+| Podłoga w PLN = 0,12 zł | ✅ | Odczyt na żywym rynku SCM (potwierdzenie właściciela projektu, 13.12.2026); zgodne z $0,03 × NBP 4,1325 ≈ 0,124 zł |
 | CSFloat: 2% sprzedaż + 0,5–2,5% wypłata | ✅ | Przeglądy marketplace 2026 (CS2Locker, CS2 Central, csdb.gg) |
 | BUFF163: ~2,5% prowizji | ✅ | Przeglądy 2026 (csdb.gg, SteamAnalyst, SkinScanner); jedna wzmianka o możliwej obniżce do 1,5% |
 | Kurs USD/PLN | ✅ | NBP API: 3,6313 (05.12.2025), 4,1325 (11.12.2026) |
@@ -100,5 +100,4 @@ Wszystkie pozycje potwierdzone w Crossref/OpenAlex (autorzy, rok, tytuł, czasop
 
 ## 8. Otwarte pozycje
 
-- Dokładna minimalna cena oferty SCM w PLN – do odczytania tylko po zalogowaniu do Steam.
 - Kurs z kolumny „Ekwiwalent USD" w Tab. A3.1 to NBP z 05.12.2025; bieżący kurs (4,1325) zmienia przeliczenie.
