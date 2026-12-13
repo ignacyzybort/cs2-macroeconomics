@@ -1,0 +1,31 @@
+# Replikacja
+
+## Wymagania
+
+```bash
+pip install pandas numpy matplotlib requests
+```
+
+## Skrypty
+
+| Skrypt | Co robi |
+|---|---|
+| `csapi.py` | kurs walut + przekrój rynku: dyskonta P2P/SCM wg progów cenowych |
+| `steamapi.py` | event study SCM: koszyki noży/rękawic, Covert i kontrola wokół T+7 i szoku Covert |
+| `mcap_vs_pcount.py` | kapitalizacja Pricempire vs. gracze SteamDB (2020–2026) |
+| `taxratescm.py` | efektywna stopa podatkowa SCM (podłoga opłat) |
+| `caseindex.py` | indeks łańcuchowy Point-in-Time skrzynek |
+| `islm.py`, `adas.py`, `mundel_fleming.py` | diagramy modeli |
+| `eco-fin-arch.py` | reżim dwukursowy i szok T+7 |
+
+```bash
+python3 csapi.py            # wymaga cs2sh_full_market_raw.csv w katalogu roboczym
+python3 steamapi.py         # wymaga steam_scm_daily_raw-2.csv
+python3 taxratescm.py       # zapisuje wykres_1_podatek_regresywny_014pln.png
+```
+
+Skrypty zapisują wykresy do katalogu roboczego (`plt.savefig`).
+
+## Odtworzenie prezentacji
+
+Oba pliki HTML są samodzielne – wystarczy otworzyć je w przeglądarce. Tryb slajdów i eksport do PDF: przyciski w nagłówku dokumentu („Widok Slajdów”, „Drukuj / PDF”).

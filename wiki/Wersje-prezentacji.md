@@ -1,0 +1,14 @@
+# Wersje prezentacji
+
+| Wersja | Data | Charakter |
+|---|---|---|
+| v2, v3 | XI 2025 | pierwsze konspekty akademickie (HTML) |
+| v4–v10 | XI 2025 | iteracje konspektu + eksporty PDF |
+| v11 | XI 2025 | konspekt akademicki (Currency Board, kontrola kapitału) |
+| v13–v15 | XI 2025 | seria „wirtualna gospodarka”: H1–H3, IS-LM-BP, event studies |
+| v16 | XII 2026 | korekta faktów: Pricempire, NBP, etykiety t+30, τ |
+| v17 | XII 2026 | warstwa teorii + świat rzeczywisty na każdym slajdzie, rozszerzona bibliografia |
+| **v18 mixed** | XII 2026 | pełna edycja (makro + mikrostruktura + świat) |
+| **v18 macro** | XII 2026 | edycja czysto makroekonomiczna |
+
+Wszystkie wcześniejsze wersje (HTML, PDF, MD) znajdują się w folderze `archive/` w repozytorium.
