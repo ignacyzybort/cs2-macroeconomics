@@ -37,6 +37,7 @@ Legenda statusów:
 | 22.05.2026 | Souvenir trade-upy, Souvenir-O-Matic, koniec pakietów souvenir | ✅ | Oficjalne noty Valve + wpis IEM Cologne 2026 |
 | 17.12.2025 | Wyzerowanie puli Rare Drop | 🟡 | Datamining i trackery dropów (escorenews, csdrop, csgostocks); Valve nie potwierdziło |
 | 23.06.2026 | Trade lock 168 h liczone od zakupu | 🟡 | Doniesienia rynkowe (talkesport, PatinaAI, Swap.gg); bez noty Valve |
+| 25.02.2026 | Pozew NY AG przeciw Valve o loot boxy jako hazard (Index 450952/2026) | ✅ | Biuro Prokuratora Generalnego NY (komunikat + skarga), Reuters, AP, CBS; wniosek Valve o oddalenie – Courthouse News (V 2026) |
 
 ## 3. Kapitalizacja rynku (Pricempire)
 
