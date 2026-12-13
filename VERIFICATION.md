@@ -1,0 +1,103 @@
+# Dziennik weryfikacji (stan: 13.12.2026)
+
+Legenda statusów:
+
+| Status | Znaczenie |
+|---|---|
+| ✅ | Potwierdzone przez źródło pierwotne lub kilka niezależnych źródeł |
+| 🟡 | Potwierdzone tylko doniesieniem rynkowym / dataminingiem / społecznością – brak oficjalnego potwierdzenia |
+| ⚪ | Pomiar własny autorów – nie da się zweryfikować z zewnętrznych, publicznych źródeł |
+| ❌ | Znaleziono błąd i skorygowano w prezentacji |
+
+## 1. Platforma, opłaty i limity
+
+| Twierdzenie | Status | Źródło / uwaga |
+|---|---|---|
+| Opłata SCM: 5% Steam + 10% CS2 od kwoty sprzedawcy | ✅ | Steam Support FAQ (Community Market) |
+| Minimalna opłata 0,01 USD od każdej z dwóch składowych | ✅ | Steam Support FAQ; zachowanie rynku przy cenie 0,03 USD |
+| Klin brutto 13,04% = 15/115 | ✅ | Arytmetyka; zgodne z FAQ (opłaty liczone od ceny netto sprzedawcy) |
+| Maks. klin 66,67% przy podłodze 0,03 USD (0,01 netto + 0,02 opłat) | ✅ | 2/3; potwierdzone przez użytkowników rynku |
+| Limit oferty SCM ~1 800 USD | ✅ | Steam Support FAQ / przewodniki rynkowe |
+| Limit portfela Steam 2 000 USD | ✅ | Steam Support FAQ |
+| Brak oficjalnej wypłaty środków (cash-out) | ✅ | Steam Support FAQ: funds cannot be withdrawn |
+| Dolaryzacja podłogi 05.12.2025 | 🟡 | Doniesienia użytkowników (forum Steam, XII 2025); Valve bez oficjalnej noty |
+| Podłoga w PLN = 0,12 zł | 🟡 | Zaokrąglenie regionalne; przy kursie NBP 4,1325 (11.12.2026) $0,03 ≈ 0,124 zł |
+| CSFloat: 2% sprzedaż + 0,5–2,5% wypłata | ✅ | Przeglądy marketplace 2026 (CS2Locker, CS2 Central, csdb.gg) |
+| BUFF163: ~2,5% prowizji | ✅ | Przeglądy 2026 (csdb.gg, SteamAnalyst, SkinScanner); jedna wzmianka o możliwej obniżce do 1,5% |
+| Kurs USD/PLN | ✅ | NBP API: 3,6313 (05.12.2025), 4,1325 (11.12.2026) |
+| Status prawny Portfela Steam: „ani konto bankowe, ani instrument płatniczy", środki bezzwrotne i niezbywalne, bez wartości gotówkowej | ✅ | Steam Subscriber Agreement §3.C; sąd paryski odmówił kwalifikacji jako pieniądza elektronicznego (bez zbywalności na rzecz osób trzecich) |
+
+## 2. Zmiany Valve
+
+| Data | Zmiana | Status | Źródło |
+|---|---|---|---|
+| 16.07.2025 | Trade Protection: 7-dniowa blokada obrotu + odwracalność wymian | ✅ | Oficjalne noty Valve (Steam News API, „Season Two: Episode One") |
+| 22.10.2025 | Trade-up 5 × Covert → nóż/rękawice | ✅ | Oficjalne noty Valve (Steam News API) |
+| 22.04.2026 | Limit 1 000 przedmiotów CS2 na ofertę wymiany | ✅ | Oficjalne noty Valve (Steam News API) |
+| 22.05.2026 | Souvenir trade-upy, Souvenir-O-Matic, koniec pakietów souvenir | ✅ | Oficjalne noty Valve + wpis IEM Cologne 2026 |
+| 17.12.2025 | Wyzerowanie puli Rare Drop | 🟡 | Datamining i trackery dropów (escorenews, csdrop, csgostocks); Valve nie potwierdziło |
+| 23.06.2026 | Trade lock 168 h liczone od zakupu | 🟡 | Doniesienia rynkowe (talkesport, PatinaAI, Swap.gg); bez noty Valve |
+
+## 3. Kapitalizacja rynku (Pricempire)
+
+Odczyt z publicznego wykresu pricempire.com/marketcap (12.12.2026), uzupełniony niezależnymi trackerami.
+
+| Pozycja | Wartość w v18 | Status |
+|---|---|---|
+| Szczyt (ATH) | ~10,40 mld USD, 17.10.2025 | ✅ (niezależni: ~$10,4 mld w poł. X 2025; wcześniej v15 podawało 21.10 – ❌ poprawione) |
+| Dołek po trade-upach | 7,89 mld USD, 31.10.2025 | ✅ odczyt (28.10: 8,53 mld) |
+| 12.2026 | 5,53 mld USD, 12.12.2026 | ✅ odczyt |
+| I 2020 | 0,72 mld USD | ✅ odczyt (dawniej 1,15 – ❌) |
+| 09.2023 (premiera CS2) | 5,24 mld USD | ✅ odczyt (dawniej 4,35 – ❌) |
+| 15.07 / 22.07.2025 | 8,46 → 7,76 mld USD (−8,3%) | ✅ odczyt (dawniej 8,36 → 7,84, −6,2% – ❌) |
+| 05.12.2025 | 9,58 mld USD | ✅ odczyt (dawniej 7,42 – ❌) |
+| 05.2026 | 7,81 mld USD | ✅ odczyt (dawniej 5,67, które należy do XI 2026 – ❌) |
+
+Uwaga: Pricempire podaje **estymację** podaży (ceny × modelowana liczba sztuk); różne trackery różnią się o setki milionów USD. Wartości to odczyt, nie audyt.
+
+## 4. Gracze online
+
+| Twierdzenie | Status | Źródło |
+|---|---|---|
+| Miesięczne szczyty 2020–2026 (0,76–1,82 mln) | ✅ | steamcharts.com/app/730 (publiczna tabela) |
+
+Szeregu nie ma w samych prezentacjach; użyty w Ryc. A2 i skrypcie `mcap_vs_pcount.py`.
+
+## 5. Pomiar własny (⚪)
+
+| Kategoria | Uwaga |
+|---|---|
+| Mediana BUFF/SCM 75,96%, CSFloat/SCM 75,73%, Youpin/SCM 78,84% (N = 13 663) | Zrzut API cs2.sh + filtry płynności; replikacja tylko na tych danych |
+| Tabela progów cenowych (18 072 / 4 530 / 2 249 / 103 / 78) | j.w. |
+| Indeksy koszyków H2 i H3 (54,32; 250,50; 93,14; 105,01) | Dzienne szeregi SCM; własne koszyki 3-elementowe |
+| Relacja 2,42×, spadek W −24,2% | Wyliczenia własne |
+| Efekt T+7 −6,86% | Pomiar własny; niezależna analiza rynku (CSMarketCap 2026) daje sprzedaż −36%, obrót −32%, kapitalizację −13% w 11 dni |
+| Model Mₜ₊₁ = Mₜ + ΔFₜ − τTₜ, IS-LM, AD-AS, IS-LM-BP | Ilustracja teoretyczna, nie pomiar |
+
+## 6. Literatura
+
+Wszystkie pozycje potwierdzone w Crossref/OpenAlex (autorzy, rok, tytuł, czasopismo): Hicks 1937; Fleming 1962; Mundell 1963; Kydland–Prescott 1977; Dornbusch i in. 1983; Kiguel–O'Connell 1995; Castronova 2005; Fisher 1911, 1933; Friedman 1956; Baumol 1952; Tobin 1956, 1978; Pigou 1943; Godley–Lavoie 2007; Kahn–Roberds 2009; Lucas 1976; Minsky 1986; Kindleberger 1978; Shiller 2000; Reinhart–Rogoff 2009; Popper; Hanke–Schuler 1994; Rolnick–Weber 1986; Calvo–Reinhart 2002; Aizenman–Chinn–Ito 2010; Dornbusch 1986; Obstfeld–Rogoff 1996 (potwierdzone przez MIT Press / Internet Archive); Lehdonvirta–Castronova 2014; Reichenbach 2025; Guede-Fernández i in. 2025; Dobrynskaya–Strelnikov 2025.
+
+## 7. Wydarzenia historyczne i analogie
+
+| Twierdzenie | Status | Źródło |
+|---|---|---|
+| Hongkong: izba walutowa od 17.10.1983, pasmo 7,75–7,85 od 2005 | ✅ | HKMA, SCMP |
+| Argentyna 1991–2001 parytet 1:1 | ✅ | IMF IEO, Yale |
+| Bułgaria 1997, Estonia 1992–2010 | ✅ | IMF, BTA, Springer |
+| Dolaryzacja: Panama 1904, Ekwador 2000, Salwador 2001, Zimbabwe 2009 | ✅ | MIT Press, Britannica |
+| USA T+1 od 28.05.2024; UE/UK/CH 11.10.2027 | ✅ | SEC, DTCC, SIFMA, ICMA |
+| T+5 → T+3 (1995) → T+2 (2017) | ✅ | SEC, DTCC |
+| Herstatt 26.06.1974 → CLS 2002 | ✅ | BIS Quarterly Review XII 2002 |
+| Szok łupkowy 2014–16: ropa −~70% | ✅ | St. Louis Fed, Bank of Canada (pierwotnie w decku −60% – ❌ poprawione) |
+| Chiny: roczna kwota 50 000 USD na osobę (SAFE) | ✅ | SAFE, Bank of China |
+| Dolar blue: luka ~120% średnio XI 2023, ~20% IV 2024 | ✅ | Reuters, Elcano, Buenos Aires Herald |
+| Kuba: unifikacja CUC/CUP 01.01.2021 | ✅ | LSE, Reuters, Cambridge Core |
+| Wenezuela: hiperinflacja od XI 2017 | ✅ | PIIE (pierwotnie „2018–20" – ❌ poprawione) |
+| NFT 2021–22: OpenSea −90% od szczytu I 2022 | ✅ | Bloomberg, Reuters, CoinTelegraph |
+| 1929: Dow −89% (1929–32); dot-com: Nasdaq −78% (2000–02) | ✅ | Federal Reserve History, dane rynkowe |
+
+## 8. Otwarte pozycje
+
+- Dokładna minimalna cena oferty SCM w PLN – do odczytania tylko po zalogowaniu do Steam.
+- Kurs z kolumny „Ekwiwalent USD" w Tab. A3.1 to NBP z 05.12.2025; bieżący kurs (4,1325) zmienia przeliczenie.

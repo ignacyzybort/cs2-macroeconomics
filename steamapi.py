@@ -21,7 +21,7 @@ BASKETS = {
 
 path = os.path.expanduser("~/Downloads/steam_scm_daily_raw-2.csv")
 if not os.path.exists(path):
-    path = "steam_scm_daily_raw.csv"
+    path = "steam_scm_daily_raw-2.csv"
 
 df_all = pd.read_csv(path)
 print("=== DIAGNOSTYKA POBRANEGO PLIKU CSV ===")
