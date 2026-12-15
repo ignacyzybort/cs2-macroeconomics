@@ -103,3 +103,5 @@ Wszystkie pozycje potwierdzone w Crossref/OpenAlex (autorzy, rok, tytuł, czasop
 - Kurs z kolumny „Ekwiwalent USD" w Tab. A3.1 to NBP z 05.12.2025; bieżący kurs (4,1325) zmienia przeliczenie.
 
 > Uwaga: Pricempire (i inne trackery) przeliczyły historyczny szereg po aktualizacji Covert z X 2025 r. – doniesienia z X 2025 r. cytowały szczyt ≈6,06 mld USD, a obecny wykres (odczyt 12.12.2026) pokazuje ≈10,4 mld USD. Trackery nadal różnią się o setki mln USD (CSMarketCap vs Pricempire).
+
+> Uwaga metodologiczna: Valve nie publikuje stóp wypadu (drop rates) – wszystkie dane o prawdopodobieństwach pochodzą z dataminingu społeczności. Brak oficjalnej noty nie jest dowodem braku zmiany (dotyczy m.in. Rare Drop 17.12.2025 i ewentualnych zmian w 2026 r.).
