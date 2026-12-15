@@ -310,11 +310,11 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
-                  <span><strong>Reżim Currency Board (1:1 fiat):</strong> Portfel Steam emituje salda wyłącznie z wpłat zewnętrznych bez kreacji kredytu bankowego i bez prawa wypłaty (<em>cash-outu</em>).</span>
+                  <span><strong>Reżim Currency Board (1:1 fiat):</strong> Portfel Steam nie tworzy kredytu bankowego – salda to przedpłacony bilans zasilany wpłatami fiat i obrotem na SCM, bez prawa wypłaty (<em>cash-outu</em>).</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
-                  <span><strong>Regresywny klin fiskalny w PLN:</strong> Podłoga opłat (<strong>0,04 zł + 0,04 zł = 0,08 zł</strong> przy cenie brutto <strong>0,12 zł</strong>) tworzy klin <strong>66,67%</strong> na mikrotransakcjach, obniżając się dopiero przy nominałach &gt; 0,90 zł.</span>
+                  <span><strong>Regresywny klin fiskalny w PLN:</strong> Podłoga opłat (<strong>0,04 zł + 0,04 zł = 0,08 zł</strong> przy cenie brutto <strong>0,12 zł</strong>) tworzy klin <strong>66,67%</strong> na mikrotransakcjach, spadając do minimum lokalnego 12,22% przy 0,90 zł i dążąc do 13,04% asymptotycznie.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
@@ -382,7 +382,7 @@
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950/90 leading-relaxed">
             <li>Hongkong (od 17.10.1983): izba walutowa w pełni pokryta rezerwami, od 2005 r. w paśmie <span class="math-font">7,75–7,85</span> HKD/USD (HKMA).</li>
             <li>Argentyna 1991–2001: parytet 1:1 peso/USD po hiperinflacji, porzucony w kryzysie przełomu 2001/02.</li>
-            <li>Bułgaria (1997) i Estonia (1992–2010): izby walutowe jako droga stabilizacji przed wejściem do strefy euro.</li>
+            <li>Bułgaria (1997) i Estonia (1992–2010, euro od 2011): izby walutowe jako droga stabilizacji przed wejściem do strefy euro.</li>
             <li>Dolaryzacja jako stopień dalszy: Panama (1904), Ekwador (2000), Salwador (2001), Zimbabwe (2009) – rezygnacja z własnej jednostki rozrachunkowej.</li>
           </ul>
         </div>
@@ -461,7 +461,7 @@
             <ul class="space-y-2">
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
-                <span><strong>Przejściowa korekta wycen (H3):</strong> Koszyk noży i rękawic po dwudniowym szumie popytowym (18–19.07: 103,49 pkt) osunął się do <strong>93,14 pkt</strong> (25.07, −6,86%), lecz w <strong>t+13 (29.07)</strong> odbił do <strong>105,01 pkt</strong>.</span>
+                <span><strong>Przejściowa korekta wycen (H3):</strong> Koszyk noży i rękawic po dwudniowym szumie popytowym (19.07: 103,49 pkt) osunął się do <strong>93,14 pkt</strong> (25.07, −6,86%), lecz w <strong>t+13 (29.07)</strong> odbił do <strong>105,01 pkt</strong>.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
@@ -507,7 +507,7 @@
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950/90 leading-relaxed">
             <li>USA: przejście T+2 → T+1 od 28.05.2024 (SEC); Wielka Brytania, UE i Szwajcaria planują T+1 na 11.10.2027.</li>
             <li>Kierunek historyczny: T+5 → T+3 → T+2 → T+1 – krótszy cykl zmniejsza ryzyko kredytowe kontrahenta i zapotrzebowanie na płynność.</li>
-            <li>Ryzyko Herstatt (upadek banku 26.06.1974) doprowadziło do dwustronnego rozliczenia walutowego CLS (2002) i zasady <em>delivery-versus-payment</em>.</li>
+            <li>Ryzyko Herstatt (upadek banku 26.06.1974) doprowadziło do wielostronnego rozliczenia walutowego CLS (2002) i zasady <em>payment-versus-payment</em> (PvP).</li>
             <li><em>Trade Protection</em> T+7 działa odwrotnie: blokuje dalszy obrót przedmiotem przez 7 dni (z prawem odwrócenia wymiany) i zamraża płynność pośredników – frykcyjny odpowiednik podatku od przepływów kapitałowych.</li>
             <li>Niezależna analiza rynku (CSMarketCap 2026): po 16.07.2025 sprzedaż spadła o <strong>36%</strong>, a obrót o <strong>32%</strong> w pierwszym tygodniu; kapitalizacja rynku spadła o <strong>13%</strong> w 11 dni i wróciła do poziomu sprzed zmiany do 1.09.2025 – jakościowo zgodne z przejściową, frykcyjną interpretacją H3.</li>
           </ul>
@@ -625,8 +625,8 @@
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-indigo-950/90 leading-relaxed">
             <li>System Armory (wprowadzony w 2024 r.) zamienia pieniądze i czas gry na wybrane skrzynki: gracz może „wykupić” dokładnie ten przedmiot, który najlepiej się sprzedaje. Podaż przestaje być sztywna i zaczyna reagować na cenę – rośnie, gdy cena rośnie.</li>
             <li>Efekt ekonomiczny: cena dóbr kolekcjonerskich zbiega do kosztu wytworzenia (<em>redemption cost</em>), a nie do premii rzadkości – klasyczna komodytyzacja przy elastycznej podaży.</li>
-            <li>Aktualizacja z V 2026 (zmiany <em>drop rate</em> i nowe skrzynki – wg trackerów) oraz oficjalne zmiany z 22.05.2026 (souvenir trade-upy, Souvenir-O-Matic) uderzyły w już słabnący rynek. Kapitalizacja W: <strong>8,52 mld</strong> (22.04.2026) → <strong>7,39 mld</strong> (22.05.2026) → <strong>5,53 mld</strong> (12.12.2026).</li>
-            <li>Wniosek: 2026 to schłodzenie spekulacyjnej premii – ceny zbliżają się do poziomów bliższych użyteczności i kosztowi podaży, przy utrzymującej się bazie graczy (szczyt miesięczny 1,3–1,7 mln).</li>
+            <li>Oficjalne zmiany z 22.05.2026 (souvenir trade-upy, Souvenir-O-Matic) oraz wcześniejsze aktualizacje 2026 zbiegły się z dalszym spadkiem rynku (wg trackerów). Kapitalizacja W: <strong>8,52 mld</strong> (22.04.2026) → <strong>7,39 mld</strong> (22.05.2026) → <strong>5,53 mld</strong> (12.12.2026).</li>
+            <li>Wniosek: 2026 to schłodzenie spekulacyjnej premii – ceny zbliżają się do poziomów bliższych użyteczności i kosztowi podaży, przy utrzymującej się bazie graczy (szczyt miesięczny ~1,3–1,7 mln; III 2026: 1,72 mln).</li>
           </ul>
         </div>
         <div class="bullet-box rounded-xl bg-teal-50/60 border-l-4 border-l-teal-600 border border-teal-200 p-4 sm:p-5 space-y-2">
@@ -643,7 +643,7 @@
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950/90 leading-relaxed">
             <li>Rewolucja łupkowa 2014–16: wzrost podaży ropy → cena spadła o ~70% – klasyczny dodatni szok <span class="math-font">AS</span>, analogiczny do trade-upu Valve dla noży.</li>
             <li>Wzrost podaży dóbr luksusowych (np. nowe źródła diamentów) obniża premię rzadkości – mechanizm jak przy nowej podaży ★.</li>
-            <li>Wzorce kraszy: 1929, dot-com 2000, NFT 2021–22 – szczyt, panika, długie osunięcie; indeks CS2 przeszedł ten sam łuk (ATH X 2025, dołek X 2025, korekta 2026).</li>
+            <li>Wzorce krachów: 1929, dot-com 2000, NFT 2021–22 – szczyt, panika, długie osunięcie (Fisher 1933; Minsky 1986; Kindleberger 1978; Shiller 2000); indeks CS2 przeszedł ten sam łuk (ATH X 2025, dołek X 2025, korekta 2026).</li>
           </ul>
         </div>
         <!-- Notatki prelegenta -->
@@ -652,7 +652,7 @@
             Notatki prelegenta (szok strukturalny AD-AS vs szok płynnościowy)
           </div>
           <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
-            W przeciwieństwie do frykcyjnego szoku T+7 ze Slajdu 2, aktualizacja z <strong>22 października 2025 r.</strong> trwale zmieniła technologię podaży najrzadszych aktywów. W modelu zagregowanego popytu i podaży (Ryc. 3B, lewy panel) krzywa podaży przesunęła się z <span class="math-font">AS₀</span> do <span class="math-font">AS₁</span>, obniżając równowagowy poziom cen dóbr finalnych. Na prawym panelu Ryc. 3B obserwujemy pełną 37-dniową trajektorię aż do punktu <span class="math-font">t+30</span> (21 listopada 2025 r.): noże i rękawice załamały się o −45,68% w 72 godziny (do 54,32 pkt) i po miesiącu ustabilizowały się na poziomie <strong>85,26 pkt</strong> (−14,74% trwałej erozji premii rzadkości), natomiast wsad produkcyjny (skiny Covert) wystrzelił do <strong>250,50 pkt</strong> dnia 6 listopada i utrzymał poziom <strong>206,44 pkt</strong> w dniu t+30 — tworząc trwałą 2,42-krotną rozbieżność cen relatywnych (potwierdzenie Hipotezy H2).
+            W przeciwieństwie do frykcyjnego szoku T+7 ze Slajdu 2, aktualizacja z <strong>22 października 2025 r.</strong> trwale zmieniła technologię podaży najrzadszych aktywów. W modelu zagregowanego popytu i podaży (Ryc. 3B, lewy panel) krzywa podaży przesunęła się z <span class="math-font">AS₀</span> do <span class="math-font">AS₁</span>, obniżając równowagowy poziom cen dóbr finalnych. Na prawym panelu Ryc. 3B obserwujemy pełną 37-dniową trajektorię aż do punktu <span class="math-font">t+30</span> (21 listopada 2025 r.): noże i rękawice załamały się o −45,68% w ciągu 72 h od bazy (do 54,32 pkt) i po miesiącu ustabilizowały się na poziomie <strong>85,26 pkt</strong> (−14,74% trwałej erozji premii rzadkości), natomiast wsad produkcyjny (skiny Covert) wystrzelił do <strong>250,50 pkt</strong> dnia 6 listopada i utrzymał poziom <strong>206,44 pkt</strong> w dniu t+30 — tworząc trwałą 2,42-krotną rozbieżność cen relatywnych (potwierdzenie Hipotezy H2).
           </p>
         </div>
       </div>
@@ -806,13 +806,13 @@
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-teal-950/90 leading-relaxed">
             <li>Prawo Greshama (gorszy pieniądz wypiera lepszy) wymaga sztywnego kursu i różnicy kosztów: to twierdzenie warunkowe, nie „prawo natury” (Rolnick &amp; Weber 1986).</li>
             <li>Dyskonto równoległe zależy od kontroli kapitału, spreadu transakcyjnego i ryzyka konfiskaty (Dornbusch 1986; Dornbusch i in. 1983; Kiguel &amp; O’Connell 1995).</li>
-            <li>Trilemma Mundella–Fleminga: sztywny kurs, swoboda przepływów i autonomia monetarna – można wybrać dwa. Steam: kurs sztywny i kontrola przepływów; offshore przywraca przepływ kosztem kursu (Obstfeld &amp; Rogoff 1996; Calvo &amp; Reinhart 2002; Aizenman, Chinn &amp; Ito 2010).</li>
+            <li>Trilemma Mundella–Fleminga (Mundell 1963; Fleming 1962): sztywny kurs, swoboda przepływów i autonomia monetarna – można wybrać dwa. Steam: kurs sztywny i kontrola przepływów; offshore przywraca przepływ kosztem kursu (Obstfeld &amp; Rogoff 1996; Calvo &amp; Reinhart 2002; Aizenman, Chinn &amp; Ito 2010).</li>
           </ul>
         </div>
         <div class="bullet-box rounded-xl bg-amber-50/60 border-l-4 border-l-amber-600 border border-amber-200 p-4 sm:p-5 space-y-2">
           <h4 class="text-sm font-bold text-amber-950">Świat rzeczywisty: cepo, dolar blue i kontrola kapitału</h4>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950/90 leading-relaxed">
-            <li>Argentyna: <em>cepo</em> (2011–15 i od 2019), dolar blue; luka kursowa średnio ~120% w XI 2023 (szczytowo ~200%), po reformie grudnia 2023 spadła do ~20% (IV 2024).</li>
+            <li>Argentyna: <em>cepo</em> (2011–15 i od 2019), dolar blue; luka kursowa średnio ~160–170% w XI 2023 (szczytowo ~200%), po reformie grudnia 2023 spadła do ~12–20% (IV 2024).</li>
             <li>Brazylia: czarny rynek dolara w latach 80. – opisany przez Dornbuscha i współautorów (1983).</li>
             <li>Wenezuela (oficjalny vs <em>paralelo</em>, hiperinflacja od 2017), Kuba (CUC/CUP do unifikacji 2021), Nigeria (równoległy naira).</li>
             <li>Chiny: CNY onshore vs CNH offshore i roczna kwota <span class="math-font">50 000 USD</span> na osobę (SAFE) – BUFF163 jako benchmark cenowy rynku równoległego.</li>
@@ -824,7 +824,7 @@
             Notatki prelegenta (H1, prawo Greshama i otwarty model IS-LM-BP)
           </div>
           <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
-            Dane przekrojowe dla całego płynnego rynku (<span class="math-font">N = 13 663</span>) jednoznacznie potwierdzają Hipotezę H1. Mediana relacji cenowej wynosi <strong>75,96%</strong> na BUFF163 i <strong>75,73%</strong> na CSFloat, a w segmencie inwestycyjnym ($100–$1 000) spada do <strong>69,02%</strong> (dyskonto 30,98%). Jeżeli uwzględnimy pełną strukturę opłat na rynkach P2P (<strong>2,5%–4,5%</strong> łącznie) — to różnica opłat względem SCM (13,04% brutto) wyjaśnia tylko <strong>8,5 do 10,5 punktu procentowego</strong> różnicy cen. Pozostałe <strong>13,5 do 15,5 punktu procentowego</strong> (a w segmencie $100–$1 000 ponad 20 p.p.) to czysta premia za płynność waluty fiducjarnej. Na prawym panelu Ryc. 4A pokazujemy to w otwartym modelu Mundella-Fleminga: blokada T+7 obraca krzywą <span class="math-font">BP₀ &rarr; BP₁</span> i przesuwa <span class="math-font">LM₀ &rarr; LM₁</span>, podnosząc wymaganą premię płynności z 5,85% do 6,57% i przejściowo pogłębiając dyskonto kursu równoległego.
+            Dane przekrojowe dla całego płynnego rynku (<span class="math-font">N = 13 663</span>) jednoznacznie potwierdzają Hipotezę H1. Mediana relacji cenowej wynosi <strong>75,96%</strong> na BUFF163 i <strong>75,73%</strong> na CSFloat, a w segmencie inwestycyjnym ($100–$1 000) spada do <strong>69,02%</strong> (dyskonto 30,98%). Jeżeli uwzględnimy pełną strukturę opłat na rynkach P2P (<strong>2,5%–4,5%</strong> łącznie) — to różnica opłat względem SCM (13,04% brutto) wyjaśnia tylko <strong>8,5 do 10,5 punktu procentowego</strong> różnicy cen. Pozostałe <strong>13,7 do 15,7 punktu procentowego</strong> (a w segmencie $100–$1 000 ponad 20 p.p.) to czysta premia za płynność waluty fiducjarnej. Na prawym panelu Ryc. 4A pokazujemy to w otwartym modelu Mundella-Fleminga: blokada T+7 obraca krzywą <span class="math-font">BP₀ &rarr; BP₁</span> i przesuwa <span class="math-font">LM₀ &rarr; LM₁</span>, podnosząc wymaganą premię płynności z 5,85% do 6,57% i przejściowo pogłębiając dyskonto kursu równoległego.
           </p>
         </div>
       </div>
@@ -998,7 +998,7 @@
             <li>Kraje z podwójnym kursem kończą zwykle unifikacją (Argentyna po 2023) albo dolaryzacją (Ekwador 2000) – premia równoległa znika lub zmienia formę.</li>
             <li>Kontrola kapitału nie likwiduje rynku równoległego, tylko przenosi go poza system oficjalny – tak jak Valve wypycha obrót na P2P.</li>
             <li>2026: kolejne dyskrecjonalne zmiany reguł – wyzerowanie puli Rare Drop (17.12.2025, wg dataminingu), limit 1 000 przedmiotów na ofertę (22.04.2026), souvenir trade-upy i Souvenir-O-Matic (22.05.2026), desynchronizacja trade-locka (23.06.2026) – ilustracja trwającego problemu zobowiązania (Kydland–Prescott).</li>
-            <li><strong>Ryzyko regulacyjne w praktyce:</strong> pozew Nowego Jorku przeciw Valve (25.02.2026) uznaje loot boxy za nielegalny hazard – jego teoria prawna opiera się wprost na możliwości sprzedaży przedmiotów za gotówkę na rynkach zewnętrznych, czyli na rynku równoległym analizowanym w tej prezentacji. Valve złożył wniosek o oddalenie w V 2026.</li>
+            <li><strong>Ryzyko regulacyjne w praktyce:</strong> pozew Nowego Jorku przeciw Valve (25.02.2026) uznaje loot boxy za nielegalny hazard – skarga wskazuje możliwość sprzedaży przedmiotów za gotówkę na rynkach zewnętrznych jako źródło ich wartości (par. 7, 150, 163) – czyli rynek równoległy analizowany w tej prezentacji. Valve złożył wniosek o oddalenie 18.05.2026.</li>
             <li>Wniosek dla regulatora: podłoga opłat działa jak podatek regresywny, a przejrzystość reguł emisji (<em>forward guidance</em>) obniża premię ryzyka regulacyjnego.</li>
           </ul>
         </div>
@@ -1096,8 +1096,8 @@
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
                       <th class="py-2 px-3 font-bold">Zdarzenie</th>
                       <th class="py-2 px-3 font-bold">Koszyk</th>
-                      <th class="py-2 px-3 font-bold text-right">Min (data)</th>
-                      <th class="py-2 px-3 font-bold text-right">Max (data)</th>
+                      <th class="py-2 px-3 font-bold text-right">Min (okno ±30 dni)</th>
+                      <th class="py-2 px-3 font-bold text-right">Max (okno ±30 dni)</th>
                       <th class="py-2 px-3 font-bold text-right">Koniec okna</th>
                     </tr>
                   </thead>
@@ -1147,7 +1147,7 @@
 
             <div class="data-table-wrap rounded-xl border border-slate-200 overflow-hidden">
               <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 text-xs font-bold uppercase text-slate-700">
-                Tab. A2.2. Punkty kotwiczące kapitalizacji rynkowej W (Pricempire, 2020–2026)
+                Tab. A2.2. Punkty kotwiczące kapitalizacji rynkowej W (Pricempire, 2020–2026)<span class="block mt-1 font-normal normal-case tracking-normal text-slate-500">Uwaga: Pricempire rewidował historyczny szereg. Doniesienia z X 2025 r. cytowały szczyt ≈6,06 mld USD i dołek ≈3,5–4,3 mld USD, podczas gdy obecny wykres (odczyt 12.12.2026) pokazuje szczyt ≈10,4 mld USD. Trackery nadal różnią się o setki mln USD (CSMarketCap vs Pricempire).</span>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs border-collapse">
@@ -1190,7 +1190,7 @@
                       <td class="py-2 px-3 font-semibold">Szok podażowy AS Covert (−24,2% od ATH; 28.10: 8,53 mld)</td>
                     </tr>
                     <tr>
-                      <td class="py-2 px-3 math-font">05.12.2025 / 05.2026</td>
+                      <td class="py-2 px-3 math-font">05.12.2025 / 18.05.2026</td>
                       <td class="py-2 px-3 math-font text-right font-semibold">9,58 &rarr; 7,81</td>
                       <td class="py-2 px-3">Dolaryzacja podłogi SCM ($0,03) i korekta w 2026 r.</td>
                     </tr>
@@ -5248,8 +5248,8 @@ z
                   <tr><td class="py-2 px-3 math-font">05.12.2025</td><td class="py-2 px-3">Dolaryzacja podłogi SCM ($0,03)</td><td class="py-2 px-3 text-right math-font">9,58</td></tr>
                   <tr><td class="py-2 px-3 math-font">17.12.2025</td><td class="py-2 px-3">Wyzerowanie puli Rare Drop (datamining i trackery; bez potwierdzenia Valve)</td><td class="py-2 px-3 text-right math-font">9,43</td></tr>
                   <tr><td class="py-2 px-3 math-font">22.04.2026</td><td class="py-2 px-3">Limit 1 000 przedmiotów na ofertę wymiany</td><td class="py-2 px-3 text-right math-font">8,52</td></tr>
-                  <tr><td class="py-2 px-3 math-font">22.05.2026</td><td class="py-2 px-3">Souvenir trade-upy i Souvenir-O-Matic (koniec pakietów souvenir)</td><td class="py-2 px-3 text-right math-font">7,39</td></tr>
-                  <tr><td class="py-2 px-3 math-font">23.06.2026</td><td class="py-2 px-3">Trade lock 168 h liczone od zakupu (koniec zsynchronizowanych odblokowań; bez noty Valve)</td><td class="py-2 px-3 text-right math-font">7,89</td></tr>
+                  <tr><td class="py-2 px-3 math-font">22.05.2026</td><td class="py-2 px-3">Souvenir trade-upy i Souvenir-O-Matic (nota Valve)</td><td class="py-2 px-3 text-right math-font">7,39</td></tr>
+                  <tr><td class="py-2 px-3 math-font">23.06.2026</td><td class="py-2 px-3">Trade lock 168 h dla zakupów na SCM/sklepie (koniec zsynchronizowanych odblokowań; bez noty Valve)</td><td class="py-2 px-3 text-right math-font">7,89</td></tr>
                   <tr class="bg-slate-50"><td class="py-2 px-3 math-font">12.12.2026</td><td class="py-2 px-3">Odczyt bieżący</td><td class="py-2 px-3 text-right math-font font-bold">5,53</td></tr>
                 </tbody>
               </table>
@@ -5356,6 +5356,7 @@ z
               Aneks A4. Literatura ekonomiczna oraz pierwotne źródła danych
             </h3>
           </div>
+          <p class="text-xs text-slate-700 leading-relaxed">Rynek CS2 jest już przedmiotem recenzowanych badań empirycznych (Reichenbach 2025; Guede-Fernández i in. 2025; Dobrynskaya &amp; Strelnikov 2025).</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700 leading-relaxed">
             <div class="space-y-3">
               <div>
@@ -5413,7 +5414,7 @@ z
                 <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Literatura empiryczna o rynku CS2 (2025–2026)</h5>
                 <ul class="space-y-1.5 list-disc pl-4">
                   <li><strong>Reichenbach, F. (2025).</strong> <em>Skin in the Game: The Returns of Digital Assets from Computer Games.</em> Finance Research Letters, 83, 107670. https://doi.org/10.1016/j.frl.2025.107670</li>
-                  <li><strong>Guede-Fernández, F., i in. (2025).</strong> <em>Artificial Intelligence for Algorithmic Trading Digital Assets: Evidence from the Counter-Strike 2 Skin Market.</em> Frontiers in Artificial Intelligence. https://doi.org/10.3389/frai.2025.1702924</li>
+                  <li><strong>Guede-Fernández, F., i in. (2025).</strong> <em>Artificial Intelligence for Algorithmic Trading Digital Assets: Evidence from the Counter-Strike 2 Skin Market.</em> Frontiers in Artificial Intelligence, 8, 1702924. https://doi.org/10.3389/frai.2025.1702924</li>
                   <li><strong>Dobrynskaya, V., &amp; Strelnikov, V. (2025).</strong> <em>Videogame Attributes as Alternative Investments.</em> The Quarterly Journal of Finance, 15(4), 2640001. https://doi.org/10.1142/S201013922640001X</li>
                 </ul>
               </div>
@@ -5853,7 +5854,7 @@ z
 
         const periods = Array.from({ length: 13 }, (_, t) => `t+${t}`);
         const stationaryM = periods.map(() => 100.0);
-        // Przy ΔF_t = 0.5 * τ * T_t i τ_eff = 15%, obrót T_t = 0.8 * M_t -> drenaż netto 6% na okres
+        // Przy ΔF_t = 0.5 * τ * T_t i τ_eff = 13,04%, obrót T_t = 0.8 * M_t -> drenaż netto 6% na okres
         const erosionM = [];
         let mVal = 100.0;
         for (let t = 0; t < 13; t++) {

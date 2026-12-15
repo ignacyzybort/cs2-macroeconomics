@@ -89,10 +89,10 @@ Wszystkie pozycje potwierdzone w Crossref/OpenAlex (autorzy, rok, tytuł, czasop
 | Dolaryzacja: Panama 1904, Ekwador 2000, Salwador 2001, Zimbabwe 2009 | ✅ | MIT Press, Britannica |
 | USA T+1 od 28.05.2024; UE/UK/CH 11.10.2027 | ✅ | SEC, DTCC, SIFMA, ICMA |
 | T+5 → T+3 (1995) → T+2 (2017) | ✅ | SEC, DTCC |
-| Herstatt 26.06.1974 → CLS 2002 | ✅ | BIS Quarterly Review XII 2002 |
+| Herstatt 26.06.1974 → CLS 2002 (rozliczenie PvP) | ✅ | BIS Quarterly Review XII 2002 |
 | Szok łupkowy 2014–16: ropa −~70% | ✅ | St. Louis Fed, Bank of Canada (pierwotnie w decku −60% – ❌ poprawione) |
 | Chiny: roczna kwota 50 000 USD na osobę (SAFE) | ✅ | SAFE, Bank of China |
-| Dolar blue: luka ~120% średnio XI 2023, ~20% IV 2024 | ✅ | Reuters, Elcano, Buenos Aires Herald |
+| Dolar blue: luka ~160–170% średnio XI 2023, ~12–20% IV 2024 | ✅ | Chequeado, Elcano, La Nación, BA Herald |
 | Kuba: unifikacja CUC/CUP 01.01.2021 | ✅ | LSE, Reuters, Cambridge Core |
 | Wenezuela: hiperinflacja od XI 2017 | ✅ | PIIE (pierwotnie „2018–20" – ❌ poprawione) |
 | NFT 2021–22: OpenSea −90% od szczytu I 2022 | ✅ | Bloomberg, Reuters, CoinTelegraph |
@@ -101,3 +101,5 @@ Wszystkie pozycje potwierdzone w Crossref/OpenAlex (autorzy, rok, tytuł, czasop
 ## 8. Otwarte pozycje
 
 - Kurs z kolumny „Ekwiwalent USD" w Tab. A3.1 to NBP z 05.12.2025; bieżący kurs (4,1325) zmienia przeliczenie.
+
+> Uwaga: Pricempire rewidował historyczny szereg – doniesienia z X 2025 r. cytowały szczyt ≈6,06 mld USD, a obecny wykres (odczyt 12.12.2026) pokazuje ≈10,4 mld USD. Trackery nadal różnią się o setki mln USD (CSMarketCap vs Pricempire).

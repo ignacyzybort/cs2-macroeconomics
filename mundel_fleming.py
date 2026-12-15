@@ -5,9 +5,9 @@ plt.style.use("seaborn-v0_8-whitegrid")
 fig, ax = plt.subplots(figsize=(10.5, 6.2), dpi=300)
 
 Y = np.linspace(1.2, 9.2, 200)
-IS0 = 10.6 - 0.80 * Y
-LM0 = 1.4 + 0.75 * Y
-LM1 = 2.8 + 0.75 * Y  # Spadek płynności offshore przez mrożenie środków w escrow T+7
+IS0 = 10.55 - 0.7912 * Y
+LM0 = 0.801 + 0.85 * Y
+LM1 = 2.2945 + 0.85 * Y  # Spadek płynności offshore przez mrożenie środków w escrow T+7
 
 BP0 = 3.77 + 0.35 * Y  # Wysoka mobilność kapitału offshore przed T+7 (przechodzi przez E0)
 BP1 = 1.29 + 1.05 * Y  # Ograniczona mobilność kapitału po wdrożeniu bariery T+7 (przechodzi przez E1)

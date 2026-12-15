@@ -6,14 +6,14 @@ plt.style.use("seaborn-v0_8-whitegrid")
 fig, ax = plt.subplots(figsize=(10, 6.2), dpi=300)
 
 Y = np.linspace(1.2, 9.2, 200)
-IS0 = 10.6 - 0.80 * Y
-IS1 = 8.9 - 0.80 * Y
-LM0 = 1.4 + 0.75 * Y
-LM1 = 2.8 + 0.75 * Y
+IS0 = 10.55 - 0.7912 * Y
+IS1 = 8.9 - 0.7912 * Y
+LM0 = 0.801 + 0.85 * Y
+LM1 = 2.2945 + 0.85 * Y
 
 # Współrzędne punktów równowagi (E0 wspólny z modelem IS-LM-BP)
 Y0, r0 = 5.94, 5.85
-Y1, r1 = 3.94, 5.75
+Y1, r1 = 4.03, 5.72
 
 # Rysowanie krzywych IS i LM
 ax.plot(Y, IS0, color="#0077b6", linewidth=2.4, label="IS_0 (Równowaga bazowa rynku dóbr i konsumpcji)")
