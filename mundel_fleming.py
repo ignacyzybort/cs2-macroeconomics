@@ -9,8 +9,8 @@ IS0 = 10.6 - 0.80 * Y
 LM0 = 1.4 + 0.75 * Y
 LM1 = 2.8 + 0.75 * Y  # Spadek płynności offshore przez mrożenie środków w escrow T+7
 
-BP0 = 3.5 + 0.35 * Y  # Wysoka mobilność kapitału offshore przed T+7
-BP1 = 1.6 + 1.05 * Y  # Ograniczona mobilność kapitału po wdrożeniu bariery T+7
+BP0 = 3.77 + 0.35 * Y  # Wysoka mobilność kapitału offshore przed T+7 (przechodzi przez E0)
+BP1 = 1.29 + 1.05 * Y  # Ograniczona mobilność kapitału po wdrożeniu bariery T+7 (przechodzi przez E1)
 
 # Równowaga wyjściowa E_0 (przecięcie IS0, LM0 i BP0)
 Y0 = (10.6 - 1.4) / (0.80 + 0.75)

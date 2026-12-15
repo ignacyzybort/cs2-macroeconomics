@@ -50,7 +50,7 @@ for i, (y_disc, y_act) in enumerate(zip(chain_discontinued_idx, chain_active_idx
                 xytext=(0, -15), ha="center", fontsize=8.5, color="#ff9f1c", fontweight="bold")
 
 ax.axvline(x=5.65, color="#ff4d4d", linestyle=":", linewidth=1.4)
-ax.annotate("Likwidacja Rare Drop Pool (I 2026)\n+ wycofanie Recoil Case (III 2026):\nNowa podaż dla N=38 spada do 0",
+ax.annotate("Wyzerowanie puli Rare Drop (17.12.2025):\nnowa podaż dla N=38 spada do 0",
             xy=(5.65, 820), xytext=(3.65, 860),
             arrowprops=dict(arrowstyle="->", color="#ff4d4d", lw=1.2),
             fontsize=8.5, color="#ff4d4d", fontweight="bold")

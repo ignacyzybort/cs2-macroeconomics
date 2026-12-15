@@ -6,18 +6,18 @@ plt.style.use("seaborn-v0_8-whitegrid")
 fig, ax = plt.subplots(figsize=(10, 6.2), dpi=300)
 
 Y = np.linspace(1.2, 9.2, 200)
-IS0 = 11.0 - 0.85 * Y
-IS1 = 9.2 - 0.85 * Y
-LM0 = 1.2 + 0.80 * Y
-LM1 = 3.0 + 0.80 * Y
+IS0 = 10.6 - 0.80 * Y
+IS1 = 8.9 - 0.80 * Y
+LM0 = 1.4 + 0.75 * Y
+LM1 = 2.8 + 0.75 * Y
 
-# Współrzędne punktów równowagi
-Y0, r0 = 5.94, 5.95
-Y1, r1 = 3.76, 6.01
+# Współrzędne punktów równowagi (E0 wspólny z modelem IS-LM-BP)
+Y0, r0 = 5.94, 5.85
+Y1, r1 = 3.94, 5.75
 
 # Rysowanie krzywych IS i LM
 ax.plot(Y, IS0, color="#0077b6", linewidth=2.4, label="IS_0 (Równowaga bazowa rynku dóbr i konsumpcji)")
-ax.plot(Y, IS1, color="#0077b6", linestyle="--", linewidth=2.2, label="IS_1 (Zacieśnienie fiskalne: podatek 15% + min. 0,14 zł)")
+ax.plot(Y, IS1, color="#0077b6", linestyle="--", linewidth=2.2, label="IS_1 (Zacieśnienie fiskalne: podatek 15% + min. 0,12 zł)")
 
 ax.plot(Y, LM0, color="#f77f00", linewidth=2.4, label="LM_0 (Płynność bazowa przy rozliczeniu T+0)")
 ax.plot(Y, LM1, color="#f77f00", linestyle="--", linewidth=2.2, label="LM_1 (Szok płynnościowy T+7: zamrożenie kapitału w escrow)")
