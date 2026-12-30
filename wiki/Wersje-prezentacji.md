@@ -14,6 +14,7 @@
 | v20 macro | 27 XII 2026 | nowe dowody dla H2 i H3 po drugim audycie (`raport_v20.md`) |
 | v21 macro | 29 XII 2026 | poprawki z `raport_finalny_v2.md`: odwracalność zamiast blokady, efekt trade-upu oddzielony od spadku rynku, wykresy w stylu v18 |
 | v22 macro | 29 XII 2026 | H1 na nowych danych cs2.sh z 29.12.2026 (kurs 0,81 zamiast 0,76), kontrola na cenach sprzedaży |
-| **v23 macro** | 29 XII 2026 | H3 zmieniona na nierozstrzygniętą, Youpin na slajdzie 4, zimowa wyprzedaż Steam, krótsze slajdy 2 i 3, autorzy na stronie tytułowej |
+| v23 macro | 29 XII 2026 | H3 zmieniona na nierozstrzygniętą, Youpin na slajdzie 4, zimowa wyprzedaż Steam, krótsze slajdy 2 i 3, autorzy na stronie tytułowej |
+| **v24 macro** | 30 XII 2026 | dane OpenSkin (`raport_v24.md`): H1 od VII do XII 2026, test istotności dla wsadu w H2, sprzedaż na Steam w H3, data starego zrzutu, lista luk |
 
 Wszystkie wcześniejsze wersje (HTML, PDF, MD) znajdują się w folderze `archive/` w repozytorium.

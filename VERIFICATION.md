@@ -1,4 +1,4 @@
-# Dziennik weryfikacji (stan: 29.12.2026, dla v23)
+# Dziennik weryfikacji (stan: 30.12.2026, dla v24)
 
 Legenda statusów:
 
@@ -46,7 +46,7 @@ Legenda statusów:
 
 Punkty z lat 2025–2026 częściowo za Steam Dashboard (steamdb.com) i Skin.Club; wcześniejsze to odczyt autorów z wykresu pricempire.com/marketcap (12.12.2026), którego w audycie nie dało się powtórzyć.
 
-| Pozycja                            | Wartość w v23                     | Status                                                                                                                    |
+| Pozycja                            | Wartość w v24                     | Status                                                                                                                    |
 | ---------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Szczyt                             | 10,41 mld USD, 16.10.2025         | ✅ Steam Dashboard (steamdb.com) (dane wykresu Pricempire, 23.11.2026); Skin.Club: 10,4 mld, 15.10 (v18: 10,40, 17.10 – ❌) |
 | Dołek po trade-upach               | 6,66 mld USD, 26.10.2025          | 🟡 jedno źródło: Steam Dashboard (steamdb.com) (v18 podawało 7,89 z 31.10 jako dołek – ❌; to już początek odbicia)        |
@@ -76,6 +76,10 @@ Szeregu nie ma w samych prezentacjach; użyty w Ryc. A2 i skrypcie `mcap_vs_pcou
 | Mediana BUFF/SCM 81,15%, CSFloat/SCM 81,08%, Youpin/SCM 84,60% (N = 13 495) | Zrzut API cs2.sh z 29.12.2026 + filtry płynności; odtwarza `poprawki_v21/h1_tabela.py`. Ta sama metoda odtwarza liczby v21 na starym zrzucie (75,96 / 75,73 / 78,84%) |
 | CSFloat/SCM na cenach sprzedaży 80,41% (n = 212) | API cs2.sh, sprzedaże 29.11–28.12.2026, losowa próba 320 (ziarno 2026); odtwarza `poprawki_v21/demo_h1.py` |
 | Premia na Youpin ok. 3,7% (f = 1%); kurs CSFloat/SCM na sprzedażach 0,804 przed wyprzedażą i 0,822 w trakcie (n = 152) | Odtwarza `poprawki_v23/h1_wyprzedaz.py`. Daty wyprzedaży (17.12.2026–4.01.2027): SteamDB i prasa; strony Steamworks nie sprawdzono |
+| H1 w czasie: mediany miesięcy VII–XII 2026 (CSFloat 0,69–0,81; BUFF163 0,69–0,83; Youpin 0,69–0,85), 0 dni na progu | OpenSkin; próby 320 i 500 przedmiotów, warunek 120 dni z oboma cenami spełnia 449 (CSFloat) i 434 (Youpin, BUFF163); odtwarza `poprawki_v24/h1_w_czasie.py`. 29.12 ceny OpenSkin i cs2.sh są zgodne (mediana ilorazu 1,000) |
+| H2: wsad na Steam +154%, Classified +15%, p = 0,0001; 0 z 471 okresów placebo sprzed trade-upu | OpenSkin (ceny sprzedaży Steam); `poprawki_v24/h2_test.py`, druga metoda w `kontrola.py` (p = 2 × 10⁻⁹). Kierunek był znany przed zapisaniem zasad |
+| H3: wartość sprzedaży na Steam +21% i +17% względem 2024 r. | OpenSkin; `poprawki_v24/h3_steam.py`. Zgodne z NET Institute (+18–24%); liczba transakcji już nie (+10% i +5% wobec braku istotnej zmiany) |
+| Nietypowe egzemplarze zawyżają ceny sprzedaży CSFloat o ok. 0,5% (przedział od −1,7% do 0) | 6 659 sprzedaży 86 przedmiotów; `poprawki_v24/a1_sprzedaze.py` |
 | Youpin+BUFF163: ok. 6 razy więcej sprzedaży niż CSFloat | Ta sama próba; wolumen Youpin+BUFF to szacunek cs2.sh; 95% przedział 5–9 |
 | Tabela progów cenowych (18 322 / 4 614 / 2 215 / 120 / 90) | j.w. |
 | Koszyki SCM (Aneks A2, materiał pomocniczy) | Odtwarza `testy_v20.py`; koszyk noży zniekształca limit SCM ok. 1 800 USD |
@@ -109,9 +113,11 @@ Wszystkie pozycje potwierdzone w Crossref/OpenAlex (autorzy, rok, tytuł, czasop
 
 ## 8. Otwarte pozycje
 
-- Dlaczego CSFloat/SCM wzrósł z 0,757 do 0,811 między zrzutami: nie wiadomo (oferty na Steam −5,5%, na CSFloat bez zmian).
+- Data starego zrzutu: **zamknięte**, 17.11.2026 (zgodne z cenami OpenSkin na trzech platformach). Wzrost CSFloat/SCM z 0,757 do 0,811 to część trendu od VIII 2026: ceny na Steam −28 do −29%, na CSFloat −15 do −16%. Dlaczego Steam spadł mocniej, nadal nie wiadomo.
 - Wolumen BUFF163 i Youpin w 2025 r.: danych brak, Ryc. 2B ich nie zawiera (skrypt `poprawki_v21/wolumen_chiny.py` wymaga płatnego klucza cs2.sh).
-- Mediana samego wsadu Covert: brak, cs2.sh nie rozdziela próby.
+- Mediana samego wsadu Covert: **zamknięte** dla cen Steam (+154% po miesiącu). Cen wsadu poza Steam z X 2025 nadal brak.
+- Noże i rękawice: brak testu istotności i drugiego źródła cen poza Steam z X 2025.
+- Opłata BUFF163 (1,5%, 2,5% czy 3%): nie sprawdzono w regulaminie. Przy 1,5% próg H1 to 0,883, a najwyższy dzień 0,863, więc wniosek się nie zmienia.
 - Czy Coverty z Dead Hand dają nowe rękawice w trade-upie: źródła są sprzeczne, do sprawdzenia w grze.
 - W Tab. A3.1 kolumna USD używa od v21 kursu NBP 4,1325 (11.12.2026).
 

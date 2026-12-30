@@ -1,7 +1,7 @@
 """
 Kapitalizacja rynku CS2 (Pricempire) vs. szczyt graczy online (Steam Charts), 2020-2026.
 
-Punkty kapitalizacji są odczytywane z prezentacji v23 (tablica postGap): szereg Pricempire,
+Punkty kapitalizacji są odczytywane z prezentacji v24 (tablica postGap): szereg Pricempire,
 częściowo za publikacjami Steam Dashboard (steamdb.com) i Skin.Club. Miesięczne szczyty graczy
 pochodzą z publicznej tabeli steamcharts.com/app/730.
 
@@ -13,8 +13,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-# --- 1. Kotwice kapitalizacji W [mld USD] z v23 (szereg Pricempire) ---
-html = open("makroekonomia_wirtualnej_gospodarki_cs2_2020_2026_v23_macro.html", encoding="utf-8").read()
+# --- 1. Kotwice kapitalizacji W [mld USD] z v24 (szereg Pricempire) ---
+html = open("makroekonomia_wirtualnej_gospodarki_cs2_2020_2026_v24_macro.html", encoding="utf-8").read()
 block = re.search(r"const postGap = \[(.*?)\];", html, re.S).group(1)
 anchors = re.findall(r"\{ t: ([\d.]+), v: ([\d.]+), lbl: '[^']*' \}", block)
 anchors = [(float(t), float(v)) for t, v in anchors]

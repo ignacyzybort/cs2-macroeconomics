@@ -14,6 +14,7 @@ pip install pandas numpy matplotlib requests
 | `steamapi.py` | event study SCM: koszyki noży/rękawic, Covert i kontrola wokół T+7 i szoku Covert |
 | `poprawki_v21/h1_tabela.py`, `poprawki_v21/demo_h1.py` | H1 na danych z 29.12.2026 (od v22) |
 | `poprawki_v23/h1_wyprzedaz.py` | premia na Youpin; kurs przed zimową wyprzedażą Steam i w jej trakcie |
+| `poprawki_v24/h1_w_czasie.py`, `h2_test.py`, `h3_steam.py`, `a1_sprzedaze.py`, `kontrola.py` | H1 od VII do XII 2026, test wsadu, sprzedaż na Steam, pojedyncze sprzedaże, przeliczenie drugą drogą. Wymagają surowych danych OpenSkin, których nie ma w repozytorium; darmową część pobiera `pobierz.py` |
 | `testy_v20.py` | odtwarza pozostałe liczby własne i testy placebo; część H1 dotyczy starego zrzutu |
 | `mcap_vs_pcount.py` | kapitalizacja Pricempire vs. gracze Steam Charts (2020–2026) |
 | `taxratescm.py` | efektywna stopa podatkowa SCM (podłoga opłat) |

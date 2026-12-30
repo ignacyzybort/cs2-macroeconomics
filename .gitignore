@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+poprawki_v24/dane_surowe/
