@@ -19,11 +19,12 @@ BASKETS = {
     ],
 }
 
-path = os.path.expanduser("~/Downloads/steam_scm_daily_raw-2.csv")
-if not os.path.exists(path):
-    path = "steam_scm_daily_raw-2.csv"
+path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "steam_scm_daily_raw-2.csv")
 
 df_all = pd.read_csv(path)
+# błędny wpis w źródle: M9 Bayonet 9.09.2026 po 11,55 zł
+df_all = df_all[~(df_all["item"].str.contains("M9 Bayonet") & (df_all["price"] < 100) & (df_all["date"] >= "2025-01-01"))]
+print("Uwaga: koszyk noży z SCM jest zniekształcony limitem ceny ok. 1 800 USD; wnioski o H2 opieramy na szerokiej próbie cs2.sh.")
 print("=== DIAGNOSTYKA POBRANEGO PLIKU CSV ===")
 diag = df_all.groupby("item").agg(
     dni=("date", "count"),

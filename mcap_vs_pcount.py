@@ -1,8 +1,8 @@
 """
 Kapitalizacja rynku CS2 (Pricempire) vs. szczyt graczy online (Steam Charts), 2020-2026.
 
-Punkty kapitalizacji są odczytywane z prezentacji v18 (anchor points z publicznego
-wykresu pricempire.com/marketcap, odczyt 12.12.2026). Miesięczne szczyty graczy
+Punkty kapitalizacji są odczytywane z prezentacji v23 (tablica postGap): szereg Pricempire,
+częściowo za publikacjami Steam Dashboard (steamdb.com) i Skin.Club. Miesięczne szczyty graczy
 pochodzą z publicznej tabeli steamcharts.com/app/730.
 
 Wyjście: wykres_2_marketcap_vs_gracze_2020_2026.png oraz .svg
@@ -13,12 +13,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-# --- 1. Kotwice kapitalizacji W [mld USD] z v18 (Pricempire, odczyt 12.12.2026) ---
-html = open("makroekonomia_wirtualnej_gospodarki_cs2_2020_2026_v18_mixed.html", encoding="utf-8").read()
+# --- 1. Kotwice kapitalizacji W [mld USD] z v23 (szereg Pricempire) ---
+html = open("makroekonomia_wirtualnej_gospodarki_cs2_2020_2026_v23_macro.html", encoding="utf-8").read()
 block = re.search(r"const postGap = \[(.*?)\];", html, re.S).group(1)
 anchors = re.findall(r"\{ t: ([\d.]+), v: ([\d.]+), lbl: '[^']*' \}", block)
 anchors = [(float(t), float(v)) for t, v in anchors]
-anchors.append((2026.95, 5.53))  # odczyt bieżący 12.12.2026
 anchors.sort()
 ta = np.array([a[0] for a in anchors])
 va = np.array([a[1] for a in anchors])
@@ -36,12 +35,15 @@ peaks = {
 months = pd.date_range("2020-01-01", "2026-11-01", freq="MS")
 players = np.array([p for y in sorted(peaks) for p in peaks[y]])[: len(months)]
 
-# --- 3. Interpolacja kapitalizacji na siatkę miesięczną ---
-dec = months.year + (months.month - 1) / 12.0
-mcap = np.interp(dec, ta, va)
+# --- 3. Daty punktów (bez próbkowania miesięcznego, które gubiło dołek z 26.10.2025) ---
+def to_date(t):
+    y = int(t)
+    return pd.Timestamp(y, 1, 1) + pd.Timedelta(days=(t - y) * (366 if y % 4 == 0 else 365))
+dates = [to_date(t) for t in ta]
 
 # --- 4. Wykres ---
 plt.style.use("seaborn-v0_8-whitegrid")
+plt.rcParams["svg.fonttype"] = "none"
 fig, ax1 = plt.subplots(figsize=(13, 5.6), dpi=200)
 ax2 = ax1.twinx()
 ax2.grid(False)
@@ -53,8 +55,8 @@ ax2.set_ylabel("Szczyt graczy online [mln]", color=color_p, fontsize=10, fontwei
 ax2.tick_params(axis="y", labelcolor=color_p)
 ax2.set_ylim(0, 2.4)
 
-ax1.plot(months, mcap, color=color_m, linewidth=2.4, label="Kapitalizacja rynku W [mld USD] (Pricempire, punkty kotwiczące)")
-ax1.fill_between(months, mcap, color=color_m, alpha=0.10)
+ax1.plot(dates, va, color=color_m, linewidth=2.2, marker="o", markersize=3, label="Kapitalizacja rynku W [mld USD] (Pricempire, odczytane punkty)")
+ax1.fill_between(dates, va, color=color_m, alpha=0.10)
 ax1.set_ylabel("Kapitalizacja rynku W [mld USD]", color=color_m, fontsize=10, fontweight="bold")
 ax1.tick_params(axis="y", labelcolor=color_m)
 ax1.set_ylim(0, 12)
@@ -63,9 +65,9 @@ notes = [
     ("2020-01-15", 0.72, "I 2020: 0,72 mld", (10, -18)),
     ("2023-09-27", 5.24, "Premiera CS2: 5,24 mld", (-10, 18)),
     ("2025-07-16", 8.46, "T+7: 8,46 mld", (-80, -22)),
-    ("2025-10-17", 10.40, "ATH: 10,40 mld (17.10.2025)", (-120, 18)),
-    ("2025-10-31", 7.89, "Dołek po trade-upach: 7,89 mld", (18, -18)),
-    ("2026-12-13", 5.53, "12.2026: 5,53 mld", (-70, 22)),
+    ("2025-10-16", 10.41, "Szczyt: 10,41 mld (16.10.2025)", (-190, 8)),
+    ("2025-10-26", 6.66, "Po trade-upie: 6,66 mld (26.10.2025)", (-150, -45)),
+    ("2026-12-12", 5.53, "12.12.2026: 5,53 mld", (-95, -28)),
 ]
 for d, v, txt, off in notes:
     dt = pd.Timestamp(d)

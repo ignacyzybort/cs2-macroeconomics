@@ -1,16 +1,18 @@
 import os
-import requests
 import pandas as pd
 import numpy as np
 
 API_KEY = os.environ.get("CS2SH_API_KEY", "")
-if not API_KEY:
-    raise SystemExit("Ustaw zmienną środowiskową CS2SH_API_KEY (klucz API cs2.sh).")
-fx = requests.get("https://api.cs2.sh/v1/fx", headers={"Authorization": f"Bearer {API_KEY}"}, timeout=20).json()
-print("=== 1. KURS WALUT (GET /v1/fx) ===")
-print("USD/PLN:", (fx.get("rates") or fx).get("PLN"))
+if API_KEY:
+    import requests
+    fx = requests.get("https://api.cs2.sh/v1/fx", headers={"Authorization": f"Bearer {API_KEY}"}, timeout=20).json()
+    print("=== 1. KURS WALUT (GET /v1/fx) ===")
+    print("USD/PLN:", (fx.get("rates") or fx).get("PLN"))
+else:
+    print("Brak CS2SH_API_KEY: pomijam kurs walut, liczę przekrój z pliku CSV.")
 
 df = pd.read_csv("cs2sh_full_market_raw.csv")
+# pola *_vol to liczba aktywnych ofert (dokumentacja cs2.sh), a nie sprzedaży
 liq = df[
     (df["steam_ask"] >= 0.50) &
     (df["buff_ask"] >= 0.30) &

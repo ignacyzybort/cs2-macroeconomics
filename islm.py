@@ -51,7 +51,7 @@ ax.set_yticklabels(["r*"], fontsize=11, fontweight="bold")
 
 ax.set_xlabel("Zagregowany wolumen obrotu i aktywność w ekosystemie (Y)", fontsize=10.5, fontweight="bold")
 ax.set_ylabel("Koszt alternatywny kapitału / wymagana stopa zwrotu (r)", fontsize=10.5, fontweight="bold")
-ax.set_title("Model IS-LM w gospodarce CS2: Skutki polityki fiskalnej (0,14 zł) i regulacyjnej (T+7)", fontsize=11.5, fontweight="bold", pad=12)
+ax.set_title("Model IS-LM w gospodarce CS2: Skutki polityki fiskalnej (0,12 zł) i regulacyjnej (T+7)", fontsize=11.5, fontweight="bold", pad=12)
 ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.5)
 
 plt.tight_layout()

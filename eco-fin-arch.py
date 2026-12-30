@@ -1,3 +1,5 @@
+# UWAGA: wszystkie szeregi w tym skrypcie wpisano ręcznie, bez źródła w projekcie.
+# To ilustracja, a nie pomiar – prezentacja z niej nie korzysta.
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -44,7 +46,7 @@ ax1.annotate("Wdrożenie T+7 Trade Protection\n(16.07.2025): pogłębienie dysko
              arrowprops=dict(arrowstyle="->", color="#d62828", lw=1.1))
 
 ax1.set_ylabel("Relacja ceny Offshore / SCM (%)", fontsize=10, fontweight="bold")
-ax1.set_title("Panel A: Reżim dwukursowy w gospodarce CS2 (2020–2026) – Dyskonto płynnościowe strefy Offshore",
+ax1.set_title("Panel A: Reżim dwukursowy w gospodarce CS2 (2020–2026) – Dyskonto płynnościowe strefy Offshore\nILUSTRACJA – wartości przykładowe, nie pomiar",
               fontsize=11, fontweight="bold")
 ax1.set_ylim(55, 106)
 ax1.xaxis.set_major_locator(mdates.YearLocator())
@@ -64,7 +66,7 @@ ax2.annotate("16.07.2025: Start ochrony T+7\n• Wolumen Offshore: -22%\n• Han
              arrowprops=dict(arrowstyle="->", color="#d62828", lw=1.1))
 
 ax2.set_ylabel("Indeks wolumenu (T-1 = 100 pkt)", fontsize=10, fontweight="bold")
-ax2.set_title("Panel B: Szok prędkości obiegu kapitału po wydłużeniu rozliczenia z T+0 do T+7 (lato 2025)",
+ax2.set_title("Panel B: Szok prędkości obiegu kapitału po wydłużeniu rozliczenia z T+0 do T+7 (lato 2025)\nILUSTRACJA – wartości przykładowe, nie pomiar",
               fontsize=11, fontweight="bold")
 ax2.set_ylim(38, 112)
 ax2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.5)

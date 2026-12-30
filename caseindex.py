@@ -27,6 +27,8 @@ def oblicz_indeks_lancuchowy_pit(ceny_df: pd.DataFrame, status_aktywny_df: pd.Da
 
     return pd.Series(indeks_wycofane, index=ceny_df.index), pd.Series(indeks_aktywne, index=ceny_df.index)
 
+# UWAGA: poniższe wartości wpisano ręcznie; w projekcie nie ma danych źródłowych skrzynek.
+# To ilustracja metody, a nie wynik – prezentacja z niej nie korzysta.
 # Wizualizacja zagregowanego szeregu Point-in-Time (2020–2026)
 years = [
     "2020\n(N=26)", "2021\n(N=28)", "2022\n(N=32)", "2023\n(N=33, CS2)",
@@ -56,7 +58,7 @@ ax.annotate("Wyzerowanie puli Rare Drop (17.12.2025):\nnowa podaż dla N=38 spad
             fontsize=8.5, color="#ff4d4d", fontweight="bold")
 
 ax.set_ylabel("Wartość indeksu łańcuchowego (2020 = 100 pkt)", fontsize=10, fontweight="bold")
-ax.set_title("Dywergencja klas aktywów CS (2020–2026): Dynamiczny Indeks Łańcuchowy Point-in-Time",
+ax.set_title("Dywergencja klas aktywów CS (2020–2026): Indeks Łańcuchowy Point-in-Time\nILUSTRACJA METODY – wartości przykładowe, nie pomiar",
              fontsize=11, fontweight="bold")
 ax.set_ylim(0, 1320)
 ax.grid(True, linestyle=":", alpha=0.35)
